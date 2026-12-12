@@ -114,7 +114,8 @@ a { color: inherit; }
   --font-display: "Bagel Fat One", "Inter", sans-serif;
   --font-script: "Pacifico", cursive;
 }
-:root, :root[data-accent="none"] { --bar-bg: #FFF3B0; --bar-fg: #1A1A1A; --mark: #E0197A; }
+:root, :root[data-accent="none"] { --bar-bg: #FFF3B0; --bar-fg: #1A1A1A; --mark: #E0197A; --accent: #E0197A; --accent-ink: #E0197A; --cta-hover: #C8156C;
+  --badge-bg: #E0197A; --badge-fg: #FFFFFF; --count-bg: #E0197A; --count-fg: #FFFFFF; --wish-bg: #E0197A; --wish-fg: #FFFFFF; }
 
 .checker {
   background-color: #fff;

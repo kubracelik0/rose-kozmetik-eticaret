@@ -143,7 +143,7 @@ export default function Admin() {
             {SECTIONS.map((s) => (
               <ListItemButton key={s.key} selected={section === s.key} onClick={() => go(s.key)}
                 sx={{ borderRadius: 999, mb: 0.5, py: 0.9,
-                  '&.Mui-selected, &.Mui-selected:hover': { bgcolor: palette.ink, color: '#fff', '& .MuiListItemIcon-root': { color: '#fff' } } }}>
+                  '&.Mui-selected, &.Mui-selected:hover': { bgcolor: 'var(--fuchsia)', color: '#fff', '& .MuiListItemIcon-root': { color: '#fff' } } }}>
                 <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}>{s.icon}</ListItemIcon>
                 <ListItemText primary={s.label} slotProps={{ primary: { sx: { fontWeight: 500, fontSize: 14 } } }} />
                 {badges[s.key] > 0 && <Chip size="small" label={badges[s.key]} sx={{ height: 20, bgcolor: 'var(--accent-ink)', color: '#fff', fontWeight: 600 }} />}
@@ -161,7 +161,7 @@ export default function Admin() {
           {SECTIONS.map((s) => <Tab key={s.key} value={s.key} label={s.label} />)}
         </Tabs>
         <Typography variant="overline" color="text.secondary">Dashboard</Typography>
-        <Typography variant="h3" component="h1" sx={{ mb: { xs: 3, md: 4 }, fontSize: { xs: '2rem', md: '2.5rem' } }}>{current.label}</Typography>
+        <Typography variant="h3" component="h1" sx={{ mb: { xs: 3, md: 4 }, fontSize: { xs: '2rem', md: '2.5rem' }, color: 'var(--fuchsia)' }}>{current.label}</Typography>
         <Box key={section} className="fade-up">{content}</Box>
       </Box>
     </Box>

@@ -18,6 +18,7 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
 import AnnouncementBar from './AnnouncementBar'
+import { Checker } from './Decor'
 
 const LINKS = [
   { to: '/products', label: 'Shop all', end: true },
@@ -29,8 +30,12 @@ const LINKS = [
 
 export function Logo({ size = 22 }) {
   return (
-    <Typography component="span" sx={{ fontWeight: 800, letterSpacing: '-0.05em', fontSize: size, lineHeight: 1 }}>
-      Rosé<Box component="span" sx={{ fontWeight: 400 }}> beauty</Box>
+    <Typography component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.18em', lineHeight: 1, whiteSpace: 'nowrap' }}>
+      <Box component="span" sx={{ fontFamily: 'var(--font-display)', color: 'var(--fuchsia)', fontSize: size * 1.15, position: 'relative', textShadow: '0 2px 0 #FFFFFF' }}>
+        Rosé
+        <Box component="span" aria-hidden sx={{ position: 'absolute', top: '-0.38em', right: '-0.42em', fontSize: '0.42em', color: 'var(--fuchsia)' }}>✦</Box>
+      </Box>
+      <Box component="span" sx={{ fontFamily: 'var(--font-script)', color: 'text.primary', fontSize: size * 0.82, ml: '0.25em' }}>beauty</Box>
     </Typography>
   )
 }
@@ -66,8 +71,9 @@ export default function Navbar() {
     <>
       <AnnouncementBar />
       <AppBar position="sticky" color="inherit" elevation={0}
-        sx={{ bgcolor: 'rgba(255,255,255,.88)', backdropFilter: 'saturate(180%) blur(14px)', borderBottom: 1,
-          borderColor: scrolled ? 'divider' : 'transparent', transition: 'border-color .2s' }}>
+        sx={{ bgcolor: 'rgba(251,237,234,.92)', backdropFilter: 'saturate(180%) blur(14px)',
+          boxShadow: scrolled ? '0 6px 18px rgba(224,25,122,.10)' : 'none', transition: 'box-shadow .2s',
+          '& .MuiIconButton-root': { color: 'var(--fuchsia)', '&:hover': { bgcolor: '#fff' } } }}>
         <Toolbar sx={{ gap: 1, minHeight: { xs: 60, md: 68 }, maxWidth: 1400, width: '100%', mx: 'auto' }}>
           <IconButton sx={{ display: { md: 'none' }, ml: -1 }} onClick={() => setMobileOpen(true)} aria-label="Open menu">
             <MenuIcon />
@@ -78,7 +84,7 @@ export default function Navbar() {
 
           <Box component="nav" aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5, flexGrow: 1 }}>
             {LINKS.map((l) => (
-              <Button key={l.label} component={RouterLink} to={l.to} color="inherit" sx={{ px: 1.5, fontWeight: 500, '&:hover': { bgcolor: 'secondary.light' } }}>
+              <Button key={l.label} component={RouterLink} to={l.to} color="inherit" sx={{ px: 1.75, fontWeight: 600, '&:hover': { bgcolor: '#fff', color: 'var(--fuchsia)' } }}>
                 {l.label}
               </Button>
             ))}
@@ -103,10 +109,11 @@ export default function Navbar() {
             </Tooltip>
           )}
           <Button onClick={openDrawer} variant="contained" size="small" aria-label={`Open bag, ${count} items`}
-            sx={{ ml: 0.5, minWidth: 0, px: 1.75, py: 0.75, fontWeight: 600, '&:hover': { bgcolor: '#333' } }}>
-            Bag <Box component="span" sx={{ ml: 1, bgcolor: '#fff', color: 'text.primary', borderRadius: 999, px: 0.9, fontSize: 12, lineHeight: '20px', minWidth: 20 }}>{count}</Box>
+            sx={{ ml: 0.5, minWidth: 0, px: 1.75, py: 0.75, fontWeight: 700 }}>
+            Bag <Box component="span" sx={{ ml: 1, bgcolor: '#fff', color: 'var(--fuchsia)', fontWeight: 800, borderRadius: 999, px: 0.9, fontSize: 12, lineHeight: '20px', minWidth: 20 }}>{count}</Box>
           </Button>
         </Toolbar>
+        <Checker size={12} />
       </AppBar>
 
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
@@ -133,7 +140,7 @@ export default function Navbar() {
         <List component="nav" aria-label="Mobile">
           {LINKS.map((l) => (
             <ListItemButton key={l.label} component={RouterLink} to={l.to} onClick={close} sx={{ py: 1.5 }}>
-              <ListItemText primary={l.label} slotProps={{ primary: { sx: { fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em' } } }} />
+              <ListItemText primary={l.label} slotProps={{ primary: { sx: { fontSize: 24, fontFamily: 'var(--font-display)', color: 'var(--fuchsia)' } } }} />
             </ListItemButton>
           ))}
         </List>

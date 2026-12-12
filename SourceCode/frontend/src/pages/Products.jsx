@@ -80,7 +80,7 @@ export default function Products() {
               const on = category === String(c.id)
               return (
                 <Chip key={c.id} label={c.name} onClick={() => setParam('category', String(c.id))} aria-pressed={on}
-                  sx={on ? { bgcolor: 'text.primary', color: '#fff', '&:hover': { bgcolor: '#333' } } : { bgcolor: '#fff' }} />
+                  sx={on ? { bgcolor: 'var(--fuchsia)', color: '#fff', '&:hover': { bgcolor: '#C8156C' } } : { bgcolor: '#fff' }} />
               )
             })}
           </Stack>

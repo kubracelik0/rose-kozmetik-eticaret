@@ -20,7 +20,7 @@ export default function PageHeader({ title, subtitle, crumbs = [], action }) {
       {title && (
         <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
           <Box>
-            <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.75rem' } }}>{title}</Typography>
+            <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.75rem' }, color: 'var(--fuchsia)' }}>{title}</Typography>
             {subtitle && <Typography color="text.secondary" sx={{ mt: 0.5 }}>{subtitle}</Typography>}
           </Box>
           {action}

@@ -96,13 +96,13 @@ export default function AuthForm({ mode }) {
         background: `linear-gradient(160deg, ${palette.blush} 0%, ${palette.pink} 100%)` }} className="fade-in">
         <Logo size={26} />
         <Box>
-          <Typography variant="h2" sx={{ maxWidth: 420, mb: 3 }}>
+          <Typography variant="h2" sx={{ maxWidth: 420, mb: 3, color: 'var(--fuchsia)' }}>
             {isRegister ? 'Skin first. Makeup second.' : 'Good to see you again.'}
           </Typography>
           <Stack spacing={1.25}>
             {PERKS.map((p) => (
               <Stack key={p} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-                <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: palette.ink }} />
+                <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: 'var(--fuchsia)' }} />
                 <Typography>{p}</Typography>
               </Stack>
             ))}
@@ -114,7 +114,7 @@ export default function AuthForm({ mode }) {
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', px: 3, py: { xs: 5, md: 8 } }}>
         <Box sx={{ width: '100%', maxWidth: 400 }} className="fade-up">
           <Typography variant="overline" color="text.secondary">{isRegister ? 'New here?' : 'Welcome back'}</Typography>
-          <Typography variant="h3" component="h1" sx={{ mb: 1 }}>{isRegister ? 'Create account' : 'Sign in'}</Typography>
+          <Typography variant="h3" component="h1" sx={{ mb: 1, color: 'var(--fuchsia)' }}>{isRegister ? 'Create account' : 'Sign in'}</Typography>
           <Typography color="text.secondary" sx={{ mb: 4 }}>
             {isRegister ? 'Join in a few seconds — it’s free.' : 'Sign in to check out, track orders and more.'}
           </Typography>

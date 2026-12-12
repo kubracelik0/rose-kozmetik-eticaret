@@ -28,7 +28,7 @@ export default function CartDrawer() {
     <Drawer anchor="right" open={drawerOpen} onClose={closeDrawer} slotProps={{ paper: { sx: { width: { xs: '100%', sm: 420 } } } }}>
       <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }} role="dialog" aria-label="Your bag">
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 3, py: 2 }}>
-          <Typography variant="h6">Your bag ({count})</Typography>
+          <Typography variant="h6" sx={{ fontFamily: 'var(--font-display)', fontWeight: 400, color: 'var(--fuchsia)', fontSize: '1.45rem' }}>Your bag ({count})</Typography>
           <IconButton onClick={closeDrawer} aria-label="Close bag"><CloseIcon /></IconButton>
         </Box>
         <Box sx={{ px: 3, pb: 2 }}>

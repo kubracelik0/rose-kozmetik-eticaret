@@ -147,7 +147,6 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <Checker />
       {HERO_VARIANT === 'photo' ? <PhotoHero /> : <TypeHero />}
       <Checker />
 
