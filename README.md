@@ -6,6 +6,8 @@ Web Design and Programming dersi proje ödevi.
 - **Ön yüz:** React (Vite) + Material UI, React Router, Axios
 - **Arka uç:** Java 21 + Spring Boot (Web, Data JPA, Security, Validation, Lombok)
 - **Veritabanı:** PostgreSQL 17
+- **Kimlik doğrulama:** Firebase Authentication (e-posta + şifre); arka uç Firebase ID token'ını OAuth2 Resource Server ile doğrular
+- Site arayüzü ve API mesajları **İngilizce**; fiyatlar ₺
 
 ## Klasör yapısı
 ```
@@ -39,14 +41,20 @@ npm install
 npm run dev
 ```
 
-**Geçici giriş (Firebase eklenene kadar):** Herhangi bir e-posta ve en az 6 karakterli şifreyle üye olunabilir.
-Admin paneli için `admin@rosebeauty.com` ile giriş yapın (şifre şimdilik kontrol edilmez).
-Firebase ayarları `SourceCode/frontend/.env` dosyasına `VITE_FIREBASE_*` olarak yazılacak (örnek: `.env.example`).
+Firebase ayarları `SourceCode/frontend/.env` dosyasında `VITE_FIREBASE_*` olarak durur (örnek: `.env.example`, git'e eklenmez).
+
+### Giriş ve admin
+- Üye olma / giriş / şifre sıfırlama Firebase ile yapılır. İlk girişte kullanıcı veritabanına (`app_users`) otomatik eklenir.
+- `application.properties` içindeki `app.admin-emails` listesindeki e-postalar **ADMIN** olur (varsayılan `admin@rosebeauty.com`).
+  Bu e-postayla siteden **Create account** ile kayıt olun, admin paneli (`/admin`) açılır.
+
+### Görseller
+- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`hero.jpg`, `promo.jpg`, `categories/*.jpg`, `products/<slug>.jpg`). Ayrıntı: o klasördeki `README.md`. Dosya yoksa pembe bir yer tutucu görünür.
+- Admin, **Add product** formundan görsel yükleyebilir: dosya `SourceCode/backend/uploads/` klasörüne kaydedilir ve `/uploads/...` adresinden sunulur.
 
 ## API uç noktaları (http://localhost:8080/api)
 
-> Geçici giriş: Firebase eklenene kadar kullanıcı `X-User-Uid` başlığıyla belirtilir
-> (isteğe bağlı `X-User-Email`, `X-User-Name`). Örnek admin kullanıcısının UID'si: `dev-admin`.
+> Giriş gerektiren isteklerde `Authorization: Bearer <Firebase ID token>` başlığı gönderilir. Token yoksa 401, admin değilse 403 döner.
 
 | Yöntem | Adres | Açıklama | Yetki |
 |---|---|---|---|
@@ -63,11 +71,12 @@ Firebase ayarları `SourceCode/frontend/.env` dosyasına `VITE_FIREBASE_*` olara
 | POST | `/orders` | Sepetten sipariş ver, stok düşer | Üye |
 | GET | `/orders/my` | Sipariş geçmişim | Üye |
 | GET | `/orders` | Tüm siparişler | Admin |
-| PATCH | `/orders/{id}/status` | Sipariş durumu `{"status": "KARGODA"}` | Admin |
+| PATCH | `/orders/{id}/status` | Sipariş durumu `{"status": "SHIPPED"}` (PREPARING, SHIPPED, DELIVERED, CANCELLED) | Admin |
 | POST | `/messages` | Mesaj gönder `{"subject","message"}` | Üye |
 | GET | `/messages/my` | Mesajlarım ve cevaplar | Üye |
 | GET | `/messages` | Tüm mesajlar | Admin |
 | PUT | `/messages/{id}/reply` | Mesajı cevapla `{"reply": "..."}` | Admin |
+| POST | `/uploads` | Ürün görseli yükle (multipart, `file`), `{"url": "/uploads/..."}` döner | Admin |
 | GET | `/users/me` | Giriş yapan kullanıcı ve rolü | Üye |
 
 Sipariş örneği:
