@@ -1,5 +1,8 @@
 package com.rosebeauty.backend.security;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -39,7 +42,7 @@ public class CurrentUserService {
             throw new UnauthorizedException("Bu işlem için giriş yapmalısınız");
         }
         String email = request.getHeader(EMAIL_HEADER);
-        String name = request.getHeader(NAME_HEADER);
+        String name = decode(request.getHeader(NAME_HEADER));
 
         return userRepository.findByFirebaseUid(uid)
             .map(user -> {
@@ -63,6 +66,16 @@ public class CurrentUserService {
             throw new ForbiddenException("Bu işlem için admin yetkisi gerekir");
         }
         return user;
+    }
+
+    // Ön yüz Türkçe karakterler için adı URL-kodlu gönderir (ör. Ay%C5%9Fe)
+    private static String decode(String value) {
+        if (value == null) return null;
+        try {
+            return URLDecoder.decode(value, StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return value;
+        }
     }
 
     private HttpServletRequest currentRequest() {

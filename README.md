@@ -39,6 +39,10 @@ npm install
 npm run dev
 ```
 
+**Geçici giriş (Firebase eklenene kadar):** Herhangi bir e-posta ve en az 6 karakterli şifreyle üye olunabilir.
+Admin paneli için `admin@rosebeauty.com` ile giriş yapın (şifre şimdilik kontrol edilmez).
+Firebase ayarları `SourceCode/frontend/.env` dosyasına `VITE_FIREBASE_*` olarak yazılacak (örnek: `.env.example`).
+
 ## API uç noktaları (http://localhost:8080/api)
 
 > Geçici giriş: Firebase eklenene kadar kullanıcı `X-User-Uid` başlığıyla belirtilir
