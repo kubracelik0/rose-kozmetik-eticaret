@@ -9,7 +9,7 @@ export const ACCENTS = {
   cherry: { label: 'Cherry', swatch: '#C21F3A' },
   sage: { label: 'Sage', swatch: '#7A9E7E' },
 }
-export const DEFAULT_ACCENT = 'none'
+export const DEFAULT_ACCENT = 'cherry'
 const KEY = 'rose-accent'
 
 export function applyAccent(name) {

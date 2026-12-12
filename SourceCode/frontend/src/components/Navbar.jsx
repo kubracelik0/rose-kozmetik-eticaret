@@ -103,8 +103,8 @@ export default function Navbar() {
             </Tooltip>
           )}
           <Button onClick={openDrawer} variant="contained" size="small" aria-label={`Open bag, ${count} items`}
-            sx={{ ml: 0.5, minWidth: 0, px: 1.75, py: 0.75, fontWeight: 600 }}>
-            Bag <Box component="span" sx={{ ml: 1, bgcolor: 'var(--count-bg)', color: 'var(--count-fg)', fontWeight: 700, borderRadius: 999, px: 0.9, fontSize: 12, lineHeight: '20px', minWidth: 20 }}>{count}</Box>
+            sx={{ ml: 0.5, minWidth: 0, px: 1.75, py: 0.75, fontWeight: 600, '&:hover': { bgcolor: '#333' } }}>
+            Bag <Box component="span" sx={{ ml: 1, bgcolor: '#fff', color: 'text.primary', borderRadius: 999, px: 0.9, fontSize: 12, lineHeight: '20px', minWidth: 20 }}>{count}</Box>
           </Button>
         </Toolbar>
       </AppBar>
