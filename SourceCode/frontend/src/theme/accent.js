@@ -3,6 +3,11 @@ export const ACCENTS = {
   none: { label: 'None', swatch: '#F6DCD8' },
   coral: { label: 'Coral', swatch: '#E8505B' },
   fuchsia: { label: 'Fuchsia', swatch: '#D6336C' },
+  cobalt: { label: 'Cobalt', swatch: '#2F5BEA' },
+  sky: { label: 'Sky blue', swatch: '#6FA8DC' },
+  lilac: { label: 'Lilac', swatch: '#9B6BD6' },
+  cherry: { label: 'Cherry', swatch: '#C21F3A' },
+  sage: { label: 'Sage', swatch: '#7A9E7E' },
 }
 export const DEFAULT_ACCENT = 'none'
 const KEY = 'rose-accent'

@@ -38,3 +38,28 @@ a { color: inherit; }
   --badge-bg: #D6336C; --badge-fg: #FFFFFF; --count-bg: #D6336C; --count-fg: #FFFFFF;
   --wish-bg: #D6336C; --wish-fg: #FFFFFF; --mark: #D6336C;
 }
+:root[data-accent="cobalt"] {
+  --accent: #2F5BEA; --accent-ink: #2F5BEA; --cta-hover: #2F5BEA;
+  --badge-bg: #2F5BEA; --badge-fg: #FFFFFF; --count-bg: #2F5BEA; --count-fg: #FFFFFF;
+  --wish-bg: #2F5BEA; --wish-fg: #FFFFFF; --mark: #2F5BEA;
+}
+:root[data-accent="sky"] {
+  --accent: #6FA8DC; --accent-ink: #3A75B0; --cta-hover: #3A75B0;
+  --badge-bg: #3A75B0; --badge-fg: #FFFFFF; --count-bg: #6FA8DC; --count-fg: #1A1A1A;
+  --wish-bg: #3A75B0; --wish-fg: #FFFFFF; --mark: #6FA8DC;
+}
+:root[data-accent="lilac"] {
+  --accent: #9B6BD6; --accent-ink: #8A5AC8; --cta-hover: #8A5AC8;
+  --badge-bg: #8A5AC8; --badge-fg: #FFFFFF; --count-bg: #9B6BD6; --count-fg: #1A1A1A;
+  --wish-bg: #8A5AC8; --wish-fg: #FFFFFF; --mark: #9B6BD6;
+}
+:root[data-accent="cherry"] {
+  --accent: #C21F3A; --accent-ink: #C21F3A; --cta-hover: #C21F3A;
+  --badge-bg: #C21F3A; --badge-fg: #FFFFFF; --count-bg: #C21F3A; --count-fg: #FFFFFF;
+  --wish-bg: #C21F3A; --wish-fg: #FFFFFF; --mark: #C21F3A;
+}
+:root[data-accent="sage"] {
+  --accent: #7A9E7E; --accent-ink: #577C5B; --cta-hover: #577C5B;
+  --badge-bg: #577C5B; --badge-fg: #FFFFFF; --count-bg: #7A9E7E; --count-fg: #1A1A1A;
+  --wish-bg: #577C5B; --wish-fg: #FFFFFF; --mark: #7A9E7E;
+}
