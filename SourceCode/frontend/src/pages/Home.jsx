@@ -52,7 +52,7 @@ export default function Home() {
       {/* HERO */}
       <Checker />
       <Box component="section" aria-label="Welcome" sx={{ position: 'relative', overflow: 'hidden', bgcolor: palette.pink,
-        backgroundImage: { xs: `linear-gradient(180deg, rgba(246,220,216,0) 0px, rgba(246,220,216,0) 190px, rgba(246,220,216,1) 340px), url(${SITE_IMAGES.hero})`, md: `linear-gradient(90deg, rgba(246,220,216,.55) 0%, rgba(246,220,216,0) 55%), url(${SITE_IMAGES.hero})` },
+        backgroundImage: { xs: `linear-gradient(180deg, rgba(246,220,216,0) 0px, rgba(246,220,216,0) 170px, rgba(246,220,216,1) 300px), url(${SITE_IMAGES.hero})`, md: `linear-gradient(90deg, rgba(251,237,234,.92) 0%, rgba(251,237,234,.88) 36%, rgba(251,237,234,0) 62%), url(${SITE_IMAGES.hero})` },
         backgroundSize: { xs: 'auto 380px', sm: 'auto 460px', md: 'cover' }, backgroundPosition: { xs: '78% top', md: 'center right' }, backgroundRepeat: 'no-repeat',
         minHeight: { md: 600, lg: 660 }, display: 'flex', alignItems: 'center', pt: { xs: '250px', sm: '320px', md: 0 } }}>
         <Sparkle size={34} sx={{ position: 'absolute', top: { xs: 24, md: 56 }, left: { xs: 24, md: '6%' } }} />
