@@ -8,6 +8,12 @@ export const ACCENTS = {
   lilac: { label: 'Lilac', swatch: '#9B6BD6' },
   cherry: { label: 'Cherry', swatch: '#C21F3A' },
   sage: { label: 'Sage', swatch: '#7A9E7E' },
+  hotpink: { label: 'Hot pink', swatch: '#E6007E', group: 'Fuchsia shades' },
+  magenta: { label: 'Magenta', swatch: '#C2185B', group: 'Fuchsia shades' },
+  raspberry: { label: 'Raspberry', swatch: '#B5175B', group: 'Fuchsia shades' },
+  berry: { label: 'Berry', swatch: '#8E1F4F', group: 'Fuchsia shades' },
+  orchid: { label: 'Orchid', swatch: '#C13584', group: 'Fuchsia shades' },
+  watermelon: { label: 'Watermelon', swatch: '#E84A6F', group: 'Fuchsia shades' },
 }
 export const DEFAULT_ACCENT = 'cherry'
 const KEY = 'rose-accent'

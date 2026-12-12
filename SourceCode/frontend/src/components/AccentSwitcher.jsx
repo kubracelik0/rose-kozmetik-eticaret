@@ -13,14 +13,17 @@ export default function AccentSwitcher() {
       <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', mr: 0.5, color: 'text.secondary' }}>
         Accent <Box component="span" sx={{ fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>(preview)</Box>
       </Typography>
-      {Object.entries(ACCENTS).map(([key, a]) => (
+      {Object.entries(ACCENTS).map(([key, a], i, all) => [
+        a.group && all[i - 1]?.[1].group !== a.group && (
+          <Typography key={a.group} sx={{ flexBasis: '100%', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'text.secondary', mt: 0.5 }}>{a.group}</Typography>
+        ),
         <ButtonBase key={key} onClick={() => pick(key)} aria-pressed={current === key}
           sx={{ display: 'flex', alignItems: 'center', gap: 0.75, px: 1.25, py: 0.6, borderRadius: 999, fontSize: 13, fontWeight: 600,
             bgcolor: current === key ? '#1A1A1A' : 'transparent', color: current === key ? '#fff' : 'text.primary', transition: 'background .2s' }}>
           <Box sx={{ width: 14, height: 14, borderRadius: '50%', bgcolor: a.swatch, border: '1px solid rgba(0,0,0,.12)' }} />
           {a.label}
-        </ButtonBase>
-      ))}
+        </ButtonBase>,
+      ])}
     </Box>
   )
 }
