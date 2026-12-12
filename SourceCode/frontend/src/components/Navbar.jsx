@@ -113,8 +113,8 @@ export default function Navbar() {
             Bag <Box component="span" sx={{ ml: 1, bgcolor: '#fff', color: 'var(--fuchsia)', fontWeight: 800, borderRadius: 999, px: 0.9, fontSize: 12, lineHeight: '20px', minWidth: 20 }}>{count}</Box>
           </Button>
         </Toolbar>
-        <Checker size={12} />
       </AppBar>
+      <Checker size={12} />
 
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
         <Box sx={{ px: 2, py: 1.25 }}>
