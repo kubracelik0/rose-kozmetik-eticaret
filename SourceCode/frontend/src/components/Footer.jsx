@@ -46,9 +46,12 @@ export function NewsletterForm({ dark = false }) {
 }
 
 export default function Footer() {
-  const isHome = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  // Ana sayfa ve admin panelinde footer üst boşluksuz başlar (admin yan menüsü damaya kadar uzanır)
+  const flush = isHome || pathname.startsWith('/admin')
   return (
-    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4, mt: isHome ? 0 : { xs: 6, md: 10 } }}>
+    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4, mt: flush ? 0 : { xs: 6, md: 10 } }}>
       {/* 'Made With Love' şeridi sadece ana sayfada */}
       {isHome && <Box sx={{ bgcolor: 'background.default', pb: { xs: 3, md: 5 } }}><LoveStrip /></Box>}
       <Checker />
