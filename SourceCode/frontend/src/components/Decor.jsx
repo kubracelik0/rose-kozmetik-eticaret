@@ -54,7 +54,7 @@ export function LoveStrip({ text = '♥ Made With Love ♥', color = '#1A1A1A' }
   const items = Array.from({ length: 8 }, () => text)
   const row = [...items, ...items]
   return (
-    <Box aria-label="Made with love" role="note" sx={{ overflow: 'hidden', borderTop: `1px solid ${color}80`, borderBottom: `1px solid ${color}80`, py: { xs: 3.5, md: 5 } }}>
+    <Box aria-label="Made with love" role="note" sx={{ overflow: 'hidden', py: { xs: 2, md: 2.5 } }}>
       <Box sx={{ display: 'flex', alignItems: 'center', width: 'max-content', animation: 'marquee 40s linear infinite', '&:hover': { animationPlayState: 'paused' } }}>
         {row.map((t, i) => (
           <Box key={i} component="span" aria-hidden sx={{ color, fontWeight: 700, fontSize: { xs: 15, md: 18 }, lineHeight: 1, display: 'block', whiteSpace: 'nowrap', px: { xs: 4, md: 7 } }}>{t}</Box>
