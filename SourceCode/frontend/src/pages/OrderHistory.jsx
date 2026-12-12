@@ -1,82 +1,75 @@
 import { Link as RouterLink } from 'react-router-dom'
-import {
-  Accordion, AccordionSummary, AccordionDetails, Typography, Box, Chip, Stack, Alert, Button, Table, TableBody,
-  TableCell, TableHead, TableRow, TableContainer,
-} from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import { Box, Typography, Chip, Stack, Alert, Button, Stepper, Step, StepLabel, Divider } from '@mui/material'
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined'
 import useApi from '../utils/useApi'
 import { formatDate, formatPrice, ORDER_STATUS } from '../utils/format'
+import Page from '../components/Page'
 import PageHeader from '../components/PageHeader'
 import Loading from '../components/Loading'
 import EmptyState from '../components/EmptyState'
+import Reveal from '../components/Reveal'
+import { palette } from '../theme/theme'
+
+const STEPS = ['Preparing', 'Shipped', 'Delivered']
+
+function OrderCard({ order }) {
+  const status = ORDER_STATUS[order.status] || { label: order.status, color: 'default', step: 0 }
+  const count = order.items.reduce((s, i) => s + i.quantity, 0)
+  return (
+    <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 4, overflow: 'hidden' }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1, sm: 4 }}
+        sx={{ px: 3, py: 2, bgcolor: palette.gray, alignItems: { sm: 'center' } }}>
+        <Box><Typography variant="overline" color="text.secondary">Order</Typography><Typography sx={{ fontWeight: 700 }}>#{order.id}</Typography></Box>
+        <Box><Typography variant="overline" color="text.secondary">Placed</Typography><Typography>{formatDate(order.orderDate)}</Typography></Box>
+        <Box><Typography variant="overline" color="text.secondary">Total</Typography><Typography sx={{ fontWeight: 600 }}>{formatPrice(order.total)}</Typography></Box>
+        <Box sx={{ flexGrow: 1 }} />
+        <Chip label={status.label} color={status.color} size="small" variant={status.step === -1 ? 'outlined' : 'filled'} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }} />
+      </Stack>
+      <Box sx={{ px: 3, py: 2.5 }}>
+        {status.step >= 0 ? (
+          <Stepper activeStep={status.step === 2 ? 3 : status.step} alternativeLabel sx={{ mb: 3,
+            '& .MuiStepIcon-root.Mui-active, & .MuiStepIcon-root.Mui-completed': { color: palette.deep } }}>
+            {STEPS.map((s) => <Step key={s}><StepLabel>{s}</StepLabel></Step>)}
+          </Stepper>
+        ) : (
+          <Alert severity="info" sx={{ mb: 2 }}>This order was cancelled.</Alert>
+        )}
+        <Stack divider={<Divider />}>
+          {order.items.map((i, k) => (
+            <Stack key={k} direction="row" sx={{ py: 1.25, justifyContent: 'space-between', gap: 2 }}>
+              <Typography>
+                {i.productId
+                  ? <Box component={RouterLink} to={`/products/${i.productId}`} sx={{ color: 'inherit' }}>{i.productName}</Box>
+                  : i.productName}
+                <Typography component="span" color="text.secondary"> × {i.quantity}</Typography>
+              </Typography>
+              <Typography sx={{ fontWeight: 500 }}>{formatPrice(i.lineTotal)}</Typography>
+            </Stack>
+          ))}
+        </Stack>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+          {count} {count === 1 ? 'item' : 'items'}{order.shippingAddress ? ` · Ships to: ${order.shippingAddress}` : ''}
+        </Typography>
+      </Box>
+    </Box>
+  )
+}
 
 export default function OrderHistory() {
   const { data, loading, error, reload } = useApi('/orders/my')
-
   return (
-    <>
-      <PageHeader title="Siparişlerim" crumbs={[{ label: 'Siparişlerim' }]} subtitle="Geçmiş siparişlerin ve durumları" />
+    <Page maxWidth="md">
+      <PageHeader title="My orders" crumbs={[{ label: 'My orders' }]} subtitle="Track your orders and see what you’ve bought before." />
       {loading ? <Loading /> : error ? (
-        <Alert severity="error" action={<Button onClick={reload}>Tekrar dene</Button>}>{error}</Alert>
+        <Alert severity="error" action={<Button onClick={reload}>Retry</Button>}>{error}</Alert>
       ) : data.length === 0 ? (
-        <EmptyState icon={<ReceiptLongOutlinedIcon />} title="Henüz siparişin yok" text="İlk siparişini vermeye ne dersin?"
-          action={<Button variant="contained" component={RouterLink} to="/products">Alışverişe Başla</Button>} />
+        <EmptyState icon={<ReceiptLongOutlinedIcon />} title="No orders yet" text="When you place an order, it’ll show up here."
+          action={<Button variant="contained" component={RouterLink} to="/products">Start shopping</Button>} />
       ) : (
-        <Box>
-          {data.map((o, idx) => {
-            const status = ORDER_STATUS[o.status] || { label: o.status, color: 'default' }
-            const count = o.items.reduce((s, i) => s + i.quantity, 0)
-            return (
-              <Accordion key={o.id} defaultExpanded={idx === 0} disableGutters
-                sx={{ mb: 2, borderRadius: '16px !important', '&:before': { display: 'none' }, boxShadow: '0 6px 18px rgba(233,30,140,.08)' }}>
-                <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls={`siparis-${o.id}`} id={`siparis-${o.id}-baslik`}>
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 0.5, sm: 3 }} sx={{ alignItems: { sm: 'center' }, width: '100%', pr: 2 }}>
-                    <Typography sx={{ fontWeight: 600, minWidth: 110 }}>Sipariş #{o.id}</Typography>
-                    <Typography color="text.secondary" sx={{ minWidth: 170 }}>{formatDate(o.orderDate)}</Typography>
-                    <Typography color="text.secondary" sx={{ flexGrow: 1 }}>{count} ürün</Typography>
-                    <Typography sx={{ fontWeight: 600 }} color="primary.main">{formatPrice(o.total)}</Typography>
-                    <Chip label={status.label} color={status.color} size="small" sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }} />
-                  </Stack>
-                </AccordionSummary>
-                <AccordionDetails id={`siparis-${o.id}`}>
-                  <TableContainer>
-                    <Table size="small" aria-label={`Sipariş #${o.id} ürünleri`}>
-                      <TableHead>
-                        <TableRow>
-                          <TableCell>Ürün</TableCell>
-                          <TableCell align="right">Birim Fiyat</TableCell>
-                          <TableCell align="right">Adet</TableCell>
-                          <TableCell align="right">Tutar</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        {o.items.map((i, k) => (
-                          <TableRow key={k}>
-                            <TableCell>
-                              {i.productId ? <RouterLink to={`/products/${i.productId}`} style={{ color: 'inherit' }}>{i.productName}</RouterLink> : i.productName}
-                            </TableCell>
-                            <TableCell align="right">{formatPrice(i.unitPrice)}</TableCell>
-                            <TableCell align="right">{i.quantity}</TableCell>
-                            <TableCell align="right">{formatPrice(i.lineTotal)}</TableCell>
-                          </TableRow>
-                        ))}
-                        <TableRow>
-                          <TableCell colSpan={3} align="right" sx={{ fontWeight: 600, borderBottom: 0 }}>Toplam</TableCell>
-                          <TableCell align="right" sx={{ fontWeight: 700, color: 'primary.main', borderBottom: 0 }}>{formatPrice(o.total)}</TableCell>
-                        </TableRow>
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
-                  {o.shippingAddress && (
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>Teslimat adresi: {o.shippingAddress}</Typography>
-                  )}
-                </AccordionDetails>
-              </Accordion>
-            )
-          })}
-        </Box>
+        <Stack spacing={3}>
+          {data.map((o) => <Reveal key={o.id}><OrderCard order={o} /></Reveal>)}
+        </Stack>
       )}
-    </>
+    </Page>
   )
 }

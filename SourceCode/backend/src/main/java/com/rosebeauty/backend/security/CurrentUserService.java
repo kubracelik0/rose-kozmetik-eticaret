@@ -1,12 +1,14 @@
 package com.rosebeauty.backend.security;
 
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Locale;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import com.rosebeauty.backend.entity.AppUser;
 import com.rosebeauty.backend.entity.Role;
@@ -14,48 +16,41 @@ import com.rosebeauty.backend.exception.ForbiddenException;
 import com.rosebeauty.backend.exception.UnauthorizedException;
 import com.rosebeauty.backend.repository.AppUserRepository;
 
-import jakarta.servlet.http.HttpServletRequest;
-import lombok.RequiredArgsConstructor;
-
 /**
- * İsteği yapan kullanıcıyı bulur.
- *
- * TODO (Firebase): Şimdilik kullanıcı "X-User-Uid" başlığından okunuyor (geçici, güvenli değil).
- * Firebase eklenince "Authorization: Bearer <idToken>" doğrulanacak ve UID token'dan alınacak.
+ * İsteği yapan kullanıcıyı bulur. Kullanıcı, Spring Security'nin doğruladığı
+ * Firebase ID token'ından (sub = Firebase UID, email, name) okunur.
+ * İlk kez gelen kullanıcı veritabanına kaydedilir.
  */
 @Service
-@RequiredArgsConstructor
 public class CurrentUserService {
 
-    public static final String UID_HEADER = "X-User-Uid";
-    public static final String EMAIL_HEADER = "X-User-Email";
-    public static final String NAME_HEADER = "X-User-Name";
-
     private final AppUserRepository userRepository;
+    private final List<String> adminEmails;
+
+    public CurrentUserService(AppUserRepository userRepository,
+                              @Value("${app.admin-emails:}") List<String> adminEmails) {
+        this.userRepository = userRepository;
+        this.adminEmails = adminEmails.stream().map(e -> e.trim().toLowerCase(Locale.ROOT)).filter(e -> !e.isEmpty()).toList();
+    }
 
     /** Giriş yapmış kullanıcıyı döndürür; ilk kez geliyorsa kaydını oluşturur. */
     @Transactional
     public AppUser requireUser() {
-        HttpServletRequest request = currentRequest();
-        String uid = request.getHeader(UID_HEADER);
-        if (uid == null || uid.isBlank()) {
-            throw new UnauthorizedException("Bu işlem için giriş yapmalısınız");
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !(authentication.getPrincipal() instanceof Jwt jwt)) {
+            throw new UnauthorizedException("You need to sign in to do this");
         }
-        String email = request.getHeader(EMAIL_HEADER);
-        String name = decode(request.getHeader(NAME_HEADER));
+        String uid = jwt.getSubject();
+        String email = jwt.getClaimAsString("email");
+        String name = jwt.getClaimAsString("name");
+        Role role = email != null && adminEmails.contains(email.toLowerCase(Locale.ROOT)) ? Role.ADMIN : Role.USER;
 
-        return userRepository.findByFirebaseUid(uid)
-            .map(user -> {
-                if (email != null && !email.isBlank()) user.setEmail(email);
-                if (name != null && !name.isBlank()) user.setDisplayName(name);
-                return user;
-            })
-            .orElseGet(() -> userRepository.save(AppUser.builder()
-                .firebaseUid(uid)
-                .email(email)
-                .displayName(name)
-                .role(Role.USER)
-                .build()));
+        AppUser user = userRepository.findByFirebaseUid(uid)
+            .orElseGet(() -> AppUser.builder().firebaseUid(uid).build());
+        if (email != null) user.setEmail(email);
+        if (name != null && !name.isBlank()) user.setDisplayName(name);
+        user.setRole(role);
+        return userRepository.save(user);
     }
 
     /** Admin değilse 403 hatası verir. */
@@ -63,24 +58,8 @@ public class CurrentUserService {
     public AppUser requireAdmin() {
         AppUser user = requireUser();
         if (user.getRole() != Role.ADMIN) {
-            throw new ForbiddenException("Bu işlem için admin yetkisi gerekir");
+            throw new ForbiddenException("Admin permission required");
         }
         return user;
-    }
-
-    // Ön yüz Türkçe karakterler için adı URL-kodlu gönderir (ör. Ay%C5%9Fe)
-    private static String decode(String value) {
-        if (value == null) return null;
-        try {
-            return URLDecoder.decode(value, StandardCharsets.UTF_8);
-        } catch (IllegalArgumentException e) {
-            return value;
-        }
-    }
-
-    private HttpServletRequest currentRequest() {
-        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        if (attrs == null) throw new UnauthorizedException("İstek bilgisi bulunamadı");
-        return attrs.getRequest();
     }
 }

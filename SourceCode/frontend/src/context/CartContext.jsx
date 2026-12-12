@@ -13,6 +13,7 @@ function loadCart() {
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState(loadCart)
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   // Sepet tarayıcıda saklanır, sayfa yenilense de kaybolmaz
   useEffect(() => {
@@ -53,12 +54,14 @@ export function CartProvider({ children }) {
   }, [])
 
   const clear = useCallback(() => setItems([]), [])
+  const openDrawer = useCallback(() => setDrawerOpen(true), [])
+  const closeDrawer = useCallback(() => setDrawerOpen(false), [])
 
   const value = useMemo(() => {
     const count = items.reduce((s, i) => s + i.quantity, 0)
     const total = items.reduce((s, i) => s + Number(i.price) * i.quantity, 0)
-    return { items, count, total, addItem, updateQuantity, removeItem, clear }
-  }, [items, addItem, updateQuantity, removeItem, clear])
+    return { items, count, total, addItem, updateQuantity, removeItem, clear, drawerOpen, openDrawer, closeDrawer }
+  }, [items, addItem, updateQuantity, removeItem, clear, drawerOpen, openDrawer, closeDrawer])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

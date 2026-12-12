@@ -1,46 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, Link as RouterLink } from 'react-router-dom'
-import {
-  Box, Typography, Button, Stack, IconButton, Divider, Alert, TextField, Card, CardContent, Chip, Paper,
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import RemoveIcon from '@mui/icons-material/Remove'
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart'
-import QuestionAnswerOutlinedIcon from '@mui/icons-material/QuestionAnswerOutlined'
-import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied'
+import { Box, Container, Typography, Button, Stack, Divider, Alert, TextField, Tabs, Tab, IconButton, Tooltip, Skeleton } from '@mui/material'
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
+import FavoriteIcon from '@mui/icons-material/Favorite'
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
+import AutorenewIcon from '@mui/icons-material/Autorenew'
+import EcoOutlinedIcon from '@mui/icons-material/SpaOutlined'
 import api from '../api/axios'
 import useApi from '../utils/useApi'
 import { formatPrice, formatDate, apiError } from '../utils/format'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
+import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
 import PageHeader from '../components/PageHeader'
 import ProductImage from '../components/ProductImage'
 import StockChip from '../components/StockChip'
-import Loading from '../components/Loading'
 import EmptyState from '../components/EmptyState'
+import ProductRow from '../components/ProductRow'
+import { QtyStepper } from '../components/CartDrawer'
+import { palette } from '../theme/theme'
 
-function QuantityPicker({ value, max, onChange }) {
-  return (
-    <Stack direction="row" sx={{ alignItems: 'center', border: 1, borderColor: 'primary.light', borderRadius: 999 }}>
-      <IconButton aria-label="Adedi azalt" onClick={() => onChange(value - 1)} disabled={value <= 1} color="primary">
-        <RemoveIcon />
-      </IconButton>
-      <Typography sx={{ minWidth: 32, textAlign: 'center', fontWeight: 600 }} aria-live="polite">{value}</Typography>
-      <IconButton aria-label="Adedi artır" onClick={() => onChange(value + 1)} disabled={value >= max} color="primary">
-        <AddIcon />
-      </IconButton>
-    </Stack>
-  )
-}
-
-function Questions({ productId }) {
+function Questions({ productId, onCount }) {
   const { user } = useAuth()
   const notify = useNotify()
   const { data, loading, error, setData } = useApi(`/products/${productId}/questions`)
   const [text, setText] = useState('')
   const [sending, setSending] = useState(false)
   const tooShort = text.trim().length > 0 && text.trim().length < 5
+
+  useEffect(() => {
+    if (data) onCount?.(data.length)
+  }, [data, onCount])
 
   const submit = async (e) => {
     e.preventDefault()
@@ -50,7 +41,7 @@ function Questions({ productId }) {
       const { data: created } = await api.post(`/products/${productId}/questions`, { question: text.trim() })
       setData((list) => [created, ...(list || [])])
       setText('')
-      notify('Sorun iletildi, en kısa sürede cevaplanacak 💌')
+      notify('Question sent! We’ll answer soon 💌')
     } catch (err) {
       notify(apiError(err), 'error')
     } finally {
@@ -59,62 +50,43 @@ function Questions({ productId }) {
   }
 
   return (
-    <Box component="section" aria-labelledby="soru-cevap" sx={{ mt: 6 }}>
-      <Typography id="soru-cevap" variant="h5" component="h2" color="primary.dark" sx={{ mb: 2 }}>
-        Soru & Cevap
-      </Typography>
-
+    <Box>
       {user ? (
-        <Paper component="form" onSubmit={submit} sx={{ p: 2, mb: 3, borderRadius: 4 }}>
+        <Box component="form" onSubmit={submit} sx={{ mb: 4 }}>
           <TextField
-            label="Bu ürünle ilgili sorunu yaz"
+            label="Ask a question about this product"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            fullWidth
-            multiline
-            minRows={2}
+            fullWidth multiline minRows={2}
             error={tooShort}
-            helperText={tooShort ? 'Soru en az 5 karakter olmalı' : `${text.length}/1000`}
+            helperText={tooShort ? 'Please write at least 5 characters' : `${text.length}/1000`}
             slotProps={{ htmlInput: { maxLength: 1000 } }}
           />
-          <Box sx={{ textAlign: 'right', mt: 1 }}>
-            <Button type="submit" variant="contained" disabled={sending || text.trim().length < 5} loading={sending}>
-              Soruyu Gönder
-            </Button>
-          </Box>
-        </Paper>
+          <Button type="submit" variant="contained" sx={{ mt: 1 }} disabled={text.trim().length < 5} loading={sending}>Ask question</Button>
+        </Box>
       ) : (
-        <Alert severity="info" sx={{ mb: 3 }}>
-          Soru sormak için <RouterLink to="/login">giriş yap</RouterLink>.
+        <Alert severity="info" icon={false} sx={{ mb: 4, bgcolor: palette.blush }}>
+          Have a question? <RouterLink to="/login" state={{ from: `/products/${productId}` }}>Sign in</RouterLink> to ask.
         </Alert>
       )}
 
-      {loading ? <Loading /> : error ? <Alert severity="error">{error}</Alert> : data.length === 0 ? (
-        <EmptyState icon={<QuestionAnswerOutlinedIcon />} title="Henüz soru sorulmamış" text="İlk soruyu sen sor!" />
+      {loading ? <Skeleton variant="rounded" height={90} /> : error ? <Alert severity="error">{error}</Alert> : data.length === 0 ? (
+        <Typography color="text.secondary">No questions yet — be the first to ask!</Typography>
       ) : (
-        <Stack spacing={2}>
+        <Stack divider={<Divider flexItem />} spacing={3}>
           {data.map((q) => (
-            <Card key={q.id} variant="outlined" sx={{ boxShadow: 'none' }}>
-              <CardContent>
-                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1 }}>
-                  <Chip size="small" label="S" color="primary" />
-                  <Typography sx={{ fontWeight: 600 }}>{q.question}</Typography>
-                </Stack>
-                <Typography variant="caption" color="text.secondary">{q.askedBy} · {formatDate(q.askedAt)}</Typography>
-                <Divider sx={{ my: 1.5 }} />
-                {q.answer ? (
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-                    <Chip size="small" label="C" color="secondary" />
-                    <Box>
-                      <Typography>{q.answer}</Typography>
-                      <Typography variant="caption" color="text.secondary">Rosé Beauty · {formatDate(q.answeredAt)}</Typography>
-                    </Box>
-                  </Stack>
-                ) : (
-                  <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>Cevap bekleniyor...</Typography>
-                )}
-              </CardContent>
-            </Card>
+            <Box key={q.id}>
+              <Typography sx={{ fontWeight: 600 }}>Q: {q.question}</Typography>
+              <Typography variant="caption" color="text.secondary">{q.askedBy} · {formatDate(q.askedAt)}</Typography>
+              {q.answer ? (
+                <Box sx={{ mt: 1.5, pl: 2, borderLeft: `3px solid ${palette.pink}` }}>
+                  <Typography>{q.answer}</Typography>
+                  <Typography variant="caption" color="text.secondary">Rosé Beauty team · {formatDate(q.answeredAt)}</Typography>
+                </Box>
+              ) : (
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1, fontStyle: 'italic' }}>Waiting for an answer…</Typography>
+              )}
+            </Box>
           ))}
         </Stack>
       )}
@@ -124,74 +96,132 @@ function Questions({ productId }) {
 
 export default function ProductDetail() {
   const { id } = useParams()
+  return <ProductView key={id} id={id} />
+}
+
+function ProductView({ id }) {
   const { data: product, loading, error } = useApi(`/products/${id}`)
-  const { addItem, items } = useCart()
+  const related = useApi(product?.categoryId ? `/products?categoryId=${product.categoryId}` : null, { skip: !product?.categoryId })
+  const { addItem, items, openDrawer } = useCart()
+  const wishlist = useWishlist()
   const notify = useNotify()
   const [qty, setQty] = useState(1)
+  const [tab, setTab] = useState(0)
+  const [qCount, setQCount] = useState(null)
 
-  if (loading) return <Loading />
+  if (loading) {
+    return (
+      <Container maxWidth="lg" sx={{ py: 5 }}>
+        <Box sx={{ display: 'grid', gap: 6, gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' } }}>
+          <Skeleton variant="rounded" sx={{ aspectRatio: '1', height: 'auto' }} />
+          <Box><Skeleton width="40%" /><Skeleton height={60} /><Skeleton width="30%" /><Skeleton height={140} /></Box>
+        </Box>
+      </Container>
+    )
+  }
   if (error) {
     return (
-      <EmptyState icon={<SentimentDissatisfiedIcon />} title="Ürün bulunamadı" text={error}
-        action={<Button variant="contained" component={RouterLink} to="/products">Ürünlere dön</Button>} />
+      <Container maxWidth="md" sx={{ py: 6 }}>
+        <EmptyState title="We couldn’t find that product" text={error}
+          action={<Button variant="contained" component={RouterLink} to="/products">Back to shop</Button>} />
+      </Container>
     )
   }
 
   const inCart = items.find((i) => i.productId === product.id)?.quantity ?? 0
   const available = product.stock - inCart
+  const loved = wishlist.has(product.id)
+  const others = (related.data || []).filter((p) => p.id !== product.id)
 
   const handleAdd = () => {
     const added = addItem(product, qty)
-    if (added === 0) notify('Bu üründen stokta daha fazla yok', 'warning')
-    else if (added < qty) notify(`Stok sınırı nedeniyle ${added} adet eklendi`, 'warning')
-    else notify(`${added} adet sepete eklendi 💗`)
+    if (added === 0) notify('You already have all our stock in your bag', 'warning')
+    else {
+      if (added < qty) notify(`Only ${added} more available — added to bag`, 'warning')
+      openDrawer()
+    }
     setQty(1)
   }
 
   return (
-    <>
-      <PageHeader
-        title=""
-        crumbs={[
-          { label: 'Ürünler', to: '/products' },
-          ...(product.categoryName ? [{ label: product.categoryName, to: `/products?category=${product.categoryId}` }] : []),
-          { label: product.name },
-        ]}
-      />
-      <Box sx={{ display: 'grid', gap: { xs: 3, md: 6 }, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-        <Box sx={{ borderRadius: 6, overflow: 'hidden', boxShadow: '0 12px 32px rgba(233,30,140,.12)' }}>
-          <ProductImage src={product.imageUrl} alt={product.name} />
+    <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }} className="fade-in">
+      <PageHeader crumbs={[
+        { label: 'Shop', to: '/products' },
+        ...(product.categoryName ? [{ label: product.categoryName, to: `/products?category=${product.categoryId}` }] : []),
+        { label: product.name },
+      ]} />
+
+      <Box sx={{ display: 'grid', gap: { xs: 4, md: 8 }, gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' }, alignItems: 'start' }}>
+        <Box sx={{ '&:hover img': { transform: 'scale(1.04)' } }}>
+          <ProductImage src={product.imageUrl} alt={product.name} rounded={16} />
         </Box>
-        <Stack spacing={2}>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>{product.brand}</Typography>
-          <Typography variant="h4" component="h1" color="primary.dark" sx={{ mt: '0 !important' }}>{product.name}</Typography>
-          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-            <Typography variant="h4" color="primary.main" sx={{ fontWeight: 700 }}>{formatPrice(product.price)}</Typography>
-            <StockChip stock={product.stock} size="medium" />
+
+        <Box sx={{ position: { md: 'sticky' }, top: { md: 120 } }}>
+          {product.bestseller && <Typography variant="overline" sx={{ bgcolor: palette.pink, px: 1.25, py: 0.25, borderRadius: 999 }}>Bestseller</Typography>}
+          <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.8rem' }, mt: 1.5 }}>{product.name}</Typography>
+          <Typography color="text.secondary" sx={{ mt: 0.5 }}>{product.brand} · {product.categoryName}</Typography>
+          <Stack direction="row" spacing={2} sx={{ alignItems: 'center', mt: 2.5 }}>
+            <Typography sx={{ fontSize: '1.6rem', fontWeight: 700 }}>{formatPrice(product.price)}</Typography>
+            <StockChip stock={product.stock} />
           </Stack>
-          {product.description && <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>{product.description}</Typography>}
-          <Divider />
+          <Typography sx={{ mt: 2.5, fontSize: '1.05rem' }}>{product.description}</Typography>
+
+          <Divider sx={{ my: 3.5 }} />
+
           {product.stock > 0 ? (
             <>
-              <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 2 }}>
-                <QuantityPicker value={qty} max={Math.max(1, available)} onChange={setQty} />
-                <Button variant="contained" size="large" startIcon={<AddShoppingCartIcon />} onClick={handleAdd}
-                  disabled={available <= 0} sx={{ flexGrow: 1 }}>
-                  Sepete Ekle
+              <Typography variant="body2" sx={{ fontWeight: 600, mb: 1 }}>Quantity</Typography>
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+                <QtyStepper value={qty} max={Math.max(1, available)} onChange={setQty} label={product.name} size="medium" />
+                <Button variant="contained" size="large" onClick={handleAdd} disabled={available <= 0} sx={{ flexGrow: 1 }}>
+                  Add to bag — {formatPrice(Number(product.price) * qty)}
                 </Button>
+                <Tooltip title={loved ? 'Remove from wishlist' : 'Save to wishlist'}>
+                  <IconButton onClick={() => notify(wishlist.toggle(product.id) ? 'Saved to your wishlist ♡' : 'Removed from wishlist', 'info')}
+                    aria-pressed={loved} aria-label="Toggle wishlist" sx={{ border: 1, borderColor: 'divider', width: 50, height: 50 }}>
+                    {loved ? <FavoriteIcon sx={{ color: palette.deep }} /> : <FavoriteBorderIcon />}
+                  </IconButton>
+                </Tooltip>
               </Stack>
-              {inCart > 0 && (
-                <Typography variant="body2" color="text.secondary">
-                  Sepetinde bu üründen {inCart} adet var. <RouterLink to="/cart">Sepete git</RouterLink>
-                </Typography>
-              )}
+              {inCart > 0 && <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{inCart} already in your bag.</Typography>}
             </>
           ) : (
-            <Alert severity="warning">Bu ürün şu an stokta yok.</Alert>
+            <Alert severity="warning">This one’s sold out right now. Check back soon!</Alert>
           )}
-        </Stack>
+
+          <Stack spacing={1.25} sx={{ mt: 3.5, bgcolor: palette.gray, borderRadius: 3, p: 2.5 }}>
+            {[
+              [<LocalShippingOutlinedIcon key="s" fontSize="small" />, 'Free shipping, pay on delivery'],
+              [<AutorenewIcon key="r" fontSize="small" />, '14-day easy returns'],
+              [<EcoOutlinedIcon key="e" fontSize="small" />, 'Cruelty-free & dermatologist tested'],
+            ].map(([icon, text]) => (
+              <Stack key={text} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>{icon}<Typography variant="body2">{text}</Typography></Stack>
+            ))}
+          </Stack>
+        </Box>
       </Box>
-      <Questions productId={product.id} />
-    </>
+
+      <Box sx={{ mt: { xs: 6, md: 10 } }}>
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} aria-label="Product information" sx={{ borderBottom: 1, borderColor: 'divider' }} variant="scrollable">
+          <Tab label="Description" id="tab-0" aria-controls="panel-0" />
+          <Tab label="How to use" id="tab-1" aria-controls="panel-1" />
+          <Tab label={`Q&A${qCount != null ? ` (${qCount})` : ''}`} id="tab-2" aria-controls="panel-2" />
+        </Tabs>
+        <Box role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} sx={{ py: 4, maxWidth: 760 }}>
+          {tab === 0 && <Typography sx={{ fontSize: '1.05rem' }}>{product.description || 'No description yet.'}</Typography>}
+          {tab === 1 && <Typography sx={{ fontSize: '1.05rem' }}>{product.howToUse || 'Apply as needed. Love it daily.'}</Typography>}
+          <Box sx={{ display: tab === 2 ? 'block' : 'none' }}>
+            <Questions productId={product.id} onCount={setQCount} />
+          </Box>
+        </Box>
+      </Box>
+
+      {others.length > 0 && (
+        <Box sx={{ mt: { xs: 4, md: 8 } }}>
+          <Typography variant="h4" component="h2" sx={{ mb: 4 }}>You may also like</Typography>
+          <ProductRow products={others} label="Related products" />
+        </Box>
+      )}
+    </Container>
   )
 }

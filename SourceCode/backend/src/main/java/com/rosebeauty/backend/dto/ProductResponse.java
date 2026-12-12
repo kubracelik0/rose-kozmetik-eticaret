@@ -11,6 +11,8 @@ public record ProductResponse(
         BigDecimal price,
         Integer stock,
         String imageUrl,
+        String howToUse,
+        Boolean bestseller,
         Long categoryId,
         String categoryName,
         LocalDateTime createdAt) {}

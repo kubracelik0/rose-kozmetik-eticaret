@@ -37,6 +37,14 @@ public class Product {
     @Column(length = 500)
     private String imageUrl;
 
+    @Column(length = 2000)
+    private String howToUse;
+
+    // Ana sayfada "Bestseller" olarak öne çıkar
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean bestseller = false;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private Category category;

@@ -4,4 +4,4 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record AnswerRequest(
-        @NotBlank(message = "Cevap boş olamaz") @Size(max = 2000) String answer) {}
+        @NotBlank(message = "Answer cannot be empty") @Size(max = 2000) String answer) {}

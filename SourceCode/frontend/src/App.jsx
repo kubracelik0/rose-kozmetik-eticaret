@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { Box, Container } from '@mui/material'
+import { Box } from '@mui/material'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import CartDrawer from './components/CartDrawer'
 import RequireAuth from './components/RequireAuth'
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -12,14 +13,16 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import OrderHistory from './pages/OrderHistory'
 import Contact from './pages/Contact'
+import Wishlist from './pages/Wishlist'
 import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return null
 }
 
@@ -28,7 +31,8 @@ export default function App() {
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <ScrollToTop />
       <Navbar />
-      <Container component="main" maxWidth="lg" sx={{ flex: 1, py: 4 }}>
+      <CartDrawer />
+      <Box component="main" sx={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
@@ -38,10 +42,11 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/orders" element={<RequireAuth><OrderHistory /></RequireAuth>} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/admin" element={<RequireAuth adminOnly><Admin /></RequireAuth>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </Container>
+      </Box>
       <Footer />
     </Box>
   )

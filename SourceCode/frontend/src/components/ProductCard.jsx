@@ -1,46 +1,89 @@
 import { Link as RouterLink } from 'react-router-dom'
-import { Card, CardActionArea, CardContent, CardActions, Typography, Button, Box } from '@mui/material'
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart'
+import { Box, Typography, IconButton, Button, Chip, Tooltip } from '@mui/material'
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
+import FavoriteIcon from '@mui/icons-material/Favorite'
 import ProductImage from './ProductImage'
-import StockChip from './StockChip'
+import { badgeFor } from './StockChip'
 import { formatPrice } from '../utils/format'
 import { useCart } from '../context/CartContext'
+import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
+import { palette } from '../theme/theme'
+
+// Kısa slogan: açıklamanın ilk cümlesi
+const tagline = (p) => (p.description || '').split(/(?<=[.!?])\s/)[0]
 
 export default function ProductCard({ product }) {
-  const { addItem } = useCart()
+  const { addItem, openDrawer } = useCart()
+  const wishlist = useWishlist()
   const notify = useNotify()
+  const loved = wishlist.has(product.id)
+  const badge = badgeFor(product)
 
-  const handleAdd = () => {
+  const handleAdd = (e) => {
+    e.preventDefault()
     const added = addItem(product, 1)
-    if (added > 0) notify(`${product.name} sepete eklendi 💗`)
-    else notify('Bu üründen stokta daha fazla yok', 'warning')
+    if (added > 0) openDrawer()
+    else notify('No more of this one in stock', 'warning')
+  }
+
+  const handleLove = (e) => {
+    e.preventDefault()
+    const added = wishlist.toggle(product.id)
+    notify(added ? 'Saved to your wishlist ♡' : 'Removed from wishlist', 'info')
   }
 
   return (
-    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', transition: 'transform .2s, box-shadow .2s',
-      '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 12px 28px rgba(233, 30, 140, 0.16)' } }}>
-      <CardActionArea component={RouterLink} to={`/products/${product.id}`} sx={{ flexGrow: 1, alignItems: 'stretch' }}>
+    <Box
+      component={RouterLink}
+      to={`/products/${product.id}`}
+      sx={{
+        display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', height: '100%',
+        '&:hover img': { transform: 'scale(1.05)' },
+        '&:hover .quick-add, &:focus-within .quick-add': { opacity: 1, transform: 'none' },
+      }}
+    >
+      <Box sx={{ position: 'relative' }}>
         <ProductImage src={product.imageUrl} alt={product.name} />
-        <CardContent>
-          <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
-            {product.brand}
+        {badge && (
+          <Chip size="small" label={badge.label} sx={{ position: 'absolute', top: 12, left: 12, height: 24, fontSize: 12, ...badge.sx }} />
+        )}
+        <Tooltip title={loved ? 'Remove from wishlist' : 'Add to wishlist'}>
+          <IconButton
+            onClick={handleLove}
+            aria-label={loved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+            aria-pressed={loved}
+            size="small"
+            sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'rgba(255,255,255,.85)', '&:hover': { bgcolor: '#fff' } }}
+          >
+            {loved ? <FavoriteIcon fontSize="small" sx={{ color: palette.deep }} /> : <FavoriteBorderIcon fontSize="small" />}
+          </IconButton>
+        </Tooltip>
+        {product.stock > 0 && (
+          <Button
+            className="quick-add"
+            onClick={handleAdd}
+            variant="contained"
+            size="small"
+            aria-label={`Add ${product.name} to bag`}
+            sx={{
+              position: 'absolute', left: 12, right: 12, bottom: 12,
+              opacity: { xs: 1, md: 0 }, transform: { xs: 'none', md: 'translateY(8px)' }, transition: 'all .25s ease',
+            }}
+          >
+            Add to bag — {formatPrice(product.price)}
+          </Button>
+        )}
+      </Box>
+      <Box sx={{ pt: 1.75, display: 'flex', justifyContent: 'space-between', gap: 1.5, alignItems: 'flex-start' }}>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography sx={{ fontWeight: 600, lineHeight: 1.3, fontSize: { xs: '0.92rem', sm: '1rem' } }}>{product.name}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25, display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+            {tagline(product)}
           </Typography>
-          <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.3, minHeight: '2.6em' }}>
-            {product.name}
-          </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 0.5, mt: 1 }}>
-            <Typography variant="h6" color="primary.main" sx={{ fontSize: { xs: '1.05rem', sm: '1.25rem' } }}>{formatPrice(product.price)}</Typography>
-            <StockChip stock={product.stock} />
-          </Box>
-        </CardContent>
-      </CardActionArea>
-      <CardActions sx={{ px: 2, pb: 2 }}>
-        <Button fullWidth variant="contained" startIcon={<AddShoppingCartIcon />} disabled={product.stock <= 0} onClick={handleAdd}
-          sx={{ whiteSpace: 'nowrap', px: { xs: 1, sm: 2.75 }, '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inherit' } } }}>
-          {product.stock <= 0 ? 'Tükendi' : 'Sepete Ekle'}
-        </Button>
-      </CardActions>
-    </Card>
+        </Box>
+        <Typography sx={{ fontWeight: 600, whiteSpace: 'nowrap', fontSize: { xs: '0.92rem', sm: '1rem' } }}>{formatPrice(product.price)}</Typography>
+      </Box>
+    </Box>
   )
 }

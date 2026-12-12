@@ -27,7 +27,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNoResource(NoResourceFoundException ex) {
-        return build(HttpStatus.NOT_FOUND, "Adres bulunamadı", null);
+        return build(HttpStatus.NOT_FOUND, "Not found", null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors()
             .forEach(e -> fieldErrors.putIfAbsent(e.getField(), e.getDefaultMessage()));
-        return build(HttpStatus.BAD_REQUEST, "Geçersiz veri", fieldErrors);
+        return build(HttpStatus.BAD_REQUEST, "Invalid data", fieldErrors);
     }
 
     @ExceptionHandler({BadRequestException.class, IllegalArgumentException.class})
@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
     public ResponseEntity<Map<String, Object>> handleUnreadable(Exception ex) {
-        return build(HttpStatus.BAD_REQUEST, "İstek gövdesi ya da parametre hatalı", null);
+        return build(HttpStatus.BAD_REQUEST, "Malformed request body or parameter", null);
     }
 
     @ExceptionHandler(ConflictException.class)
@@ -65,8 +65,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleOther(Exception ex) {
-        log.error("Beklenmeyen hata", ex);
-        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Beklenmeyen bir hata oluştu", null);
+        log.error("Unexpected error", ex);
+        return build(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred", null);
     }
 
     private ResponseEntity<Map<String, Object>> build(HttpStatus status, String message, Object details) {

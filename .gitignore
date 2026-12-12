@@ -17,3 +17,8 @@ target/
 .DS_Store
 Thumbs.db
 *.log
+
+# Yüklenen görseller ve ekran görüntüleri
+SourceCode/backend/uploads/
+screenshots/
+SourceCode/frontend/.admin-test-credentials.txt

@@ -11,7 +11,10 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId)
+if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+  console.error('Firebase config missing: check frontend/.env (see .env.example).')
+}
 
-// Ayarlar girilmediyse Firebase başlatılmaz; uygulama geçici (geliştirme) girişini kullanır
-export const auth = isFirebaseConfigured ? getAuth(initializeApp(firebaseConfig)) : null
+const app = initializeApp(firebaseConfig)
+export const auth = getAuth(app)
+auth.languageCode = 'en'

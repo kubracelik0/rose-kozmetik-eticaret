@@ -47,7 +47,7 @@ public class MessageService {
     @Transactional
     public MessageResponse reply(Long id, String reply) {
         ContactMessage m = messageRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Mesaj bulunamadı: " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("Message not found: " + id));
         m.setReply(reply.trim());
         m.setRepliedAt(LocalDateTime.now());
         return DtoMapper.toDto(m);

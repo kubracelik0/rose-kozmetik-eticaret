@@ -1,56 +1,76 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signOut as firebaseSignOut,
+  sendPasswordResetEmail,
+} from 'firebase/auth'
+import { auth } from '../firebase'
 import api from '../api/axios'
-import { loadAuth, saveAuth } from './authStorage'
 
 const AuthContext = createContext(null)
 
-// Geçici (geliştirme) girişi: e-postadan sabit bir kullanıcı kimliği üretilir.
-// admin@rosebeauty.com ile girilirse arka uçtaki örnek admin hesabı (dev-admin) kullanılır.
-// TODO (Firebase): signInWithEmailAndPassword / createUserWithEmailAndPassword ile değiştirilecek.
-const ADMIN_EMAIL = 'admin@rosebeauty.com'
-const devUid = (email) => (email.toLowerCase() === ADMIN_EMAIL ? 'dev-admin' : `dev-${email.toLowerCase()}`)
+// Arka uçtan kullanıcının rolünü (USER / ADMIN) alır; ilk girişte arka uç kaydı oluşturur
+async function loadProfile(fbUser) {
+  const { data } = await api.get('/users/me')
+  return {
+    uid: fbUser.uid,
+    email: fbUser.email,
+    displayName: fbUser.displayName || data.displayName,
+    role: data.role,
+  }
+}
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(loadAuth)
+  const [user, setUser] = useState(null)
+  const [initializing, setInitializing] = useState(true)
 
-  const signIn = useCallback(async ({ email, displayName }) => {
-    const draft = { uid: devUid(email.trim()), email: email.trim(), displayName: displayName?.trim() || null }
-    saveAuth(draft)
-    try {
-      // Arka uç kullanıcıyı tanır / ilk kez geliyorsa kaydeder ve rolünü döndürür
-      const { data } = await api.get('/users/me')
-      const full = { ...draft, displayName: data.displayName || draft.displayName, role: data.role }
-      saveAuth(full)
-      setUser(full)
-      return full
-    } catch (err) {
-      saveAuth(null)
-      throw err
-    }
+  useEffect(() => {
+    return onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        setUser(null)
+        setInitializing(false)
+        return
+      }
+      try {
+        setUser(await loadProfile(fbUser))
+      } catch {
+        // Arka uca ulaşılamazsa en azından giriş bilgisini göster
+        setUser({ uid: fbUser.uid, email: fbUser.email, displayName: fbUser.displayName, role: 'USER' })
+      } finally {
+        setInitializing(false)
+      }
+    })
   }, [])
 
-  const signOut = useCallback(() => {
-    saveAuth(null)
+  const signIn = useCallback(async ({ email, password }) => {
+    const { user: fbUser } = await signInWithEmailAndPassword(auth, email.trim(), password)
+    const profile = await loadProfile(fbUser)
+    setUser(profile)
+    return profile
+  }, [])
+
+  const register = useCallback(async ({ name, email, password }) => {
+    const { user: fbUser } = await createUserWithEmailAndPassword(auth, email.trim(), password)
+    await updateProfile(fbUser, { displayName: name.trim() })
+    await fbUser.getIdToken(true) // adın token'a yansıması için yenile
+    const profile = await loadProfile(fbUser)
+    setUser(profile)
+    return profile
+  }, [])
+
+  const signOut = useCallback(async () => {
+    await firebaseSignOut(auth)
     setUser(null)
   }, [])
 
-  // Sayfa yenilenince rolü sunucudan tazele
-  useEffect(() => {
-    if (!loadAuth()) return
-    api.get('/users/me')
-      .then(({ data }) => {
-        const stored = loadAuth()
-        if (!stored) return
-        const full = { ...stored, role: data.role }
-        saveAuth(full)
-        setUser(full)
-      })
-      .catch(() => {})
-  }, [])
+  const resetPassword = useCallback((email) => sendPasswordResetEmail(auth, email.trim()), [])
 
   const value = useMemo(
-    () => ({ user, isAdmin: user?.role === 'ADMIN', signIn, signOut }),
-    [user, signIn, signOut],
+    () => ({ user, initializing, isAdmin: user?.role === 'ADMIN', signIn, register, signOut, resetPassword }),
+    [user, initializing, signIn, register, signOut, resetPassword],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

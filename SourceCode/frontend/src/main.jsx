@@ -5,8 +5,10 @@ import { ThemeProvider, CssBaseline } from '@mui/material'
 import theme from './theme/theme'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
+import { WishlistProvider } from './context/WishlistContext'
 import { SnackbarProvider } from './context/SnackbarContext'
 import App from './App.jsx'
+import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -15,9 +17,11 @@ createRoot(document.getElementById('root')).render(
       <BrowserRouter>
         <SnackbarProvider>
           <AuthProvider>
-            <CartProvider>
-              <App />
-            </CartProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <App />
+              </CartProvider>
+            </WishlistProvider>
           </AuthProvider>
         </SnackbarProvider>
       </BrowserRouter>

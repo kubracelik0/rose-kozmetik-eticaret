@@ -4,4 +4,4 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 public record StockUpdateRequest(
-        @NotNull(message = "Stok zorunludur") @Min(value = 0, message = "Stok negatif olamaz") Integer stock) {}
+        @NotNull(message = "Stock is required") @Min(value = 0, message = "Stock cannot be negative") Integer stock) {}

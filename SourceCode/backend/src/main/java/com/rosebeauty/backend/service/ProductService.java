@@ -76,18 +76,20 @@ public class ProductService {
 
     Product getProduct(Long id) {
         return productRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Ürün bulunamadı: " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + id));
     }
 
     private void apply(Product product, ProductRequest req) {
         Category category = categoryRepository.findById(req.categoryId())
-            .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadı: " + req.categoryId()));
+            .orElseThrow(() -> new ResourceNotFoundException("Category not found: " + req.categoryId()));
         product.setName(req.name().trim());
         product.setBrand(req.brand());
         product.setDescription(req.description());
         product.setPrice(req.price());
         product.setStock(req.stock());
         product.setImageUrl(req.imageUrl());
+        product.setHowToUse(req.howToUse());
+        product.setBestseller(Boolean.TRUE.equals(req.bestseller()));
         product.setCategory(category);
     }
 }

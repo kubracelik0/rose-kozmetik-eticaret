@@ -40,7 +40,7 @@ public class OrderService {
         Order order = Order.builder()
             .user(user)
             .orderDate(LocalDateTime.now())
-            .status(OrderStatus.HAZIRLANIYOR)
+            .status(OrderStatus.PREPARING)
             .shippingAddress(req.shippingAddress())
             .total(BigDecimal.ZERO)
             .build();
@@ -48,11 +48,11 @@ public class OrderService {
         BigDecimal total = BigDecimal.ZERO;
         for (Map.Entry<Long, Integer> entry : quantities.entrySet()) {
             Product product = productRepository.findById(entry.getKey())
-                .orElseThrow(() -> new ResourceNotFoundException("Ürün bulunamadı: " + entry.getKey()));
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + entry.getKey()));
             int qty = entry.getValue();
             if (product.getStock() < qty) {
-                throw new ConflictException("Yetersiz stok: " + product.getName()
-                    + " (stokta " + product.getStock() + " adet var)");
+                throw new ConflictException("Not enough stock for " + product.getName()
+                    + " (only " + product.getStock() + " left)");
             }
             product.setStock(product.getStock() - qty);
 
@@ -82,7 +82,7 @@ public class OrderService {
     @Transactional
     public OrderResponse updateStatus(Long orderId, OrderStatus status) {
         Order order = orderRepository.findById(orderId)
-            .orElseThrow(() -> new ResourceNotFoundException("Sipariş bulunamadı: " + orderId));
+            .orElseThrow(() -> new ResourceNotFoundException("Order not found: " + orderId));
         order.setStatus(status);
         return DtoMapper.toDto(order);
     }

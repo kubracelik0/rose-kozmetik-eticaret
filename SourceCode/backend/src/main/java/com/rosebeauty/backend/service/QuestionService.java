@@ -51,7 +51,7 @@ public class QuestionService {
     @Transactional
     public QuestionResponse answer(Long questionId, String answer) {
         ProductQuestion q = questionRepository.findById(questionId)
-            .orElseThrow(() -> new ResourceNotFoundException("Soru bulunamadı: " + questionId));
+            .orElseThrow(() -> new ResourceNotFoundException("Question not found: " + questionId));
         q.setAnswer(answer.trim());
         q.setAnsweredAt(LocalDateTime.now());
         return DtoMapper.toDto(q);

@@ -1,25 +1,45 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Box, TextField, InputAdornment, Chip, Stack, Alert, Button, Typography } from '@mui/material'
+import { Box, Container, TextField, InputAdornment, Chip, Stack, Alert, Button, Typography, MenuItem, Skeleton } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
-import SearchOffIcon from '@mui/icons-material/SearchOff'
 import useApi from '../utils/useApi'
 import PageHeader from '../components/PageHeader'
 import ProductGrid from '../components/ProductGrid'
-import Loading from '../components/Loading'
 import EmptyState from '../components/EmptyState'
+import { palette } from '../theme/theme'
+
+const SORTS = {
+  featured: { label: 'Featured', fn: (a, b) => Number(b.bestseller) - Number(a.bestseller) || b.id - a.id },
+  priceAsc: { label: 'Price: low to high', fn: (a, b) => a.price - b.price },
+  priceDesc: { label: 'Price: high to low', fn: (a, b) => b.price - a.price },
+  name: { label: 'Name: A–Z', fn: (a, b) => a.name.localeCompare(b.name) },
+}
+
+const BLURBS = {
+  Makeup: 'Easy, buildable colour that looks like you — just a little more awake.',
+  Skincare: 'The routine your skin has been asking for. Hydrate, protect, glow.',
+  Fragrance: 'Soft, wearable scents for every mood.',
+  Haircare: 'Shiny, healthy hair without the 12-step routine.',
+}
 
 export default function Products() {
   const [params, setParams] = useSearchParams()
   const category = params.get('category') || ''
   const q = params.get('q') || ''
+  const sort = params.get('sort') || 'featured'
   const [search, setSearch] = useState(q)
+  const searchRef = useRef(null)
+
+  useEffect(() => {
+    if (params.get('focus') === 'search') searchRef.current?.focus()
+  }, [params])
 
   // Yazmayı bitirince (300 ms) aramayı adrese yaz
   useEffect(() => {
     const t = setTimeout(() => {
       if (search.trim() === q) return
       const next = new URLSearchParams(params)
+      next.delete('focus')
       if (search.trim()) next.set('q', search.trim())
       else next.delete('q')
       setParams(next, { replace: true })
@@ -33,54 +53,75 @@ export default function Products() {
   const products = useApi(`/products?${query}`)
   const categories = useApi('/categories')
 
-  const selectCategory = (id) => {
+  const setParam = (key, value) => {
     const next = new URLSearchParams(params)
-    if (id) next.set('category', id)
-    else next.delete('category')
+    next.delete('focus')
+    if (value) next.set(key, value)
+    else next.delete(key)
     setParams(next)
   }
 
   const activeName = categories.data?.find((c) => String(c.id) === category)?.name
+  const sorted = useMemo(() => (products.data ? [...products.data].sort(SORTS[sort]?.fn || SORTS.featured.fn) : []), [products.data, sort])
 
   return (
     <>
-      <PageHeader
-        title={activeName || 'Tüm Ürünler'}
-        subtitle="Sana en çok yakışanı bul 💄"
-        crumbs={activeName ? [{ label: 'Ürünler', to: '/products' }, { label: activeName }] : [{ label: 'Ürünler' }]}
-      />
+      <Box sx={{ bgcolor: palette.blush }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }} className="fade-in">
+          <PageHeader
+            crumbs={activeName ? [{ label: 'Shop', to: '/products' }, { label: activeName }] : [{ label: 'Shop' }]}
+            title={activeName || 'Shop all'}
+            subtitle={BLURBS[activeName] || 'Everything we make, all in one place.'}
+          />
+          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }} role="group" aria-label="Filter by category">
+            <Chip label="All" onClick={() => setParam('category', '')} variant={category ? 'outlined' : 'filled'}
+              sx={category ? { bgcolor: '#fff', borderColor: '#fff' } : { bgcolor: 'text.primary', color: '#fff' }} />
+            {categories.data?.map((c) => {
+              const on = category === String(c.id)
+              return (
+                <Chip key={c.id} label={c.name} onClick={() => setParam('category', String(c.id))} aria-pressed={on}
+                  sx={on ? { bgcolor: 'text.primary', color: '#fff', '&:hover': { bgcolor: '#333' } } : { bgcolor: '#fff' }} />
+              )
+            })}
+          </Stack>
+        </Container>
+      </Box>
 
-      <Stack spacing={2} sx={{ mb: 3 }}>
-        <TextField
-          placeholder="Ürün ya da marka ara..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          slotProps={{
-            input: { startAdornment: <InputAdornment position="start"><SearchIcon color="primary" /></InputAdornment> },
-            htmlInput: { 'aria-label': 'Ürün ara' },
-          }}
-          sx={{ bgcolor: 'background.paper', borderRadius: 4, maxWidth: 520 }}
-        />
-        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }} role="group" aria-label="Kategori filtresi">
-          <Chip label="Tümü" color="primary" variant={category ? 'outlined' : 'filled'} onClick={() => selectCategory('')} />
-          {categories.data?.map((c) => (
-            <Chip key={c.id} label={c.name} color="primary" variant={category === String(c.id) ? 'filled' : 'outlined'}
-              onClick={() => selectCategory(String(c.id))} />
-          ))}
+      <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 4, justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
+          <TextField
+            inputRef={searchRef}
+            placeholder="Search products or brands"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            size="small"
+            slotProps={{
+              input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment>, sx: { borderRadius: 999 } },
+              htmlInput: { 'aria-label': 'Search products' },
+            }}
+            sx={{ width: { xs: '100%', sm: 340 } }}
+          />
+          <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+            <Typography variant="body2" color="text.secondary">{products.data ? `${sorted.length} products` : ''}</Typography>
+            <TextField select size="small" label="Sort by" value={sort} onChange={(e) => setParam('sort', e.target.value === 'featured' ? '' : e.target.value)} sx={{ minWidth: 190 }}>
+              {Object.entries(SORTS).map(([k, v]) => <MenuItem key={k} value={k}>{v.label}</MenuItem>)}
+            </TextField>
+          </Stack>
         </Stack>
-      </Stack>
 
-      {products.loading ? <Loading /> : products.error ? (
-        <Alert severity="error" action={<Button onClick={products.reload}>Tekrar dene</Button>}>{products.error}</Alert>
-      ) : products.data.length === 0 ? (
-        <EmptyState icon={<SearchOffIcon />} title="Ürün bulunamadı" text="Farklı bir arama ya da kategori dene."
-          action={<Button variant="outlined" onClick={() => { setSearch(''); setParams({}) }}>Filtreleri temizle</Button>} />
-      ) : (
-        <>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{products.data.length} ürün</Typography>
-          <Box><ProductGrid products={products.data} /></Box>
-        </>
-      )}
+        {products.loading ? (
+          <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
+            {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} variant="rounded" sx={{ aspectRatio: '1', height: 'auto', borderRadius: 3 }} />)}
+          </Box>
+        ) : products.error ? (
+          <Alert severity="error" action={<Button color="inherit" onClick={products.reload}>Try again</Button>}>{products.error}</Alert>
+        ) : sorted.length === 0 ? (
+          <EmptyState icon={<SearchIcon />} title="Nothing here (yet)" text="Try a different search or category."
+            action={<Button variant="contained" onClick={() => { setSearch(''); setParams({}) }}>Clear filters</Button>} />
+        ) : (
+          <ProductGrid products={sorted} />
+        )}
+      </Container>
     </>
   )
 }

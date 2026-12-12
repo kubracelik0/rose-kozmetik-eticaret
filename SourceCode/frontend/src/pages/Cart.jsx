@@ -1,23 +1,29 @@
 import { useState } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
-import {
-  Box, Typography, Button, Stack, IconButton, Card, CardContent, Divider, TextField, Alert, Paper,
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import RemoveIcon from '@mui/icons-material/Remove'
-import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
+import { Box, Typography, Button, Stack, Divider, TextField, Alert, Link } from '@mui/material'
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined'
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
 import api from '../api/axios'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useNotify } from '../context/SnackbarContext'
 import { formatPrice, apiError } from '../utils/format'
+import Page from '../components/Page'
 import PageHeader from '../components/PageHeader'
 import ProductImage from '../components/ProductImage'
 import EmptyState from '../components/EmptyState'
+import { QtyStepper } from '../components/CartDrawer'
+import { palette } from '../theme/theme'
+
+const Row = ({ label, value, bold }) => (
+  <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
+    <Typography sx={{ fontWeight: bold ? 700 : 400 }}>{label}</Typography>
+    <Typography sx={{ fontWeight: bold ? 700 : 500 }}>{value}</Typography>
+  </Stack>
+)
 
 export default function Cart() {
-  const { items, total, updateQuantity, removeItem, clear } = useCart()
+  const { items, total, count, updateQuantity, removeItem, clear } = useCart()
   const { user } = useAuth()
   const notify = useNotify()
   const navigate = useNavigate()
@@ -29,11 +35,11 @@ export default function Cart() {
   const addressError = touched && address.trim().length < 10
 
   const checkout = async () => {
-    setTouched(true)
     if (!user) {
       navigate('/login', { state: { from: '/cart' } })
       return
     }
+    setTouched(true)
     if (address.trim().length < 10) return
     setSubmitting(true)
     setError('')
@@ -43,7 +49,7 @@ export default function Cart() {
         shippingAddress: address.trim(),
       })
       clear()
-      notify(`Siparişin alındı! Sipariş no: #${data.id} 🎉`)
+      notify(`Order #${data.id} placed — thank you!`)
       navigate('/orders')
     } catch (err) {
       setError(apiError(err))
@@ -54,89 +60,69 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <>
-        <PageHeader title="Sepetim" crumbs={[{ label: 'Sepetim' }]} />
-        <EmptyState icon={<ShoppingBagOutlinedIcon />} title="Sepetin boş" text="Hadi biraz alışveriş yapalım!"
-          action={<Button variant="contained" component={RouterLink} to="/products">Ürünleri Keşfet</Button>} />
-      </>
+      <Page>
+        <PageHeader title="Your bag" crumbs={[{ label: 'Bag' }]} />
+        <EmptyState icon={<ShoppingBagOutlinedIcon />} title="Your bag is empty" text="Let’s find you something nice."
+          action={<Button variant="contained" component={RouterLink} to="/products">Shop all</Button>} />
+      </Page>
     )
   }
 
   return (
-    <>
-      <PageHeader title="Sepetim" crumbs={[{ label: 'Sepetim' }]} subtitle={`${items.length} çeşit ürün`} />
-      <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' }, alignItems: 'start' }}>
-        <Stack spacing={2}>
-          {items.map((i) => (
-            <Card key={i.productId}>
-              <CardContent sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                <Box component={RouterLink} to={`/products/${i.productId}`} sx={{ width: 88, flexShrink: 0, borderRadius: 3, overflow: 'hidden' }}>
-                  <ProductImage src={i.imageUrl} alt={i.name} />
+    <Page>
+      <PageHeader title="Checkout" crumbs={[{ label: 'Checkout' }]} subtitle={`${count} ${count === 1 ? 'item' : 'items'} in your bag`} />
+      <Box sx={{ display: 'grid', gap: { xs: 4, md: 6 }, gridTemplateColumns: { xs: '1fr', md: '1.6fr 1fr' }, alignItems: 'start' }}>
+        <Box>
+          {items.map((i, idx) => (
+            <Box key={i.productId}>
+              {idx > 0 && <Divider />}
+              <Stack direction="row" spacing={2.5} sx={{ py: 2.5, alignItems: 'center' }}>
+                <Box component={RouterLink} to={`/products/${i.productId}`} sx={{ width: { xs: 84, sm: 110 }, flexShrink: 0 }}>
+                  <ProductImage src={i.imageUrl} alt={i.name} label={null} />
                 </Box>
                 <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                  <Typography variant="caption" color="text.secondary">{i.brand}</Typography>
-                  <Typography sx={{ fontWeight: 600 }} noWrap>{i.name}</Typography>
-                  <Typography color="primary.main">{formatPrice(i.price)}</Typography>
+                  <Typography variant="overline" color="text.secondary">{i.brand}</Typography>
+                  <Typography component={RouterLink} to={`/products/${i.productId}`}
+                    sx={{ display: 'block', fontWeight: 600, color: 'inherit', textDecoration: 'none' }}>{i.name}</Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1.25 }}>{formatPrice(i.price)} each</Typography>
+                  <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+                    <QtyStepper value={i.quantity} max={i.stock} label={i.name} onChange={(q) => updateQuantity(i.productId, q)} />
+                    <Link component="button" variant="body2" color="text.secondary"
+                      onClick={() => { removeItem(i.productId); notify('Removed from bag', 'info') }}>Remove</Link>
+                  </Stack>
                 </Box>
-                <Stack direction="row" sx={{ alignItems: 'center' }}>
-                  <IconButton size="small" aria-label={`${i.name} adedini azalt`} onClick={() => updateQuantity(i.productId, i.quantity - 1)} disabled={i.quantity <= 1}>
-                    <RemoveIcon fontSize="small" />
-                  </IconButton>
-                  <Typography sx={{ minWidth: 24, textAlign: 'center' }}>{i.quantity}</Typography>
-                  <IconButton size="small" aria-label={`${i.name} adedini artır`} onClick={() => updateQuantity(i.productId, i.quantity + 1)} disabled={i.quantity >= i.stock}>
-                    <AddIcon fontSize="small" />
-                  </IconButton>
-                </Stack>
-                <Typography sx={{ width: 100, textAlign: 'right', fontWeight: 600, display: { xs: 'none', sm: 'block' } }}>
-                  {formatPrice(Number(i.price) * i.quantity)}
-                </Typography>
-                <IconButton aria-label={`${i.name} ürününü sepetten çıkar`} color="primary" onClick={() => { removeItem(i.productId); notify('Ürün sepetten çıkarıldı', 'info') }}>
-                  <DeleteOutlinedIcon />
-                </IconButton>
-              </CardContent>
-            </Card>
+                <Typography sx={{ fontWeight: 600, display: { xs: 'none', sm: 'block' } }}>{formatPrice(Number(i.price) * i.quantity)}</Typography>
+              </Stack>
+            </Box>
           ))}
-        </Stack>
+        </Box>
 
-        <Paper sx={{ p: 3, borderRadius: 5, position: { md: 'sticky' }, top: { md: 88 } }}>
-          <Typography variant="h6" color="primary.dark" gutterBottom>Sipariş Özeti</Typography>
-          <Stack spacing={1}>
-            <Stack direction="row" sx={{ justifyContent: 'space-between' }}><Typography>Ara toplam</Typography><Typography>{formatPrice(total)}</Typography></Stack>
-            <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
-              <Typography>Kargo</Typography>
-              <Typography color="success.main">Ücretsiz</Typography>
-            </Stack>
-            <Divider />
-            <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
-              <Typography variant="h6">Toplam</Typography>
-              <Typography variant="h6" color="primary.main">{formatPrice(total)}</Typography>
-            </Stack>
+        <Box sx={{ p: { xs: 3, md: 4 }, borderRadius: 4, bgcolor: palette.gray, position: { md: 'sticky' }, top: { md: 96 } }}>
+          <Typography variant="h5" sx={{ mb: 2.5 }}>Order summary</Typography>
+          <Stack spacing={1.25}>
+            <Row label="Subtotal" value={formatPrice(total)} />
+            <Row label="Shipping" value="Free" />
+            <Divider sx={{ my: 1 }} />
+            <Row label="Total" value={formatPrice(total)} bold />
           </Stack>
 
-          <TextField
-            label="Teslimat adresi"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            onBlur={() => setTouched(true)}
-            fullWidth
-            multiline
-            minRows={3}
-            required
-            error={addressError}
-            helperText={addressError ? 'Lütfen açık adresini yaz (en az 10 karakter)' : ' '}
-            sx={{ mt: 3 }}
-            slotProps={{ htmlInput: { maxLength: 500 } }}
-          />
+          {user && (
+            <TextField label="Shipping address" value={address} onChange={(e) => setAddress(e.target.value)}
+              onBlur={() => setTouched(true)} fullWidth multiline minRows={3} required error={addressError}
+              helperText={addressError ? 'Please enter your full address (at least 10 characters)' : ' '}
+              sx={{ mt: 3, '& .MuiOutlinedInput-root': { bgcolor: '#fff' } }} slotProps={{ htmlInput: { maxLength: 500 } }} />
+          )}
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-          {!user && <Alert severity="info" sx={{ mb: 2 }}>Siparişi tamamlamak için giriş yapmalısın.</Alert>}
+          {!user && <Alert severity="info" sx={{ my: 2.5, bgcolor: palette.blush }}>Sign in to place your order — your bag is saved.</Alert>}
           <Button fullWidth size="large" variant="contained" onClick={checkout} loading={submitting}>
-            {user ? 'Siparişi Tamamla' : 'Giriş Yap ve Devam Et'}
+            {user ? `Place order — ${formatPrice(total)}` : 'Sign in to check out'}
           </Button>
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1, textAlign: 'center' }}>
-            Ödeme kapıda yapılır.
-          </Typography>
-        </Paper>
+          <Stack direction="row" spacing={1} sx={{ mt: 2, alignItems: 'center', justifyContent: 'center', color: 'text.secondary' }}>
+            <LocalShippingOutlinedIcon fontSize="small" />
+            <Typography variant="body2">Free shipping · Pay on delivery</Typography>
+          </Stack>
+        </Box>
       </Box>
-    </>
+    </Page>
   )
 }

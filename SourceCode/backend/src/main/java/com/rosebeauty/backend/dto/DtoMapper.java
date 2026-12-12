@@ -16,7 +16,7 @@ public final class DtoMapper {
     public static ProductResponse toDto(Product p) {
         Category c = p.getCategory();
         return new ProductResponse(p.getId(), p.getName(), p.getBrand(), p.getDescription(),
-            p.getPrice(), p.getStock(), p.getImageUrl(),
+            p.getPrice(), p.getStock(), p.getImageUrl(), p.getHowToUse(), Boolean.TRUE.equals(p.getBestseller()),
             c != null ? c.getId() : null, c != null ? c.getName() : null, p.getCreatedAt());
     }
 
@@ -50,6 +50,6 @@ public final class DtoMapper {
     private static String displayName(AppUser u) {
         if (u.getDisplayName() != null && !u.getDisplayName().isBlank()) return u.getDisplayName();
         if (u.getEmail() != null) return u.getEmail().split("@")[0];
-        return "Müşteri";
+        return "Customer";
     }
 }
