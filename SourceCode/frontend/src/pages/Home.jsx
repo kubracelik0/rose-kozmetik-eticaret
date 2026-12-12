@@ -106,7 +106,7 @@ export default function Home() {
       <TypeHero />
       <Checker />
 
-      <Box sx={{ pb: { xs: 6, md: 10 } }}>
+      <Box sx={{ pb: { xs: 3, md: 5 } }}>
       <Container maxWidth="lg">
         {/* CATEGORIES */}
         <Box component="section" aria-labelledby="shop-by-category" sx={{ pt: { xs: 7, md: 11 } }}>
