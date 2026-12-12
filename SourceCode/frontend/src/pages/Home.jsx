@@ -196,7 +196,7 @@ export default function Home() {
             <ProductImage src={SITE_IMAGES.promo} alt="Pink Blossom Eau de Parfum" label="Your promo photo goes here" ratio="4 / 3" rounded={0} bg={palette.pink} />
             <Box sx={{ px: { xs: 3, md: 9 }, py: { xs: 6, md: 6 } }}>
               <Typography variant="overline">Just dropped</Typography>
-              <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.4rem' }, my: 1.5 }}>Pink Blossom.<br />Our first scent.</Typography>
+              <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.4rem' }, my: 1.5, color: 'var(--fuchsia)' }}>Pink Blossom.<br />Our first scent.</Typography>
               <Typography sx={{ maxWidth: 420, mb: 4 }}>Peony, pink pepper and a soft vanilla musk. Smells like your favourite sweater — if your sweater was a bouquet.</Typography>
               <Button variant="contained" size="large" component={RouterLink} to="/products?category=3">Discover the scent</Button>
             </Box>
