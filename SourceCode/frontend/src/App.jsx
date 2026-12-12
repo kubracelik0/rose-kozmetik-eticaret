@@ -17,6 +17,19 @@ import Wishlist from './pages/Wishlist'
 import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
+const TITLES = { '/products': 'Shop', '/cart': 'Bag', '/login': 'Sign in', '/register': 'Create account', '/orders': 'My orders', '/contact': 'Contact', '/wishlist': 'Wishlist', '/admin': 'Admin' }
+
+// Sekme başlığı: "Shop | Rosé Beauty" gibi (ürün sayfası kendi adını yazar)
+function TitleSync() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname.startsWith('/products/')) return
+    const t = TITLES[pathname]
+    document.title = t ? `${t} | Rosé Beauty` : pathname === '/' ? 'Rosé Beauty | Skincare & Makeup' : 'Rosé Beauty'
+  }, [pathname])
+  return null
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
@@ -30,6 +43,7 @@ export default function App() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <ScrollToTop />
+      <TitleSync />
       <Navbar />
       <CartDrawer />
       <Box component="main" sx={{ flex: 1 }}>

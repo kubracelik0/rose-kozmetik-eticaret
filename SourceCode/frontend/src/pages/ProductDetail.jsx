@@ -101,6 +101,7 @@ export default function ProductDetail() {
 
 function ProductView({ id }) {
   const { data: product, loading, error } = useApi(`/products/${id}`)
+  useEffect(() => { document.title = product?.name ? `${product.name} | Rosé Beauty` : 'Rosé Beauty' }, [product?.name])
   const related = useApi(product?.categoryId ? `/products?categoryId=${product.categoryId}` : null, { skip: !product?.categoryId })
   const { addItem, items, openDrawer } = useCart()
   const wishlist = useWishlist()
