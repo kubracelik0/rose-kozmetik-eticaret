@@ -1,0 +1,19 @@
+# Node / React
+node_modules/
+dist/
+
+# Java / Maven
+target/
+*.class
+
+# Ortam değişkenleri ve gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Editör / sistem
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
