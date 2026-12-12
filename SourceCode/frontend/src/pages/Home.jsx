@@ -10,7 +10,7 @@ import { SITE_IMAGES } from '../utils/images'
 import { palette, pageBg } from '../theme/theme'
 import { Sparkle, Moon, Checker } from '../components/Decor'
 
-const PASTELS = [palette.butter, palette.lilac, palette.baby, palette.mint]
+const PASTELS = [palette.peach, palette.lilac, palette.baby, palette.mint]
 
 // Hero seçimi: 'type' = fotoğrafsız, sadece yazı ve süsler | 'photo' = /images/hero.jpg arka planlı
 // (eski görsel /images/hero-old.jpg olarak duruyor)

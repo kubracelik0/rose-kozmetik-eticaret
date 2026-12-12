@@ -13,6 +13,7 @@ export const palette = {
   fuchsia: '#E0197A',
   fuchsiaDark: '#B8125F',
   butter: '#FFF3B0',
+  peach: '#FFDDD2',
   lilac: '#E8DDFB',
   baby: '#DCEBFB',
   mint: '#D9F3E6',
