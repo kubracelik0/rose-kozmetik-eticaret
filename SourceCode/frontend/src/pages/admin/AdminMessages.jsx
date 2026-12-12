@@ -33,7 +33,7 @@ export default function AdminMessages({ onChange }) {
   const waiting = data.filter((m) => !m.reply).length
   return (
     <>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>{data.length} messages · {waiting} waiting for a reply</Typography>
+      <Typography color="text.secondary" sx={{ mb: 2 }}>{data.length} {data.length === 1 ? "message" : "messages"} · {waiting} waiting for a reply</Typography>
       <Stack spacing={2}>
         {data.map((m) => (
           <Box key={m.id} sx={{ border: 1, borderColor: m.reply ? 'divider' : palette.rose, borderRadius: 3, p: 2.5 }}>

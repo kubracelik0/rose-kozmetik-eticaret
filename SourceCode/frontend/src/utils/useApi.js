@@ -24,5 +24,7 @@ export default function useApi(url, { skip = false } = {}) {
     setState((s) => ({ ...s, data: typeof updater === 'function' ? updater(s.data) : updater }))
   }, [])
 
-  return { ...state, reload, setData }
+  // skip false olduğu ilk render'da efekt henüz çalışmadıysa da "yükleniyor" say
+  const loading = state.loading || (!skip && !!url && state.data === null && !state.error)
+  return { ...state, loading, reload, setData }
 }

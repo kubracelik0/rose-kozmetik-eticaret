@@ -44,7 +44,7 @@ function Overview({ stats, go }) {
   return (
     <Stack spacing={4}>
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr 1fr', lg: 'repeat(3, 1fr)' } }}>
-        <StatCard label="Revenue" value={formatPrice(revenue)} hint={`${activeOrders.length} orders (excl. cancelled)`} tone={palette.pink} />
+        <StatCard label="Revenue" value={formatPrice(revenue)} hint={`${activeOrders.length} ${activeOrders.length === 1 ? "order" : "orders"} (excl. cancelled)`} tone={palette.pink} />
         <StatCard label="Orders" value={orders.data.length} hint={`${orders.data.filter((o) => o.status === 'PREPARING').length} preparing`} onClick={() => go('orders')} />
         <StatCard label="Products" value={products.data.length} hint="in the catalogue" onClick={() => go('stock')} />
         <StatCard label="Low stock" value={low.length} hint={`${LOW_STOCK} or fewer left`} tone={low.length ? palette.blush : palette.gray} onClick={() => go('stock')} />
