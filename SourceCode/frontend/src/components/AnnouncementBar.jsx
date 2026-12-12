@@ -11,7 +11,7 @@ export default function AnnouncementBar() {
       <Box sx={{ display: 'flex', width: 'max-content', animation: 'marquee 30s linear infinite', '&:hover': { animationPlayState: 'paused' } }}>
         {row.map((m, i) => (
           <Typography key={i} variant="body2" aria-hidden={i >= MESSAGES.length} sx={{ fontWeight: 500, px: 4, whiteSpace: 'nowrap', fontSize: 13 }}>
-            {m} <Box component="span" sx={{ ml: 4, opacity: 0.5 }}>✦</Box>
+            {m} <Box component="span" sx={{ ml: 4, color: 'var(--mark)' }}>✦</Box>
           </Typography>
         ))}
       </Box>

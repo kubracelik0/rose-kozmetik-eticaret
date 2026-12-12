@@ -20,3 +20,21 @@ a { color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Accent colour (3rd colour). Change the default by editing data-accent in theme/accent.js.
+   --accent: icons, hearts, progress bars | --accent-ink: fills with white text (passes WCAG AA) */
+:root, :root[data-accent="none"] {
+  --accent: #C76E68; --accent-ink: #C76E68; --cta-hover: #333333;
+  --badge-bg: #FFFFFF; --badge-fg: #1A1A1A; --count-bg: #FFFFFF; --count-fg: #1A1A1A;
+  --wish-bg: #F6DCD8; --wish-fg: #1A1A1A; --mark: rgba(26,26,26,.5);
+}
+:root[data-accent="coral"] {
+  --accent: #E8505B; --accent-ink: #D13F4B; --cta-hover: #D13F4B;
+  --badge-bg: #D13F4B; --badge-fg: #FFFFFF; --count-bg: #E8505B; --count-fg: #1A1A1A;
+  --wish-bg: #D13F4B; --wish-fg: #FFFFFF; --mark: #D13F4B;
+}
+:root[data-accent="fuchsia"] {
+  --accent: #D6336C; --accent-ink: #D6336C; --cta-hover: #D6336C;
+  --badge-bg: #D6336C; --badge-fg: #FFFFFF; --count-bg: #D6336C; --count-fg: #FFFFFF;
+  --wish-bg: #D6336C; --wish-fg: #FFFFFF; --mark: #D6336C;
+}

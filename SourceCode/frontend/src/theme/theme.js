@@ -47,7 +47,7 @@ const theme = createTheme({
         root: { borderRadius: 999, paddingInline: 24, paddingBlock: 10, transition: 'background .2s, color .2s, transform .2s' },
         sizeLarge: { paddingBlock: 14, paddingInline: 32, fontSize: '0.95rem' },
         sizeSmall: { paddingBlock: 6, paddingInline: 14 },
-        containedPrimary: { '&:hover': { backgroundColor: '#333' } },
+        containedPrimary: { '&:hover': { backgroundColor: 'var(--cta-hover)' } },
         containedSecondary: { '&:hover': { backgroundColor: palette.rose } },
         outlined: { borderColor: palette.ink, color: palette.ink, '&:hover': { backgroundColor: palette.ink, color: '#fff', borderColor: palette.ink } },
       },

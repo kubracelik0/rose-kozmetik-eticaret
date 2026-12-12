@@ -4,8 +4,8 @@ import { palette } from '../theme/theme'
 
 export function badgeFor(product) {
   if (product.stock <= 0) return { label: 'Sold out', sx: { bgcolor: '#E9E7E6', color: palette.muted } }
-  if (product.stock <= LOW_STOCK) return { label: `Only ${product.stock} left`, sx: { bgcolor: '#fff', color: palette.deep, border: `1px solid ${palette.rose}` } }
-  if (product.bestseller) return { label: 'Bestseller', sx: { bgcolor: '#fff', color: palette.ink } }
+  if (product.stock <= LOW_STOCK) return { label: `Only ${product.stock} left`, sx: { bgcolor: '#fff', color: 'var(--accent-ink)', border: `1px solid ${palette.rose}` } }
+  if (product.bestseller) return { label: 'Bestseller', sx: { bgcolor: 'var(--badge-bg)', color: 'var(--badge-fg)', fontWeight: 600 } }
   return null
 }
 

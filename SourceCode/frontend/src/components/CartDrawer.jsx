@@ -36,7 +36,7 @@ export default function CartDrawer() {
             {total >= GIFT_AT ? '🎁 You’ve unlocked a free mini gift!' : `You’re ${formatPrice(GIFT_AT - total)} away from a free mini gift`}
           </Typography>
           <LinearProgress variant="determinate" value={progress} aria-label="Progress to free gift"
-            sx={{ height: 6, borderRadius: 999, bgcolor: palette.blush, '& .MuiLinearProgress-bar': { bgcolor: palette.deep, borderRadius: 999 } }} />
+            sx={{ height: 6, borderRadius: 999, bgcolor: palette.blush, '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent)', borderRadius: 999 } }} />
         </Box>
         <Divider />
         <Box sx={{ flexGrow: 1, overflowY: 'auto', px: 3, py: 2 }}>

@@ -157,7 +157,7 @@ function ProductView({ id }) {
         </Box>
 
         <Box sx={{ position: { md: 'sticky' }, top: { md: 120 } }}>
-          {product.bestseller && <Typography variant="overline" sx={{ bgcolor: palette.pink, px: 1.25, py: 0.25, borderRadius: 999 }}>Bestseller</Typography>}
+          {product.bestseller && <Typography variant="overline" sx={{ bgcolor: 'var(--wish-bg)', color: 'var(--wish-fg)', px: 1.25, py: 0.25, borderRadius: 999 }}>Bestseller</Typography>}
           <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.8rem' }, mt: 1.5 }}>{product.name}</Typography>
           <Typography color="text.secondary" sx={{ mt: 0.5 }}>{product.brand} · {product.categoryName}</Typography>
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center', mt: 2.5 }}>
@@ -179,7 +179,7 @@ function ProductView({ id }) {
                 <Tooltip title={loved ? 'Remove from wishlist' : 'Save to wishlist'}>
                   <IconButton onClick={() => notify(wishlist.toggle(product.id) ? 'Saved to your wishlist ♡' : 'Removed from wishlist', 'info')}
                     aria-pressed={loved} aria-label="Toggle wishlist" sx={{ border: 1, borderColor: 'divider', width: 50, height: 50 }}>
-                    {loved ? <FavoriteIcon sx={{ color: palette.deep }} /> : <FavoriteBorderIcon />}
+                    {loved ? <FavoriteIcon sx={{ color: 'var(--accent)' }} /> : <FavoriteBorderIcon />}
                   </IconButton>
                 </Tooltip>
               </Stack>

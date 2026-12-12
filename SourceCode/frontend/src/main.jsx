@@ -9,6 +9,9 @@ import { WishlistProvider } from './context/WishlistContext'
 import { SnackbarProvider } from './context/SnackbarContext'
 import App from './App.jsx'
 import './index.css'
+import { initAccent } from './theme/accent'
+
+initAccent()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -8,7 +8,6 @@ import { formatPrice } from '../utils/format'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
-import { palette } from '../theme/theme'
 
 // Kısa slogan: açıklamanın ilk cümlesi
 const tagline = (p) => (p.description || '').split(/(?<=[.!?])\s/)[0]
@@ -56,7 +55,7 @@ export default function ProductCard({ product }) {
             size="small"
             sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'rgba(255,255,255,.85)', '&:hover': { bgcolor: '#fff' } }}
           >
-            {loved ? <FavoriteIcon fontSize="small" sx={{ color: palette.deep }} /> : <FavoriteBorderIcon fontSize="small" />}
+            {loved ? <FavoriteIcon fontSize="small" sx={{ color: 'var(--accent)' }} /> : <FavoriteBorderIcon fontSize="small" />}
           </IconButton>
         </Tooltip>
         {product.stock > 0 && (

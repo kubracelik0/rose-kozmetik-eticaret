@@ -146,7 +146,7 @@ export default function Admin() {
                   '&.Mui-selected, &.Mui-selected:hover': { bgcolor: palette.ink, color: '#fff', '& .MuiListItemIcon-root': { color: '#fff' } } }}>
                 <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}>{s.icon}</ListItemIcon>
                 <ListItemText primary={s.label} slotProps={{ primary: { sx: { fontWeight: 500, fontSize: 14 } } }} />
-                {badges[s.key] > 0 && <Chip size="small" label={badges[s.key]} sx={{ height: 20, bgcolor: palette.deep, color: '#fff', fontWeight: 600 }} />}
+                {badges[s.key] > 0 && <Chip size="small" label={badges[s.key]} sx={{ height: 20, bgcolor: 'var(--accent-ink)', color: '#fff', fontWeight: 600 }} />}
               </ListItemButton>
             ))}
           </List>

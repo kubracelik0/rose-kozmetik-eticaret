@@ -4,6 +4,7 @@ import { Box } from '@mui/material'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
+import AccentSwitcher from './components/AccentSwitcher'
 import RequireAuth from './components/RequireAuth'
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -32,6 +33,7 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
       <CartDrawer />
+      <AccentSwitcher />
       <Box component="main" sx={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<Home />} />
