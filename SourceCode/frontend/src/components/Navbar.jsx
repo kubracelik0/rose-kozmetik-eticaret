@@ -7,6 +7,7 @@ import {
 import MenuIcon from '@mui/icons-material/Menu'
 import CloseIcon from '@mui/icons-material/Close'
 import SearchIcon from '@mui/icons-material/Search'
+import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined'
 import LogoutIcon from '@mui/icons-material/Logout'
@@ -108,10 +109,11 @@ export default function Navbar() {
               <IconButton component={RouterLink} to="/login" aria-label="Sign in"><PersonOutlineIcon /></IconButton>
             </Tooltip>
           )}
-          <Button onClick={openDrawer} variant="contained" size="small" aria-label={`Open bag, ${count} items`}
-            sx={{ ml: 0.5, minWidth: 0, px: 1.75, py: 0.75, fontWeight: 700 }}>
-            Bag <Box component="span" sx={{ ml: 1, bgcolor: '#fff', color: 'var(--fuchsia)', fontWeight: 800, borderRadius: 999, px: 0.9, fontSize: 12, lineHeight: '20px', minWidth: 20 }}>{count}</Box>
-          </Button>
+          <Tooltip title="Bag">
+            <IconButton onClick={openDrawer} aria-label={`Shopping bag, ${count} items`}>
+              <Badge badgeContent={count} sx={{ '& .MuiBadge-badge': { bgcolor: 'var(--fuchsia)', color: '#fff', fontWeight: 700 } }}><ShoppingBagOutlinedIcon /></Badge>
+            </IconButton>
+          </Tooltip>
         </Toolbar>
       </AppBar>
       <Checker size={12} />
