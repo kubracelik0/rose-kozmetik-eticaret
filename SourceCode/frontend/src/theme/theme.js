@@ -10,6 +10,12 @@ export const palette = {
   gray: '#F6F5F4',
   line: '#E8E4E2',
   muted: '#6F6A68',
+  fuchsia: '#E0197A',
+  fuchsiaDark: '#B8125F',
+  butter: '#FFF3B0',
+  lilac: '#E8DDFB',
+  baby: '#DCEBFB',
+  mint: '#D9F3E6',
 }
 
 const theme = createTheme({
@@ -26,9 +32,9 @@ const theme = createTheme({
   shape: { borderRadius: 10 },
   typography: {
     fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
-    h1: { fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.02 },
-    h2: { fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.05 },
-    h3: { fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.1 },
+    h1: { fontFamily: 'var(--font-display)', fontWeight: 400, letterSpacing: '-0.005em', lineHeight: 1.05 },
+    h2: { fontFamily: 'var(--font-display)', fontWeight: 400, letterSpacing: '-0.005em', lineHeight: 1.08 },
+    h3: { fontFamily: 'var(--font-display)', fontWeight: 400, letterSpacing: 0, lineHeight: 1.12 },
     h4: { fontWeight: 700, letterSpacing: '-0.02em' },
     h5: { fontWeight: 600, letterSpacing: '-0.015em' },
     h6: { fontWeight: 600, letterSpacing: '-0.01em' },

@@ -7,6 +7,7 @@ import YouTubeIcon from '@mui/icons-material/YouTube'
 import { Logo } from './Navbar'
 import { useNotify } from '../context/SnackbarContext'
 import { palette } from '../theme/theme'
+import { Checker } from './Decor'
 
 const YEAR = new Date().getFullYear()
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -46,7 +47,8 @@ export function NewsletterForm({ dark = false }) {
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ bgcolor: palette.gray, pt: { xs: 6, md: 9 }, pb: 4, mt: { xs: 6, md: 10 } }}>
+    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4, mt: { xs: 6, md: 10 } }}>
+      <Checker sx={{ mb: { xs: 6, md: 9 } }} />
       <Container maxWidth="lg">
         <Box sx={{ display: 'grid', gap: 5, gridTemplateColumns: { xs: '1fr 1fr', md: '1.6fr 1fr 1fr 1fr' } }}>
           <Box sx={{ gridColumn: { xs: '1 / -1', md: 'auto' } }}>

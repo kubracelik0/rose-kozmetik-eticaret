@@ -107,3 +107,23 @@ a { color: inherit; }
   --wish-bg: #D03A5E; --wish-fg: #FFFFFF; --mark: #F6DCD8;
   --bar-bg: #D03A5E; --bar-fg: #FFFFFF;
 }
+
+/* Playful touches: vivid fuchsia accent, checkerboard bands, twinkling sparkles */
+:root {
+  --fuchsia: #E0197A;
+  --font-display: "Bagel Fat One", "Inter", sans-serif;
+  --font-script: "Pacifico", cursive;
+}
+:root, :root[data-accent="none"] { --bar-bg: #FFF3B0; --bar-fg: #1A1A1A; --mark: #E0197A; }
+
+.checker {
+  background-color: #fff;
+  background-image: conic-gradient(var(--fuchsia) 25%, transparent 0 50%, var(--fuchsia) 0 75%, transparent 0);
+  background-size: calc(var(--sq) * 2) calc(var(--sq) * 2);
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(.7) rotate(18deg); opacity: .55; }
+}
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
