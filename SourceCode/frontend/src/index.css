@@ -21,101 +21,17 @@ a { color: inherit; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* Accent colour (3rd colour). Change the default by editing data-accent in theme/accent.js.
-   --accent: icons, hearts, progress bars | --accent-ink: fills with white text (passes WCAG AA) */
-:root, :root[data-accent="none"] {
-  --accent: #C76E68; --accent-ink: #C76E68; --cta-hover: #333333;
-  --badge-bg: #FFFFFF; --badge-fg: #1A1A1A; --count-bg: #FFFFFF; --count-fg: #1A1A1A;
-  --wish-bg: #F6DCD8; --wish-fg: #1A1A1A; --mark: rgba(26,26,26,.5);
-  --bar-bg: #F6DCD8; --bar-fg: #1A1A1A;
-}
-:root[data-accent="coral"] {
-  --accent: #E8505B; --accent-ink: #D13F4B; --cta-hover: #D13F4B;
-  --badge-bg: #D13F4B; --badge-fg: #FFFFFF; --count-bg: #E8505B; --count-fg: #1A1A1A;
-  --wish-bg: #D13F4B; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #D13F4B; --bar-fg: #FFFFFF;
-}
-:root[data-accent="fuchsia"] {
-  --accent: #D6336C; --accent-ink: #D6336C; --cta-hover: #D6336C;
-  --badge-bg: #D6336C; --badge-fg: #FFFFFF; --count-bg: #D6336C; --count-fg: #FFFFFF;
-  --wish-bg: #D6336C; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #D6336C; --bar-fg: #FFFFFF;
-}
-:root[data-accent="cobalt"] {
-  --accent: #2F5BEA; --accent-ink: #2F5BEA; --cta-hover: #2F5BEA;
-  --badge-bg: #2F5BEA; --badge-fg: #FFFFFF; --count-bg: #2F5BEA; --count-fg: #FFFFFF;
-  --wish-bg: #2F5BEA; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #2F5BEA; --bar-fg: #FFFFFF;
-}
-:root[data-accent="sky"] {
-  --accent: #6FA8DC; --accent-ink: #3A75B0; --cta-hover: #3A75B0;
-  --badge-bg: #3A75B0; --badge-fg: #FFFFFF; --count-bg: #6FA8DC; --count-fg: #1A1A1A;
-  --wish-bg: #3A75B0; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #3A75B0; --bar-fg: #FFFFFF;
-}
-:root[data-accent="lilac"] {
-  --accent: #9B6BD6; --accent-ink: #8A5AC8; --cta-hover: #8A5AC8;
-  --badge-bg: #8A5AC8; --badge-fg: #FFFFFF; --count-bg: #9B6BD6; --count-fg: #1A1A1A;
-  --wish-bg: #8A5AC8; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #8A5AC8; --bar-fg: #FFFFFF;
-}
-:root[data-accent="cherry"] {
-  --accent: #C21F3A; --accent-ink: #C21F3A; --cta-hover: #C21F3A;
-  --badge-bg: #C21F3A; --badge-fg: #FFFFFF; --count-bg: #C21F3A; --count-fg: #FFFFFF;
-  --wish-bg: #C21F3A; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #C21F3A; --bar-fg: #FFFFFF;
-}
-:root[data-accent="sage"] {
-  --accent: #7A9E7E; --accent-ink: #577C5B; --cta-hover: #577C5B;
-  --badge-bg: #577C5B; --badge-fg: #FFFFFF; --count-bg: #7A9E7E; --count-fg: #1A1A1A;
-  --wish-bg: #577C5B; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #577C5B; --bar-fg: #FFFFFF;
-}
-:root[data-accent="hotpink"] {
-  --accent: #E6007E; --accent-ink: #E6007E; --cta-hover: #E6007E;
-  --badge-bg: #E6007E; --badge-fg: #FFFFFF; --count-bg: #E6007E; --count-fg: #FFFFFF;
-  --wish-bg: #E6007E; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #E6007E; --bar-fg: #FFFFFF;
-}
-:root[data-accent="magenta"] {
-  --accent: #C2185B; --accent-ink: #C2185B; --cta-hover: #C2185B;
-  --badge-bg: #C2185B; --badge-fg: #FFFFFF; --count-bg: #C2185B; --count-fg: #FFFFFF;
-  --wish-bg: #C2185B; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #C2185B; --bar-fg: #FFFFFF;
-}
-:root[data-accent="raspberry"] {
-  --accent: #B5175B; --accent-ink: #B5175B; --cta-hover: #B5175B;
-  --badge-bg: #B5175B; --badge-fg: #FFFFFF; --count-bg: #B5175B; --count-fg: #FFFFFF;
-  --wish-bg: #B5175B; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #B5175B; --bar-fg: #FFFFFF;
-}
-:root[data-accent="berry"] {
-  --accent: #8E1F4F; --accent-ink: #8E1F4F; --cta-hover: #8E1F4F;
-  --badge-bg: #8E1F4F; --badge-fg: #FFFFFF; --count-bg: #8E1F4F; --count-fg: #FFFFFF;
-  --wish-bg: #8E1F4F; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #8E1F4F; --bar-fg: #FFFFFF;
-}
-:root[data-accent="orchid"] {
-  --accent: #C13584; --accent-ink: #C13584; --cta-hover: #C13584;
-  --badge-bg: #C13584; --badge-fg: #FFFFFF; --count-bg: #C13584; --count-fg: #FFFFFF;
-  --wish-bg: #C13584; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #C13584; --bar-fg: #FFFFFF;
-}
-:root[data-accent="watermelon"] {
-  --accent: #E84A6F; --accent-ink: #D03A5E; --cta-hover: #D03A5E;
-  --badge-bg: #D03A5E; --badge-fg: #FFFFFF; --count-bg: #D03A5E; --count-fg: #FFFFFF;
-  --wish-bg: #D03A5E; --wish-fg: #FFFFFF; --mark: #F6DCD8;
-  --bar-bg: #D03A5E; --bar-fg: #FFFFFF;
-}
-
 /* Playful touches: vivid fuchsia accent, checkerboard bands, twinkling sparkles */
 :root {
   --fuchsia: #E0197A;
   --font-display: "Bagel Fat One", "Inter", sans-serif;
   --font-script: "Pacifico", cursive;
 }
-:root, :root[data-accent="none"] { --bar-bg: #FFF3B0; --bar-fg: #1A1A1A; --mark: #E0197A; --accent: #E0197A; --accent-ink: #E0197A; --cta-hover: #C8156C;
-  --badge-bg: #E0197A; --badge-fg: #FFFFFF; --count-bg: #E0197A; --count-fg: #FFFFFF; --wish-bg: #E0197A; --wish-fg: #FFFFFF; }
+:root {
+  --accent: #E0197A; --accent-ink: #E0197A;
+  --badge-bg: #E0197A; --badge-fg: #FFFFFF; --wish-bg: #E0197A; --wish-fg: #FFFFFF;
+  --mark: #E0197A; --bar-bg: #FFF3B0; --bar-fg: #1A1A1A;
+}
 
 .checker {
   background-color: #fff;

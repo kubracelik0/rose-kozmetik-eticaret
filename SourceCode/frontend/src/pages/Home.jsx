@@ -7,14 +7,10 @@ import ProductImage from '../components/ProductImage'
 import Reveal from '../components/Reveal'
 import { NewsletterForm } from '../components/Footer'
 import { SITE_IMAGES } from '../utils/images'
-import { palette, pageBg } from '../theme/theme'
+import { palette } from '../theme/theme'
 import { Sparkle, Moon, Checker } from '../components/Decor'
 
 const PASTELS = [palette.peach, palette.lilac, palette.baby, palette.mint]
-
-// Hero seçimi: 'type' = fotoğrafsız, sadece yazı ve süsler | 'photo' = /images/hero.jpg arka planlı
-// (eski görsel /images/hero-old.jpg olarak duruyor)
-const HERO_VARIANT = 'type'
 
 function HeroButtons({ secondary }) {
   return (
@@ -69,46 +65,6 @@ function TypeHero() {
   )
 }
 
-function PhotoHero() {
-  return (
-    <Box component="section" aria-label="Welcome" sx={{ position: 'relative', overflow: 'hidden', bgcolor: palette.pink,
-      backgroundImage: { xs: `linear-gradient(180deg, rgba(246,220,216,0) 0px, rgba(246,220,216,0) 170px, rgba(246,220,216,1) 300px), url(${SITE_IMAGES.hero})`, md: `linear-gradient(90deg, rgba(251,237,234,.92) 0%, rgba(251,237,234,.88) 36%, rgba(251,237,234,0) 62%), url(${SITE_IMAGES.hero})` },
-      backgroundSize: { xs: 'auto 380px', sm: 'auto 460px', md: 'cover' }, backgroundPosition: { xs: '78% top', md: 'center right' }, backgroundRepeat: 'no-repeat',
-      minHeight: { md: 600, lg: 660 }, display: 'flex', alignItems: 'center', pt: { xs: '250px', sm: '320px', md: 0 } }}>
-      <Sparkle size={34} sx={{ position: 'absolute', top: { xs: 24, md: 56 }, left: { xs: 24, md: '6%' } }} />
-      <Moon size={26} delay={0.8} sx={{ position: 'absolute', top: { xs: 70, md: 90 }, left: { xs: '30%', md: '40%' } }} />
-      <Sparkle size={18} delay={1.4} sx={{ position: 'absolute', top: { xs: 140, md: 120 }, left: { xs: '12%', md: '36%' } }} />
-      <Sparkle size={26} delay={2} sx={{ position: 'absolute', bottom: { xs: 30, md: 60 }, right: { xs: 24, md: '5%' } }} />
-      <Moon size={20} delay={1.1} sx={{ position: 'absolute', bottom: 90, left: '44%', display: { xs: 'none', md: 'block' } }} />
-      <Sparkle size={14} delay={2.6} sx={{ position: 'absolute', bottom: 150, left: '4%', display: { xs: 'none', md: 'block' } }} />
-
-      <Box className="fade-up" sx={{ position: 'relative', width: '100%', maxWidth: 1400, mx: 'auto', px: { xs: 3, md: 8 }, py: { xs: 5, md: 8 } }}>
-        <Box sx={{ maxWidth: { md: 560, lg: 620 } }}>
-          <Typography sx={{ display: 'inline-block', bgcolor: '#fff', borderRadius: 999, px: 2, py: 0.5, fontWeight: 600, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-            New season ✦ Skin first
-          </Typography>
-          <Typography variant="h1" sx={{ fontSize: { xs: '2.8rem', sm: '3.8rem', md: '4.6rem', lg: '5.2rem' }, mt: 2.5, color: 'var(--fuchsia)', textShadow: '0 3px 0 #fff' }}>
-            Every girl has a glow-up power!
-          </Typography>
-          <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.5rem', md: '2rem' }, color: palette.ink, mt: 1, mb: 2.5 }}>
-            — or maybe more
-          </Typography>
-          <Typography sx={{ fontSize: { xs: '1.02rem', md: '1.15rem' }, maxWidth: 440, mb: 4 }}>
-            Gentle skincare and easy, glowy makeup made for real life. Less effort, more you.
-          </Typography>
-          <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1.5 }}>
-            <Button variant="contained" size="large" component={RouterLink} to="/products"
-              sx={{ bgcolor: 'var(--fuchsia)', fontSize: '1.05rem', px: 4.5, boxShadow: '0 5px 0 #B8125F', '&:hover': { bgcolor: '#C8156C', transform: 'translateY(-2px)' } }}>
-              Find your glow ✦
-            </Button>
-            <Button variant="outlined" size="large" component={RouterLink} to="/products?category=2" sx={{ bgcolor: 'rgba(255,255,255,.7)' }}>Explore skincare</Button>
-          </Stack>
-        </Box>
-      </Box>
-    </Box>
-  )
-}
-
 const VALUES = [
   { emoji: '🐰', title: 'Cruelty-free', text: 'Never tested on animals. Ever.' },
   { emoji: '🌿', title: 'Clean formulas', text: 'No parabens, no sulfates, no fuss.' },
@@ -147,11 +103,10 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      {HERO_VARIANT === 'photo' ? <PhotoHero /> : <TypeHero />}
+      <TypeHero />
       <Checker />
 
-      {/* Page background: see PAGE_BG_VARIANT in theme/theme.js */}
-      <Box sx={{ background: pageBg.home, pb: { xs: 6, md: 10 } }}>
+      <Box sx={{ pb: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
         {/* CATEGORIES */}
         <Box component="section" aria-labelledby="shop-by-category" sx={{ pt: { xs: 7, md: 11 } }}>

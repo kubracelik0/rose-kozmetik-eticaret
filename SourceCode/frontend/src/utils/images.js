@@ -11,7 +11,6 @@ export function resolveImage(url) {
 }
 
 export const SITE_IMAGES = {
-  hero: '/images/hero.jpg',
   promo: '/images/promo.jpg',
   category: (name) => `/images/categories/${slugify(name)}.jpg`,
 }

@@ -14,24 +14,17 @@ export const palette = {
   fuchsiaDark: '#B8125F',
   butter: '#FFF3B0',
   peach: '#FFDDD2',
+  cream: '#FFFBEA',
   lilac: '#E8DDFB',
   baby: '#DCEBFB',
   mint: '#D9F3E6',
 }
 
-// Sayfa arka planı: 'butter' = her yerde açık tereyağı sarısı | 'pastel' = ana sayfada sarı→lila→mavi→mint geçişi, diğer sayfalar açık pembe
-export const PAGE_BG_VARIANT = 'butter'
-const PAGE_BGS = {
-  butter: { page: '#FFFBEA', home: '#FFFBEA' },
-  pastel: { page: '#FFF8F6', home: 'linear-gradient(180deg, #FFFBEA 0%, #F8F3FE 28%, #F1F7FE 52%, #F0FBF5 76%, #FFF8F6 100%)' },
-}
-export const pageBg = PAGE_BGS[PAGE_BG_VARIANT]
-
 const theme = createTheme({
   palette: {
     primary: { main: '#E0197A', dark: '#B8125F', light: '#FBD3E6', contrastText: '#fff' },
     secondary: { main: palette.pink, dark: palette.rose, light: palette.blush, contrastText: palette.ink },
-    background: { default: pageBg.page, paper: '#FFFFFF' },
+    background: { default: palette.cream, paper: '#FFFFFF' },
     text: { primary: palette.ink, secondary: palette.muted },
     divider: palette.line,
     error: { main: '#C2413A' },

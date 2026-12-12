@@ -4,7 +4,6 @@ Drop your own photos here with **exactly** these file names. If a file is missin
 
 | File | Used for | Recommended size |
 |---|---|---|
-| `hero.jpg` | Big photo at the top of the home page | 1600 × 1200 (landscape) |
 | `promo.jpg` | Promo banner on the home page | 1400 × 1000 |
 | `categories/makeup.jpg` | "Makeup" category tile | 800 × 1000 (portrait) |
 | `categories/skincare.jpg` | "Skincare" category tile | 800 × 1000 |
