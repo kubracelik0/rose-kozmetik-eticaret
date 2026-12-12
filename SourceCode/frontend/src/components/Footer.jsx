@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink, useLocation } from 'react-router-dom'
 import { Box, Container, Typography, Link, Stack, TextField, Button, IconButton } from '@mui/material'
 import InstagramIcon from '@mui/icons-material/Instagram'
 import PinterestIcon from '@mui/icons-material/Pinterest'
@@ -46,9 +46,11 @@ export function NewsletterForm({ dark = false }) {
 }
 
 export default function Footer() {
+  const isHome = useLocation().pathname === '/'
   return (
-    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4 }}>
-      <Box sx={{ bgcolor: 'background.default', pb: { xs: 3, md: 5 } }}><LoveStrip /></Box>
+    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4, mt: isHome ? 0 : { xs: 6, md: 10 } }}>
+      {/* 'Made With Love' şeridi sadece ana sayfada */}
+      {isHome && <Box sx={{ bgcolor: 'background.default', pb: { xs: 3, md: 5 } }}><LoveStrip /></Box>}
       <Checker />
       <GirlBand />
       <Container maxWidth="lg">
