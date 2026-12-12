@@ -150,6 +150,8 @@ export default function Home() {
       {HERO_VARIANT === 'photo' ? <PhotoHero /> : <TypeHero />}
       <Checker />
 
+      {/* Soft pastel background that drifts butter → lilac → baby blue → mint → blush */}
+      <Box sx={{ background: 'linear-gradient(180deg, #FFFBEA 0%, #F8F3FE 28%, #F1F7FE 52%, #F0FBF5 76%, #FFF8F6 100%)', pb: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
         {/* CATEGORIES */}
         <Box component="section" aria-labelledby="shop-by-category" sx={{ pt: { xs: 7, md: 11 } }}>
@@ -253,6 +255,7 @@ export default function Home() {
           </Box>
         </Reveal>
       </Container>
+      </Box>
     </>
   )
 }

@@ -22,7 +22,7 @@ const theme = createTheme({
   palette: {
     primary: { main: '#E0197A', dark: '#B8125F', light: '#FBD3E6', contrastText: '#fff' },
     secondary: { main: palette.pink, dark: palette.rose, light: palette.blush, contrastText: palette.ink },
-    background: { default: '#FFFFFF', paper: '#FFFFFF' },
+    background: { default: '#FFF8F6', paper: '#FFFFFF' },
     text: { primary: palette.ink, secondary: palette.muted },
     divider: palette.line,
     error: { main: '#C2413A' },
