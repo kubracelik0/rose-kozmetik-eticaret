@@ -25,23 +25,23 @@ export function Checker({ size = 14, rows = 2, sx }) {
   return <Box aria-hidden className="checker" sx={{ '--sq': `${size}px`, height: size * rows, width: '100%', ...sx }} />
 }
 
-// Sayfa sonundaki tereyağı sarısı şerit: kavisli, sticker gibi kenarlı "I'm just a girl" yazısı
+// Footer'ın üst kısmındaki: kavisli, sticker gibi kenarlı "I'm just a girl" yazısı
 export function GirlBand() {
   return (
-    <Box component="section" aria-label="I'm just a girl" sx={{ position: 'relative', bgcolor: '#FFF4B8', overflow: 'hidden', py: { xs: 2, md: 3 } }}>
-      <Sparkle size={26} sx={{ position: 'absolute', top: { xs: 14, md: 36 }, left: { xs: '6%', md: '14%' } }} color="#FF6FAE" />
-      <Sparkle size={18} delay={1.2} sx={{ position: 'absolute', bottom: { xs: 14, md: 40 }, right: { xs: '7%', md: '15%' } }} color="#FF6FAE" />
-      <Moon size={20} delay={0.6} sx={{ position: 'absolute', top: { xs: 18, md: 44 }, right: { xs: '10%', md: '20%' }, display: { xs: 'none', sm: 'block' } }} color="#FF6FAE" />
+    <Box component="section" aria-label="I'm just a girl" sx={{ position: 'relative', overflow: 'hidden', pt: { xs: 3, md: 4 }, pb: { xs: 3, md: 4 } }}>
+      <Sparkle size={26} sx={{ position: 'absolute', top: { xs: 14, md: 36 }, left: { xs: '6%', md: '14%' } }} color="var(--fuchsia)" />
+      <Sparkle size={18} delay={1.2} sx={{ position: 'absolute', bottom: { xs: 14, md: 40 }, right: { xs: '7%', md: '15%' } }} color="var(--fuchsia)" />
+      <Moon size={20} delay={0.6} sx={{ position: 'absolute', top: { xs: 18, md: 44 }, right: { xs: '10%', md: '20%' }, display: { xs: 'none', sm: 'block' } }} color="var(--fuchsia)" />
       <Box component="svg" viewBox="0 0 1000 260" aria-hidden
-        sx={{ display: 'block', mx: 'auto', width: '100%', maxWidth: 980, height: { xs: 120, sm: 180, md: 240 } }}>
+        sx={{ display: 'block', mx: 'auto', width: '100%', maxWidth: 760, height: { xs: 100, sm: 140, md: 170 } }}>
         <defs>
           <path id="girl-arc" d="M 40 235 Q 500 -10 960 235" fill="none" />
           <filter id="girl-glow" x="-10%" y="-30%" width="120%" height="160%">
-            <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#FFE58A" floodOpacity="1" />
+            <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#F7B6D2" floodOpacity="0.9" />
           </filter>
         </defs>
-        <text filter="url(#girl-glow)" fontFamily='"Bagel Fat One", sans-serif' fontSize="124" fill="#FF6FAE"
-          stroke="#FFFBEA" strokeWidth="20" strokeLinejoin="round" style={{ paintOrder: 'stroke' }} textAnchor="middle">
+        <text filter="url(#girl-glow)" fontFamily='"Bagel Fat One", sans-serif' fontSize="124" fill="var(--fuchsia)"
+          stroke="#FFFFFF" strokeWidth="20" strokeLinejoin="round" style={{ paintOrder: 'stroke' }} textAnchor="middle">
           <textPath href="#girl-arc" startOffset="50%">I’m just a girl</textPath>
         </text>
       </Box>
