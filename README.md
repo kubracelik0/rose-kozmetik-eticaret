@@ -38,3 +38,35 @@ cd SourceCode/frontend
 npm install
 npm run dev
 ```
+
+## API uç noktaları (http://localhost:8080/api)
+
+> Geçici giriş: Firebase eklenene kadar kullanıcı `X-User-Uid` başlığıyla belirtilir
+> (isteğe bağlı `X-User-Email`, `X-User-Name`). Örnek admin kullanıcısının UID'si: `dev-admin`.
+
+| Yöntem | Adres | Açıklama | Yetki |
+|---|---|---|---|
+| GET | `/categories` | Kategoriler | Herkes |
+| GET | `/products?categoryId=&q=` | Ürün listesi, filtre ve arama | Herkes |
+| GET | `/products/{id}` | Ürün detayı | Herkes |
+| POST / PUT / DELETE | `/products`, `/products/{id}` | Ürün ekle / güncelle / sil | Admin |
+| PATCH | `/products/{id}/stock` | Stok güncelle `{"stock": 10}` | Admin |
+| GET | `/products/low-stock?threshold=5` | Stoğu azalan ürünler | Admin |
+| GET | `/products/{id}/questions` | Ürüne sorulan sorular | Herkes |
+| POST | `/products/{id}/questions` | Soru sor `{"question": "..."}` | Üye |
+| GET | `/questions?unanswered=true` | Tüm / cevapsız sorular | Admin |
+| PUT | `/questions/{id}/answer` | Soruyu cevapla `{"answer": "..."}` | Admin |
+| POST | `/orders` | Sepetten sipariş ver, stok düşer | Üye |
+| GET | `/orders/my` | Sipariş geçmişim | Üye |
+| GET | `/orders` | Tüm siparişler | Admin |
+| PATCH | `/orders/{id}/status` | Sipariş durumu `{"status": "KARGODA"}` | Admin |
+| POST | `/messages` | Mesaj gönder `{"subject","message"}` | Üye |
+| GET | `/messages/my` | Mesajlarım ve cevaplar | Üye |
+| GET | `/messages` | Tüm mesajlar | Admin |
+| PUT | `/messages/{id}/reply` | Mesajı cevapla `{"reply": "..."}` | Admin |
+| GET | `/users/me` | Giriş yapan kullanıcı ve rolü | Üye |
+
+Sipariş örneği:
+```json
+{ "items": [ { "productId": 1, "quantity": 2 } ], "shippingAddress": "İstanbul" }
+```
