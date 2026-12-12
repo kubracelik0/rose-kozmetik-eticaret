@@ -15,7 +15,7 @@ export const ACCENTS = {
   orchid: { label: 'Orchid', swatch: '#C13584', group: 'Fuchsia shades' },
   watermelon: { label: 'Watermelon', swatch: '#E84A6F', group: 'Fuchsia shades' },
 }
-export const DEFAULT_ACCENT = 'cherry'
+export const DEFAULT_ACCENT = 'none'
 const KEY = 'rose-accent'
 
 export function applyAccent(name) {
@@ -25,10 +25,10 @@ export function applyAccent(name) {
   return accent
 }
 
-// ?accent=coral adresi > kayıtlı seçim > varsayılan
+// Şimdilik vurgu rengi yok (None). Denemek için adrese ?accent=cherry gibi ekleyin; kayıtlı eski seçim yok sayılır.
 export function initAccent() {
+  try { localStorage.removeItem(KEY) } catch { /* ignore */ }
   const fromUrl = new URLSearchParams(window.location.search).get('accent')
-  let saved = null
-  try { saved = localStorage.getItem(KEY) } catch { /* ignore */ }
-  return applyAccent(fromUrl || saved || DEFAULT_ACCENT)
+  document.documentElement.dataset.accent = ACCENTS[fromUrl] ? fromUrl : DEFAULT_ACCENT
+  return document.documentElement.dataset.accent
 }
