@@ -47,8 +47,8 @@ export function NewsletterForm({ dark = false }) {
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4, mt: { xs: 6, md: 10 } }}>
-      <Box sx={{ bgcolor: 'background.default' }}><LoveStrip /></Box>
+    <Box component="footer" sx={{ bgcolor: palette.blush, pb: 4 }}>
+      <Box sx={{ bgcolor: 'background.default', pt: { xs: 4, md: 6 }, pb: { xs: 4, md: 6 } }}><LoveStrip /></Box>
       <Checker />
       <GirlBand />
       <Container maxWidth="lg">
