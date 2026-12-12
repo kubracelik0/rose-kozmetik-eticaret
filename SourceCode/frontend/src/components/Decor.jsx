@@ -48,3 +48,18 @@ export function GirlBand() {
     </Box>
   )
 }
+
+// Footer'ın üstünde, arkası şeffaf, sola doğru kayan "Made With Love" şeridi
+export function LoveStrip({ text = '♥ Made With Love ♥', color = '#5E9DE6' }) {
+  const items = Array.from({ length: 8 }, () => text)
+  const row = [...items, ...items]
+  return (
+    <Box aria-label="Made with love" role="note" sx={{ overflow: 'hidden', borderTop: `1px solid ${color}80`, borderBottom: `1px solid ${color}80`, py: { xs: 2, md: 2.75 } }}>
+      <Box sx={{ display: 'flex', width: 'max-content', animation: 'marquee 40s linear infinite', '&:hover': { animationPlayState: 'paused' } }}>
+        {row.map((t, i) => (
+          <Box key={i} component="span" aria-hidden sx={{ color, fontWeight: 700, fontSize: { xs: 15, md: 18 }, whiteSpace: 'nowrap', px: { xs: 4, md: 7 } }}>{t}</Box>
+        ))}
+      </Box>
+    </Box>
+  )
+}
