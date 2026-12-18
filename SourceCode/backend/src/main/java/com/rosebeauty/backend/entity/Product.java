@@ -2,6 +2,10 @@ package com.rosebeauty.backend.entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+import org.hibernate.annotations.BatchSize;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -48,6 +52,15 @@ public class Product {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private Category category;
+
+    // Ürünün uygun olduğu cilt tipleri (cilt testindeki öneriler için)
+    @ElementCollection
+    @CollectionTable(name = "product_skin_types", joinColumns = @JoinColumn(name = "product_id"))
+    @Enumerated(EnumType.STRING)
+    @Column(name = "skin_type", nullable = false, length = 20)
+    @BatchSize(size = 50)
+    @Builder.Default
+    private Set<SkinType> skinTypes = new LinkedHashSet<>();
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

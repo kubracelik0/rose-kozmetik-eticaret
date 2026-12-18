@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.rosebeauty.backend.entity.Product;
+import com.rosebeauty.backend.entity.SkinType;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
@@ -21,6 +22,11 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
         ORDER BY p.id DESC
         """)
     List<Product> search(@Param("categoryId") Long categoryId, @Param("q") String q);
+
+    // Verilen cilt tipine uygun ve stokta olan ürünler
+    @EntityGraph(attributePaths = "category")
+    @Query("SELECT p FROM Product p WHERE :skinType MEMBER OF p.skinTypes AND p.stock > 0")
+    List<Product> findInStockBySkinType(@Param("skinType") SkinType skinType);
 
     List<Product> findByStockLessThanEqualOrderByStockAsc(Integer stock);
 }

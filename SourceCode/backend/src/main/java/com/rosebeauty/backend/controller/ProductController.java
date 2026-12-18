@@ -6,9 +6,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import com.rosebeauty.backend.dto.*;
+import com.rosebeauty.backend.entity.SkinType;
 import com.rosebeauty.backend.security.CurrentUserService;
 import com.rosebeauty.backend.service.ProductService;
 import com.rosebeauty.backend.service.QuestionService;
+import com.rosebeauty.backend.service.ReviewService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +22,7 @@ public class ProductController {
 
     private final ProductService productService;
     private final QuestionService questionService;
+    private final ReviewService reviewService;
     private final CurrentUserService currentUser;
 
     // GET /api/products?categoryId=1&q=ruj
@@ -27,6 +30,12 @@ public class ProductController {
     public List<ProductResponse> list(@RequestParam(required = false) Long categoryId,
                                       @RequestParam(required = false) String q) {
         return productService.search(categoryId, q);
+    }
+
+    // Cilt testi önerileri. GET /api/products/recommendations?skinType=DRY
+    @GetMapping("/recommendations")
+    public List<ProductResponse> recommendations(@RequestParam SkinType skinType) {
+        return productService.recommend(skinType);
     }
 
     @GetMapping("/{id}")
@@ -78,5 +87,18 @@ public class ProductController {
     @ResponseStatus(HttpStatus.CREATED)
     public QuestionResponse ask(@PathVariable Long id, @Valid @RequestBody QuestionRequest req) {
         return questionService.ask(currentUser.requireUser(), id, req.question());
+    }
+
+    // ---- Yorumlar ve puanlar ----
+
+    @GetMapping("/{id}/reviews")
+    public ProductReviewsResponse reviews(@PathVariable Long id) {
+        return reviewService.findByProduct(id);
+    }
+
+    @PostMapping("/{id}/reviews")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ReviewResponse review(@PathVariable Long id, @Valid @RequestBody ReviewRequest req) {
+        return reviewService.create(currentUser.requireUser(), id, req);
     }
 }

@@ -32,6 +32,11 @@ public class AppUser {
     @Column(nullable = false, length = 20)
     private Role role;
 
+    // Son cilt testinin sonucu (test yapılmadıysa null)
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private SkinType skinType;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

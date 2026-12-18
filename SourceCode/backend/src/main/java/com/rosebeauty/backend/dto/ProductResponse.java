@@ -2,6 +2,9 @@ package com.rosebeauty.backend.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
+
+import com.rosebeauty.backend.entity.SkinType;
 
 public record ProductResponse(
         Long id,
@@ -15,4 +18,7 @@ public record ProductResponse(
         Boolean bestseller,
         Long categoryId,
         String categoryName,
-        LocalDateTime createdAt) {}
+        LocalDateTime createdAt,
+        List<SkinType> skinTypes,
+        double averageRating,
+        long reviewCount) {}

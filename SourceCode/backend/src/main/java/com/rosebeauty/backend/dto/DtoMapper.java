@@ -13,11 +13,12 @@ public final class DtoMapper {
         return new CategoryResponse(c.getId(), c.getName());
     }
 
-    public static ProductResponse toDto(Product p) {
+    public static ProductResponse toDto(Product p, RatingSummary rating) {
         Category c = p.getCategory();
         return new ProductResponse(p.getId(), p.getName(), p.getBrand(), p.getDescription(),
             p.getPrice(), p.getStock(), p.getImageUrl(), p.getHowToUse(), Boolean.TRUE.equals(p.getBestseller()),
-            c != null ? c.getId() : null, c != null ? c.getName() : null, p.getCreatedAt());
+            c != null ? c.getId() : null, c != null ? c.getName() : null, p.getCreatedAt(),
+            p.getSkinTypes().stream().sorted().toList(), rating.roundedAverage(), rating.count());
     }
 
     public static OrderResponse toDto(Order o) {
@@ -38,13 +39,20 @@ public final class DtoMapper {
             displayName(q.getUser()), q.getQuestion(), q.getAnswer(), q.getAskedAt(), q.getAnsweredAt());
     }
 
+    public static ReviewResponse toDto(Review r, boolean verifiedBuyer) {
+        return new ReviewResponse(r.getId(), r.getProduct().getId(), r.getProduct().getName(),
+            r.getUser().getId(), displayName(r.getUser()), r.getRating(), r.getTitle(), r.getComment(),
+            verifiedBuyer, r.getCreatedAt());
+    }
+
     public static MessageResponse toDto(ContactMessage m) {
         return new MessageResponse(m.getId(), m.getUser().getEmail(), displayName(m.getUser()),
             m.getSubject(), m.getMessage(), m.getReply(), m.getSentAt(), m.getRepliedAt());
     }
 
     public static UserResponse toDto(AppUser u) {
-        return new UserResponse(u.getId(), u.getFirebaseUid(), u.getEmail(), u.getDisplayName(), u.getRole());
+        return new UserResponse(u.getId(), u.getFirebaseUid(), u.getEmail(), u.getDisplayName(), u.getRole(),
+            u.getSkinType());
     }
 
     private static String displayName(AppUser u) {

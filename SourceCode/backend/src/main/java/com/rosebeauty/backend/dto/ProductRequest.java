@@ -1,6 +1,9 @@
 package com.rosebeauty.backend.dto;
 
 import java.math.BigDecimal;
+import java.util.Set;
+
+import com.rosebeauty.backend.entity.SkinType;
 
 import jakarta.validation.constraints.*;
 
@@ -13,4 +16,5 @@ public record ProductRequest(
         @Size(max = 500) String imageUrl,
         @Size(max = 2000) String howToUse,
         Boolean bestseller,
-        @NotNull(message = "Category is required") Long categoryId) {}
+        @NotNull(message = "Category is required") Long categoryId,
+        Set<SkinType> skinTypes) {}
