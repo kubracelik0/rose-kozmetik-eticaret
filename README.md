@@ -9,6 +9,11 @@ Web Design and Programming dersi proje ödevi.
 - **Kimlik doğrulama:** Firebase Authentication (e-posta + şifre); arka uç Firebase ID token'ını OAuth2 Resource Server ile doğrular
 - Site arayüzü ve API mesajları **İngilizce**; fiyatlar ₺
 
+## Ekstra özellikler
+- **Yorumlar ve yıldız puanı:** ürün kartlarında ve ürün sayfasında ortalama puan, "Reviews" sekmesinde yıldız dağılımı ve yorumlar. Üyeler ürün başına bir yorum yazar, kendi yorumunu düzenler veya siler. Ürünü sipariş etmiş olanlarda "Verified buyer" rozeti çıkar. Admin tüm yorumları görüp silebilir. Boş veritabanına eklenen ilk yorumlar örnek veridir.
+- **Cilt tipi testi (`/skin-quiz`):** 6 soruluk test; sonuca uygun, stokta olan ürünleri önerir. Giriş yapan kullanıcının sonucu profiline kaydedilir.
+- **Koyu tema:** menüdeki ay / güneş düğmesi. Seçim `localStorage`'da saklanır; seçim yapılmadıysa cihazın teması kullanılır. Renkler `frontend/src/theme/theme.js` içindedir.
+
 ## Klasör yapısı
 ```
 SourceCode/
@@ -64,6 +69,11 @@ Firebase ayarları `SourceCode/frontend/.env` dosyasında `VITE_FIREBASE_*` olar
 | POST / PUT / DELETE | `/products`, `/products/{id}` | Ürün ekle / güncelle / sil | Admin |
 | PATCH | `/products/{id}/stock` | Stok güncelle `{"stock": 10}` | Admin |
 | GET | `/products/low-stock?threshold=5` | Stoğu azalan ürünler | Admin |
+| GET | `/products/recommendations?skinType=DRY` | Cilt tipine uygun, stoktaki ürünler (DRY, OILY, COMBINATION, SENSITIVE, NORMAL) | Herkes |
+| GET | `/products/{id}/reviews` | Ürün yorumları, ortalama puan ve yıldız dağılımı | Herkes |
+| POST | `/products/{id}/reviews` | Yorum yaz `{"rating": 5, "title": "...", "comment": "..."}` (ürün başına bir kez) | Üye |
+| PUT / DELETE | `/reviews/{id}` | Kendi yorumunu düzenle / sil (admin her yorumu silebilir) | Üye |
+| GET | `/reviews` | Tüm yorumlar | Admin |
 | GET | `/products/{id}/questions` | Ürüne sorulan sorular | Herkes |
 | POST | `/products/{id}/questions` | Soru sor `{"question": "..."}` | Üye |
 | GET | `/questions?unanswered=true` | Tüm / cevapsız sorular | Admin |
@@ -77,7 +87,8 @@ Firebase ayarları `SourceCode/frontend/.env` dosyasında `VITE_FIREBASE_*` olar
 | GET | `/messages` | Tüm mesajlar | Admin |
 | PUT | `/messages/{id}/reply` | Mesajı cevapla `{"reply": "..."}` | Admin |
 | POST | `/uploads` | Ürün görseli yükle (multipart, `file`), `{"url": "/uploads/..."}` döner | Admin |
-| GET | `/users/me` | Giriş yapan kullanıcı ve rolü | Üye |
+| GET | `/users/me` | Giriş yapan kullanıcı, rolü ve cilt tipi | Üye |
+| PUT | `/users/me/skin-type` | Cilt tipini kaydet `{"skinType": "DRY"}` | Üye |
 
 Sipariş örneği:
 ```json
