@@ -40,7 +40,7 @@ export function GirlBand() {
             <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#F7B6D2" floodOpacity="0.9" />
           </filter>
         </defs>
-        <text filter="url(#girl-glow)" fontFamily='"Bagel Fat One", sans-serif' fontSize="124" fill="var(--fuchsia)"
+        <text filter="url(#girl-glow)" fontFamily='"Bagel Fat One", sans-serif' fontSize="124" fill="var(--fuchsia-fill)"
           stroke="#FFFFFF" strokeWidth="20" strokeLinejoin="round" style={{ paintOrder: 'stroke' }} textAnchor="middle">
           <textPath href="#girl-arc" startOffset="50%">I’m just a girl</textPath>
         </text>
@@ -50,7 +50,7 @@ export function GirlBand() {
 }
 
 // Footer'ın üstünde, arkası şeffaf, sola doğru kayan "Made With Love" şeridi
-export function LoveStrip({ text = '♥ Made With Love ♥', color = '#1A1A1A' }) {
+export function LoveStrip({ text = '♥ Made With Love ♥', color = 'var(--c-ink)' }) {
   const items = Array.from({ length: 8 }, () => text)
   const row = [...items, ...items]
   return (

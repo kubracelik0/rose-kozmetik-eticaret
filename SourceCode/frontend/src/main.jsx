@@ -1,8 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { ThemeProvider, CssBaseline } from '@mui/material'
-import theme from './theme/theme'
+import { ColorModeProvider } from './context/ColorModeContext'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
@@ -12,8 +11,7 @@ import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <ColorModeProvider>
       <BrowserRouter>
         <SnackbarProvider>
           <AuthProvider>
@@ -25,6 +23,6 @@ createRoot(document.getElementById('root')).render(
           </AuthProvider>
         </SnackbarProvider>
       </BrowserRouter>
-    </ThemeProvider>
+    </ColorModeProvider>
   </StrictMode>,
 )

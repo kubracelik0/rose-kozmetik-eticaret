@@ -11,6 +11,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+    <script>
+      // Koyu temada sayfa yüklenirken beyaz parlamayı önler (asıl tema: src/context/ColorModeContext.jsx)
+      try {
+        var m = localStorage.getItem('rose-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        if (m === 'dark') document.documentElement.style.backgroundColor = '#1E1420'
+      } catch (e) {}
+    </script>
     <title>Rosé Beauty</title>
   </head>
   <body>

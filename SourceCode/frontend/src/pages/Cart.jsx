@@ -110,7 +110,7 @@ export default function Cart() {
             <TextField label="Shipping address" value={address} onChange={(e) => setAddress(e.target.value)}
               onBlur={() => setTouched(true)} fullWidth multiline minRows={3} required error={addressError}
               helperText={addressError ? 'Please enter your full address (at least 10 characters)' : ' '}
-              sx={{ mt: 3, '& .MuiOutlinedInput-root': { bgcolor: '#fff' } }} slotProps={{ htmlInput: { maxLength: 500 } }} />
+              sx={{ mt: 3, '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }} slotProps={{ htmlInput: { maxLength: 500 } }} />
           )}
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
           {!user && <Alert severity="info" sx={{ my: 2.5, bgcolor: palette.blush }}>Sign in to place your order — your bag is saved.</Alert>}

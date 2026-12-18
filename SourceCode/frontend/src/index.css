@@ -22,20 +22,16 @@ a { color: inherit; }
 }
 
 /* Playful touches: vivid fuchsia accent, checkerboard bands, twinkling sparkles */
+/* Renkler (--c-..., --fuchsia) theme/theme.js içindeki TOKENS'tan gelir; burada temadan bağımsız olanlar durur */
 :root {
-  --fuchsia: #E0197A;
+  --fuchsia-fill: #E0197A; /* beyaz yazılı dolgu: iki temada da aynı */
   --font-display: "Bagel Fat One", "Inter", sans-serif;
   --font-script: "Pacifico", cursive;
 }
-:root {
-  --accent: #E0197A; --accent-ink: #E0197A;
-  --badge-bg: #E0197A; --badge-fg: #FFFFFF; --wish-bg: #E0197A; --wish-fg: #FFFFFF;
-  --mark: #E0197A; --bar-bg: #FFF3B0; --bar-fg: #1A1A1A;
-}
 
 .checker {
-  background-color: #fff;
-  background-image: conic-gradient(var(--fuchsia) 25%, transparent 0 50%, var(--fuchsia) 0 75%, transparent 0);
+  background-color: var(--c-checker);
+  background-image: conic-gradient(var(--fuchsia-fill) 25%, transparent 0 50%, var(--fuchsia-fill) 0 75%, transparent 0);
   background-size: calc(var(--sq) * 2) calc(var(--sq) * 2);
 }
 

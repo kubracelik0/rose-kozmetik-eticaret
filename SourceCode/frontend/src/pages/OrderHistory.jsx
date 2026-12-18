@@ -28,7 +28,7 @@ function OrderCard({ order }) {
       <Box sx={{ px: 3, py: 2.5 }}>
         {status.step >= 0 ? (
           <Stepper activeStep={status.step === 2 ? 3 : status.step} alternativeLabel sx={{ mb: 3,
-            '& .MuiStepIcon-root.Mui-active, & .MuiStepIcon-root.Mui-completed': { color: 'var(--accent-ink)' } }}>
+            '& .MuiStepIcon-root.Mui-active, & .MuiStepIcon-root.Mui-completed': { color: 'var(--fuchsia)' } }}>
             {STEPS.map((s) => <Step key={s}><StepLabel>{s}</StepLabel></Step>)}
           </Stepper>
         ) : (

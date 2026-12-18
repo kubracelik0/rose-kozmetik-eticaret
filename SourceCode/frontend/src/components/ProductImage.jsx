@@ -23,10 +23,10 @@ export default function ProductImage({ src, alt, label, ratio = '1 / 1', bg = pa
           role="img"
           aria-label={alt}
           sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', p: 2, textAlign: 'center',
-            background: `radial-gradient(circle at 30% 25%, #fff 0%, ${bg} 55%, ${palette.pink} 100%)`, ...imgSx }}
+            background: `radial-gradient(circle at 30% 25%, ${palette.paper} 0%, ${bg} 55%, ${palette.pink} 100%)`, ...imgSx }}
         >
           {label !== null && (
-            <Typography sx={{ fontWeight: 700, letterSpacing: '-0.02em', color: 'rgba(26,26,26,.55)', fontSize: { xs: '0.85rem', sm: '1rem' }, maxWidth: 220 }}>
+            <Typography sx={{ fontWeight: 700, letterSpacing: '-0.02em', color: palette.muted, fontSize: { xs: '0.85rem', sm: '1rem' }, maxWidth: 220 }}>
               {label ?? alt}
             </Typography>
           )}

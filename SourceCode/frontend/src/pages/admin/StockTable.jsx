@@ -82,7 +82,7 @@ export default function StockTable({ onChange }) {
               const draft = drafts[p.id]
               const dirty = draft !== undefined && String(draft) !== String(p.stock)
               return (
-                <TableRow key={p.id} hover sx={low ? { bgcolor: 'rgba(251,237,234,.6)' } : undefined}>
+                <TableRow key={p.id} hover sx={low ? { bgcolor: palette.blush } : undefined}>
                   <TableCell>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                       <Box sx={{ width: 40, flexShrink: 0, display: { xs: 'none', sm: 'block' } }}><ProductImage src={p.imageUrl} alt={p.name} label={null} rounded={8} /></Box>

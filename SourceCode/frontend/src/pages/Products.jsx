@@ -12,6 +12,7 @@ const SORTS = {
   featured: { label: 'Featured', fn: (a, b) => Number(b.bestseller) - Number(a.bestseller) || b.id - a.id },
   priceAsc: { label: 'Price: low to high', fn: (a, b) => a.price - b.price },
   priceDesc: { label: 'Price: high to low', fn: (a, b) => b.price - a.price },
+  rating: { label: 'Top rated', fn: (a, b) => b.averageRating - a.averageRating || b.reviewCount - a.reviewCount },
   name: { label: 'Name: A–Z', fn: (a, b) => a.name.localeCompare(b.name) },
 }
 
@@ -75,12 +76,12 @@ export default function Products() {
           />
           <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }} role="group" aria-label="Filter by category">
             <Chip label="All" onClick={() => setParam('category', '')} variant={category ? 'outlined' : 'filled'}
-              sx={category ? { bgcolor: '#fff', borderColor: '#fff' } : { bgcolor: 'text.primary', color: '#fff' }} />
+              sx={category ? { bgcolor: 'background.paper', borderColor: 'background.paper' } : { bgcolor: 'text.primary', color: 'background.paper', '&:hover': { bgcolor: 'text.primary' } }} />
             {categories.data?.map((c) => {
               const on = category === String(c.id)
               return (
                 <Chip key={c.id} label={c.name} onClick={() => setParam('category', String(c.id))} aria-pressed={on}
-                  sx={on ? { bgcolor: 'var(--fuchsia)', color: '#fff', '&:hover': { bgcolor: '#C8156C' } } : { bgcolor: '#fff' }} />
+                  sx={on ? { bgcolor: 'var(--fuchsia-fill)', color: '#fff', '&:hover': { bgcolor: '#C8156C' } } : { bgcolor: 'background.paper' }} />
               )
             })}
           </Stack>
