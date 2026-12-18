@@ -5,6 +5,7 @@ import AddCircleOutlinedIcon from '@mui/icons-material/AddCircleOutlined'
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined'
 import QuestionAnswerOutlinedIcon from '@mui/icons-material/QuestionAnswerOutlined'
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
+import StarOutlineIcon from '@mui/icons-material/StarBorder'
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined'
 import useApi from '../utils/useApi'
 import { useAuth } from '../context/AuthContext'
@@ -14,6 +15,7 @@ import AddProduct from './admin/AddProduct'
 import StockTable from './admin/StockTable'
 import AdminQuestions from './admin/AdminQuestions'
 import AdminMessages from './admin/AdminMessages'
+import AdminReviews from './admin/AdminReviews'
 import AdminOrders from './admin/AdminOrders'
 import { palette } from '../theme/theme'
 
@@ -102,6 +104,7 @@ const SECTIONS = [
   { key: 'orders', label: 'Orders', icon: <ReceiptLongOutlinedIcon /> },
   { key: 'questions', label: 'Questions', icon: <QuestionAnswerOutlinedIcon /> },
   { key: 'messages', label: 'Messages', icon: <MailOutlinedIcon /> },
+  { key: 'reviews', label: 'Reviews', icon: <StarOutlineIcon /> },
 ]
 
 export default function Admin() {
@@ -132,6 +135,7 @@ export default function Admin() {
   if (section === 'orders') content = <AdminOrders onChange={refresh} />
   if (section === 'questions') content = <AdminQuestions onChange={refresh} />
   if (section === 'messages') content = <AdminMessages onChange={refresh} />
+  if (section === 'reviews') content = <AdminReviews onChange={refresh} />
 
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '250px 1fr' }, minHeight: { md: 'calc(100vh - 110px)' } }}>
@@ -143,10 +147,10 @@ export default function Admin() {
             {SECTIONS.map((s) => (
               <ListItemButton key={s.key} selected={section === s.key} onClick={() => go(s.key)}
                 sx={{ borderRadius: 999, mb: 0.5, py: 0.9,
-                  '&.Mui-selected, &.Mui-selected:hover': { bgcolor: 'var(--fuchsia)', color: '#fff', '& .MuiListItemIcon-root': { color: '#fff' } } }}>
+                  '&.Mui-selected, &.Mui-selected:hover': { bgcolor: 'var(--fuchsia-fill)', color: '#fff', '& .MuiListItemIcon-root': { color: '#fff' } } }}>
                 <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}>{s.icon}</ListItemIcon>
                 <ListItemText primary={s.label} slotProps={{ primary: { sx: { fontWeight: 500, fontSize: 14 } } }} />
-                {badges[s.key] > 0 && <Chip size="small" label={badges[s.key]} sx={{ height: 20, bgcolor: 'var(--accent-ink)', color: '#fff', fontWeight: 600 }} />}
+                {badges[s.key] > 0 && <Chip size="small" label={badges[s.key]} sx={{ height: 20, bgcolor: 'var(--fuchsia-fill)', color: '#fff', fontWeight: 600 }} />}
               </ListItemButton>
             ))}
           </List>

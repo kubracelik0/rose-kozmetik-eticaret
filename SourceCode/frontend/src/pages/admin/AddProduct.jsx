@@ -6,9 +6,10 @@ import useApi from '../../utils/useApi'
 import { useNotify } from '../../context/SnackbarContext'
 import { apiError, formatPrice } from '../../utils/format'
 import ProductImage from '../../components/ProductImage'
+import { SKIN_TYPES } from '../../utils/skinTypes'
 import { palette } from '../../theme/theme'
 
-const EMPTY = { name: '', brand: '', description: '', howToUse: '', price: '', stock: '', imageUrl: '', categoryId: '', bestseller: false }
+const EMPTY = { name: '', brand: '', description: '', howToUse: '', price: '', stock: '', imageUrl: '', categoryId: '', bestseller: false, skinTypes: [] }
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 const MAX_MB = 5
 
@@ -77,6 +78,7 @@ export default function AddProduct({ onDone }) {
         categoryId: Number(form.categoryId),
         imageUrl: form.imageUrl.trim() || null,
         bestseller: form.bestseller,
+        skinTypes: form.skinTypes,
       })
       notify(`“${data.name}” added to the shop`)
       setForm(EMPTY)
@@ -116,7 +118,7 @@ export default function AddProduct({ onDone }) {
               Upload image
             </Button>
             <TextField size="small" label="…or image URL / path" placeholder="/images/products/my-product.jpg" {...field('imageUrl')}
-              sx={{ '& .MuiOutlinedInput-root': { bgcolor: '#fff' } }} />
+              sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }} />
           </Stack>
           {form.imageUrl && (
             <Link component="button" type="button" variant="body2" color="text.secondary" sx={{ mt: 1 }}
@@ -126,6 +128,11 @@ export default function AddProduct({ onDone }) {
 
         <TextField label="Description" multiline minRows={4} {...field('description')} slotProps={{ htmlInput: { maxLength: 2000 } }} />
         <TextField label="How to use" multiline minRows={3} {...field('howToUse')} slotProps={{ htmlInput: { maxLength: 2000 } }} />
+        <TextField select label="Good for skin types (optional)" fullWidth value={form.skinTypes}
+          onChange={(e) => setForm({ ...form, skinTypes: e.target.value })} helperText="Used by the skin quiz to recommend this product"
+          slotProps={{ select: { multiple: true, renderValue: (v) => v.map((k) => SKIN_TYPES[k].label).join(', ') } }}>
+          {Object.entries(SKIN_TYPES).map(([k, s]) => <MenuItem key={k} value={k}>{s.emoji} {s.label}</MenuItem>)}
+        </TextField>
         <FormControlLabel control={<Switch checked={form.bestseller} onChange={(e) => setForm({ ...form, bestseller: e.target.checked })} />}
           label="Mark as bestseller" />
         <Box>
@@ -138,7 +145,7 @@ export default function AddProduct({ onDone }) {
         <Box sx={{ maxWidth: 300, mt: 1 }}>
           <Box sx={{ position: 'relative' }}>
             <ProductImage key={form.imageUrl} src={errors.imageUrl ? '' : form.imageUrl.trim()} alt={form.name || 'Product preview'} />
-            {form.bestseller && <Chip label="Bestseller" size="small" sx={{ position: 'absolute', top: 12, left: 12, bgcolor: '#fff', fontWeight: 600 }} />}
+            {form.bestseller && <Chip label="Bestseller" size="small" sx={{ position: 'absolute', top: 12, left: 12, bgcolor: 'background.paper', fontWeight: 600 }} />}
           </Box>
           <Typography variant="overline" color="text.secondary" sx={{ display: 'block', mt: 1.5 }}>{form.brand || category?.name || 'Brand'}</Typography>
           <Typography sx={{ fontWeight: 600 }}>{form.name || 'Product name'}</Typography>

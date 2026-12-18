@@ -3,7 +3,9 @@ import { Box, Typography, IconButton, Button, Chip, Tooltip } from '@mui/materia
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import ProductImage from './ProductImage'
+import Stars from './Stars'
 import { badgeFor } from './StockChip'
+import { palette } from '../theme/theme'
 import { formatPrice } from '../utils/format'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -53,9 +55,9 @@ export default function ProductCard({ product }) {
             aria-label={loved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={loved}
             size="small"
-            sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'rgba(255,255,255,.85)', '&:hover': { bgcolor: '#fff' } }}
+            sx={{ position: 'absolute', top: 8, right: 8, bgcolor: palette.glass, '&:hover': { bgcolor: 'background.paper' } }}
           >
-            {loved ? <FavoriteIcon fontSize="small" sx={{ color: 'var(--accent)' }} /> : <FavoriteBorderIcon fontSize="small" />}
+            {loved ? <FavoriteIcon fontSize="small" sx={{ color: 'var(--fuchsia)' }} /> : <FavoriteBorderIcon fontSize="small" />}
           </IconButton>
         </Tooltip>
         {product.stock > 0 && (
@@ -70,16 +72,17 @@ export default function ProductCard({ product }) {
               opacity: { xs: 1, md: 0 }, transform: { xs: 'none', md: 'translateY(8px)' }, transition: 'all .25s ease',
             }}
           >
-            Add to bag — {formatPrice(product.price)}
+            Add to bag<Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, whiteSpace: 'pre' }}> — {formatPrice(product.price)}</Box>
           </Button>
         )}
       </Box>
-      <Box sx={{ pt: 1.75, display: 'flex', justifyContent: 'space-between', gap: 1.5, alignItems: 'flex-start' }}>
+      <Box sx={{ pt: 1.75, display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', gap: { xs: 0.5, sm: 1.5 }, alignItems: 'flex-start' }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography sx={{ fontWeight: 600, lineHeight: 1.3, fontSize: { xs: '0.92rem', sm: '1rem' } }}>{product.name}</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25, display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {tagline(product)}
           </Typography>
+          {product.reviewCount > 0 && <Stars value={product.averageRating} count={product.reviewCount} sx={{ mt: 0.5 }} />}
         </Box>
         <Typography sx={{ fontWeight: 600, whiteSpace: 'nowrap', fontSize: { xs: '0.92rem', sm: '1rem' } }}>{formatPrice(product.price)}</Typography>
       </Box>

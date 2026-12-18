@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link as RouterLink } from 'react-router-dom'
-import { Box, Container, Typography, Button, Stack, Divider, Alert, TextField, Tabs, Tab, IconButton, Tooltip, Skeleton } from '@mui/material'
+import { Box, Container, Typography, Button, Stack, Divider, Alert, TextField, Tabs, Tab, IconButton, Tooltip, Skeleton, Chip, ButtonBase } from '@mui/material'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
@@ -19,6 +19,9 @@ import StockChip from '../components/StockChip'
 import EmptyState from '../components/EmptyState'
 import ProductRow from '../components/ProductRow'
 import { QtyStepper } from '../components/CartDrawer'
+import ProductReviews from '../components/ProductReviews'
+import Stars from '../components/Stars'
+import { SKIN_TYPES } from '../utils/skinTypes'
 import { palette } from '../theme/theme'
 
 function Questions({ productId, onCount }) {
@@ -109,6 +112,7 @@ function ProductView({ id }) {
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState(0)
   const [qCount, setQCount] = useState(null)
+  const [ratings, setRatings] = useState(null)
 
   if (loading) {
     return (
@@ -134,6 +138,13 @@ function ProductView({ id }) {
   const loved = wishlist.has(product.id)
   const others = (related.data || []).filter((p) => p.id !== product.id)
 
+  const { averageRating, reviewCount } = ratings || product
+
+  const showReviews = () => {
+    setTab(3)
+    document.getElementById('product-info')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   const handleAdd = () => {
     const added = addItem(product, qty)
     if (added === 0) notify('You already have all our stock in your bag', 'warning')
@@ -158,14 +169,28 @@ function ProductView({ id }) {
         </Box>
 
         <Box sx={{ position: { md: 'sticky' }, top: { md: 120 } }}>
-          {product.bestseller && <Typography variant="overline" sx={{ bgcolor: 'var(--wish-bg)', color: 'var(--wish-fg)', px: 1.25, py: 0.25, borderRadius: 999 }}>Bestseller</Typography>}
+          {product.bestseller && <Typography variant="overline" sx={{ bgcolor: 'var(--fuchsia-fill)', color: '#fff', px: 1.25, py: 0.25, borderRadius: 999 }}>Bestseller</Typography>}
           <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.8rem' }, mt: 1.5, color: 'var(--fuchsia)' }}>{product.name}</Typography>
           <Typography color="text.secondary" sx={{ mt: 0.5 }}>{product.brand} · {product.categoryName}</Typography>
+          <ButtonBase onClick={showReviews} sx={{ mt: 1.25, borderRadius: 1, gap: 1 }}>
+            {reviewCount > 0 ? (
+              <>
+                <Stars value={averageRating} size="medium" />
+                <Typography component="span" variant="body2" sx={{ textDecoration: 'underline' }}>{averageRating.toFixed(1)} · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}</Typography>
+              </>
+            ) : <Typography component="span" variant="body2" sx={{ textDecoration: 'underline' }}>Be the first to review</Typography>}
+          </ButtonBase>
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center', mt: 2.5 }}>
             <Typography sx={{ fontSize: '1.6rem', fontWeight: 700 }}>{formatPrice(product.price)}</Typography>
             <StockChip stock={product.stock} />
           </Stack>
           <Typography sx={{ mt: 2.5, fontSize: '1.05rem' }}>{product.description}</Typography>
+          {product.skinTypes.length > 0 && (
+            <Stack direction="row" sx={{ mt: 2, gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
+              <Typography variant="body2" color="text.secondary">Good for</Typography>
+              {product.skinTypes.map((s) => <Chip key={s} size="small" label={`${SKIN_TYPES[s].emoji} ${SKIN_TYPES[s].label}`} sx={{ bgcolor: palette.pink }} />)}
+            </Stack>
+          )}
 
           <Divider sx={{ my: 3.5 }} />
 
@@ -180,7 +205,7 @@ function ProductView({ id }) {
                 <Tooltip title={loved ? 'Remove from wishlist' : 'Save to wishlist'}>
                   <IconButton onClick={() => notify(wishlist.toggle(product.id) ? 'Saved to your wishlist ♡' : 'Removed from wishlist', 'info')}
                     aria-pressed={loved} aria-label="Toggle wishlist" sx={{ border: 1, borderColor: 'divider', width: 50, height: 50 }}>
-                    {loved ? <FavoriteIcon sx={{ color: 'var(--accent)' }} /> : <FavoriteBorderIcon />}
+                    {loved ? <FavoriteIcon sx={{ color: 'var(--fuchsia)' }} /> : <FavoriteBorderIcon />}
                   </IconButton>
                 </Tooltip>
               </Stack>
@@ -202,17 +227,21 @@ function ProductView({ id }) {
         </Box>
       </Box>
 
-      <Box sx={{ mt: { xs: 6, md: 10 } }}>
+      <Box id="product-info" sx={{ mt: { xs: 6, md: 10 }, scrollMarginTop: 90 }}>
         <Tabs value={tab} onChange={(_, v) => setTab(v)} aria-label="Product information" sx={{ borderBottom: 1, borderColor: 'divider' }} variant="scrollable">
           <Tab label="Description" id="tab-0" aria-controls="panel-0" />
           <Tab label="How to use" id="tab-1" aria-controls="panel-1" />
           <Tab label={`Q&A${qCount != null ? ` (${qCount})` : ''}`} id="tab-2" aria-controls="panel-2" />
+          <Tab label={`Reviews (${reviewCount})`} id="tab-3" aria-controls="panel-3" />
         </Tabs>
         <Box role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} sx={{ py: 4, maxWidth: 760 }}>
           {tab === 0 && <Typography sx={{ fontSize: '1.05rem' }}>{product.description || 'No description yet.'}</Typography>}
           {tab === 1 && <Typography sx={{ fontSize: '1.05rem' }}>{product.howToUse || 'Apply as needed. Love it daily.'}</Typography>}
           <Box sx={{ display: tab === 2 ? 'block' : 'none' }}>
             <Questions productId={product.id} onCount={setQCount} />
+          </Box>
+          <Box sx={{ display: tab === 3 ? 'block' : 'none' }}>
+            <ProductReviews productId={product.id} onSummary={setRatings} />
           </Box>
         </Box>
       </Box>

@@ -16,10 +16,12 @@ const AuthContext = createContext(null)
 async function loadProfile(fbUser) {
   const { data } = await api.get('/users/me')
   return {
+    id: data.id,
     uid: fbUser.uid,
     email: fbUser.email,
     displayName: fbUser.displayName || data.displayName,
     role: data.role,
+    skinType: data.skinType,
   }
 }
 
@@ -68,9 +70,12 @@ export function AuthProvider({ children }) {
 
   const resetPassword = useCallback((email) => sendPasswordResetEmail(auth, email.trim()), [])
 
+  // Cilt testi sonucu kaydedilince oturumdaki kullanıcıya da yaz
+  const setSkinType = useCallback((skinType) => setUser((u) => (u ? { ...u, skinType } : u)), [])
+
   const value = useMemo(
-    () => ({ user, initializing, isAdmin: user?.role === 'ADMIN', signIn, register, signOut, resetPassword }),
-    [user, initializing, signIn, register, signOut, resetPassword],
+    () => ({ user, initializing, isAdmin: user?.role === 'ADMIN', signIn, register, signOut, resetPassword, setSkinType }),
+    [user, initializing, signIn, register, signOut, resetPassword, setSkinType],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
