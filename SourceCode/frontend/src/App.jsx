@@ -14,10 +14,11 @@ import Register from './pages/Register'
 import OrderHistory from './pages/OrderHistory'
 import Contact from './pages/Contact'
 import Wishlist from './pages/Wishlist'
+import SkinQuiz from './pages/SkinQuiz'
 import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
-const TITLES = { '/products': 'Shop', '/cart': 'Bag', '/login': 'Sign in', '/register': 'Create account', '/orders': 'My orders', '/contact': 'Contact', '/wishlist': 'Wishlist', '/admin': 'Admin' }
+const TITLES = { '/products': 'Shop', '/cart': 'Bag', '/login': 'Sign in', '/register': 'Create account', '/orders': 'My orders', '/contact': 'Contact', '/wishlist': 'Wishlist', '/skin-quiz': 'Skin quiz', '/admin': 'Admin' }
 
 // Sekme başlığı: "Shop | Rosé Beauty" gibi (ürün sayfası kendi adını yazar)
 function TitleSync() {
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="/orders" element={<RequireAuth><OrderHistory /></RequireAuth>} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/skin-quiz" element={<SkinQuiz />} />
           <Route path="/admin" element={<RequireAuth adminOnly><Admin /></RequireAuth>} />
           <Route path="*" element={<NotFound />} />
         </Routes>

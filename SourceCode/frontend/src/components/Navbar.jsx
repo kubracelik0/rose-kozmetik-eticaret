@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link as RouterLink, NavLink, useNavigate } from 'react-router-dom'
 import {
   AppBar, Toolbar, Typography, Button, IconButton, Badge, Box, Menu, MenuItem, Drawer, List,
-  ListItemButton, ListItemText, Divider, Tooltip, ListItemIcon,
+  ListItemButton, ListItemText, Divider, Tooltip, ListItemIcon, Chip,
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import CloseIcon from '@mui/icons-material/Close'
@@ -14,10 +14,15 @@ import LogoutIcon from '@mui/icons-material/Logout'
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined'
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined'
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
+import { useColorMode } from '../context/ColorModeContext'
+import { SKIN_TYPES } from '../utils/skinTypes'
+import { palette } from '../theme/theme'
 import AnnouncementBar from './AnnouncementBar'
 import { Checker } from './Decor'
 
@@ -27,12 +32,13 @@ const LINKS = [
   { to: '/products?category=2', label: 'Skincare' },
   { to: '/products?category=3', label: 'Fragrance' },
   { to: '/products?category=4', label: 'Haircare' },
+  { to: '/skin-quiz', label: 'Skin Quiz' },
 ]
 
 export function Logo({ size = 22 }) {
   return (
     <Typography component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.18em', lineHeight: 1, whiteSpace: 'nowrap' }}>
-      <Box component="span" sx={{ fontFamily: 'var(--font-display)', color: 'var(--fuchsia)', fontSize: size * 1.15, position: 'relative', textShadow: '0 2px 0 #FFFFFF' }}>
+      <Box component="span" sx={{ fontFamily: 'var(--font-display)', color: 'var(--fuchsia)', fontSize: size * 1.15, position: 'relative', textShadow: '0 2px 0 var(--c-sticker)' }}>
         Rosé
         <Box component="span" aria-hidden sx={{ position: 'absolute', top: '-0.38em', right: '-0.42em', fontSize: '0.42em', color: 'var(--fuchsia)' }}>✦</Box>
       </Box>
@@ -46,6 +52,7 @@ export default function Navbar() {
   const { count, openDrawer } = useCart()
   const wishlist = useWishlist()
   const notify = useNotify()
+  const { mode, toggle } = useColorMode()
   const navigate = useNavigate()
   const [anchor, setAnchor] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -72,20 +79,20 @@ export default function Navbar() {
     <>
       <AnnouncementBar />
       <AppBar position="sticky" color="inherit" elevation={0}
-        sx={{ bgcolor: 'rgba(251,237,234,.92)', backdropFilter: 'saturate(180%) blur(14px)',
+        sx={{ bgcolor: palette.nav, backdropFilter: 'saturate(180%) blur(14px)',
           boxShadow: scrolled ? '0 6px 18px rgba(224,25,122,.10)' : 'none', transition: 'box-shadow .2s',
-          '& .MuiIconButton-root': { color: 'var(--fuchsia)', '&:hover': { bgcolor: '#fff' } } }}>
+          '& .MuiIconButton-root': { color: 'var(--fuchsia)', '&:hover': { bgcolor: 'background.paper' } } }}>
         <Toolbar sx={{ gap: 1, minHeight: { xs: 60, md: 68 }, maxWidth: 1400, width: '100%', mx: 'auto' }}>
           <IconButton sx={{ display: { md: 'none' }, ml: -1 }} onClick={() => setMobileOpen(true)} aria-label="Open menu">
             <MenuIcon />
           </IconButton>
-          <Box component={RouterLink} to="/" aria-label="Rosé Beauty home" sx={{ textDecoration: 'none', color: 'inherit', mr: { md: 4 } }}>
+          <Box component={RouterLink} to="/" aria-label="Rosé Beauty home" sx={{ textDecoration: 'none', color: 'inherit', mr: { md: 1, lg: 4 } }}>
             <Logo />
           </Box>
 
-          <Box component="nav" aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5, flexGrow: 1 }}>
+          <Box component="nav" aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: 0, lg: 0.5 }, flexGrow: 1 }}>
             {LINKS.map((l) => (
-              <Button key={l.label} component={RouterLink} to={l.to} color="inherit" sx={{ px: 1.75, fontWeight: 600, '&:hover': { bgcolor: '#fff', color: 'var(--fuchsia)' } }}>
+              <Button key={l.label} component={RouterLink} to={l.to} color="inherit" sx={{ px: { md: 0.9, lg: 1.75 }, whiteSpace: 'nowrap', fontWeight: 600, '&:hover': { bgcolor: 'background.paper', color: 'var(--fuchsia)' } }}>
                 {l.label}
               </Button>
             ))}
@@ -95,9 +102,14 @@ export default function Navbar() {
           <Tooltip title="Search">
             <IconButton component={RouterLink} to="/products?focus=search" aria-label="Search products"><SearchIcon /></IconButton>
           </Tooltip>
+          <Tooltip title={mode === 'dark' ? 'Light mode' : 'Dark mode'}>
+            <IconButton onClick={toggle} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+              {mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+            </IconButton>
+          </Tooltip>
           <Tooltip title="Wishlist">
             <IconButton component={RouterLink} to="/wishlist" aria-label={`Wishlist, ${wishlist.count} items`} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
-              <Badge badgeContent={wishlist.count} sx={{ '& .MuiBadge-badge': { bgcolor: 'var(--wish-bg)', color: 'var(--wish-fg)', fontWeight: 700 } }}><FavoriteBorderIcon /></Badge>
+              <Badge badgeContent={wishlist.count} sx={{ '& .MuiBadge-badge': { bgcolor: 'var(--fuchsia-fill)', color: '#fff', fontWeight: 700 } }}><FavoriteBorderIcon /></Badge>
             </IconButton>
           </Tooltip>
           {user ? (
@@ -111,7 +123,7 @@ export default function Navbar() {
           )}
           <Tooltip title="Bag">
             <IconButton onClick={openDrawer} aria-label={`Shopping bag, ${count} items`}>
-              <Badge badgeContent={count} sx={{ '& .MuiBadge-badge': { bgcolor: 'var(--fuchsia)', color: '#fff', fontWeight: 700 } }}><ShoppingBagOutlinedIcon /></Badge>
+              <Badge badgeContent={count} sx={{ '& .MuiBadge-badge': { bgcolor: 'var(--fuchsia-fill)', color: '#fff', fontWeight: 700 } }}><ShoppingBagOutlinedIcon /></Badge>
             </IconButton>
           </Tooltip>
         </Toolbar>
@@ -122,6 +134,10 @@ export default function Navbar() {
         <Box sx={{ px: 2, py: 1.25 }}>
           <Typography sx={{ fontWeight: 600 }}>Hi, {user?.displayName?.split(' ')[0] || 'there'} 👋</Typography>
           <Typography variant="body2" color="text.secondary">{user?.email}</Typography>
+          {user?.skinType && (
+            <Chip size="small" component={RouterLink} to={`/skin-quiz?result=${user.skinType}`} clickable onClick={close}
+              label={`Your skin type: ${SKIN_TYPES[user.skinType].label} ${SKIN_TYPES[user.skinType].emoji}`} sx={{ mt: 1, bgcolor: palette.pink }} />
+          )}
         </Box>
         <Divider />
         {isAdmin && (

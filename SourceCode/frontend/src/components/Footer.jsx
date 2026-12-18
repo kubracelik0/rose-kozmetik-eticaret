@@ -14,7 +14,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const COLUMNS = [
   { title: 'Shop', links: [['All products', '/products'], ['Makeup', '/products?category=1'], ['Skincare', '/products?category=2'], ['Fragrance', '/products?category=3'], ['Haircare', '/products?category=4']] },
-  { title: 'Help', links: [['Contact us', '/contact'], ['My orders', '/orders'], ['Wishlist', '/wishlist'], ['Sign in', '/login']] },
+  { title: 'Help', links: [['Contact us', '/contact'], ['My orders', '/orders'], ['Wishlist', '/wishlist'], ['Skin quiz', '/skin-quiz'], ['Sign in', '/login']] },
   { title: 'About', links: [['Our story', '/#values'], ['Ingredients', '/#values'], ['Reviews', '/#reviews']] },
 ]
 
@@ -38,7 +38,7 @@ export function NewsletterForm({ dark = false }) {
         size="small" placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)}
         error={!!error} helperText={error || ' '} fullWidth
         slotProps={{ htmlInput: { 'aria-label': 'Email for newsletter' } }}
-        sx={{ '& .MuiOutlinedInput-root': { borderRadius: 999, bgcolor: dark ? '#fff' : undefined } }}
+        sx={{ '& .MuiOutlinedInput-root': { borderRadius: 999, bgcolor: dark ? 'background.paper' : undefined } }}
       />
       <Button type="submit" variant="contained" sx={{ flexShrink: 0, height: 40 }}>Sign up</Button>
     </Stack>

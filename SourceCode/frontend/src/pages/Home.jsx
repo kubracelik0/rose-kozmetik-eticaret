@@ -16,7 +16,7 @@ function HeroButtons({ secondary }) {
   return (
     <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1.5, justifyContent: 'inherit' }}>
       <Button variant="contained" size="large" component={RouterLink} to="/products"
-        sx={{ bgcolor: 'var(--fuchsia)', fontSize: '1.05rem', px: 4.5, boxShadow: '0 5px 0 #B8125F', '&:hover': { bgcolor: '#C8156C', transform: 'translateY(-2px)' } }}>
+        sx={{ fontSize: '1.05rem', px: 4.5, boxShadow: '0 5px 0 #B8125F', '&:hover': { transform: 'translateY(-2px)' } }}>
         Find your glow ✦
       </Button>
       {secondary}
@@ -28,7 +28,7 @@ function TypeHero() {
   const blob = (bg, s) => ({ position: 'absolute', borderRadius: '50%', bgcolor: bg, filter: 'blur(2px)', opacity: 0.9, ...s })
   return (
     <Box component="section" aria-label="Welcome" sx={{ position: 'relative', overflow: 'hidden',
-      background: `radial-gradient(ellipse at 50% 45%, #FFFFFF 0%, ${palette.blush} 45%, ${palette.pink} 100%)`,
+      background: `radial-gradient(ellipse at 50% 45%, ${palette.paper} 0%, ${palette.blush} 45%, ${palette.pink} 100%)`,
       minHeight: { xs: 560, md: 580, lg: 620 }, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {/* pastel blobs */}
       <Box aria-hidden sx={blob(palette.butter, { width: { xs: 120, md: 220 }, height: { xs: 120, md: 220 }, top: { xs: -40, md: -60 }, left: { xs: -40, md: '4%' } })} />
@@ -45,10 +45,10 @@ function TypeHero() {
       <Sparkle size={16} delay={0.3} sx={{ position: 'absolute', bottom: { md: 200 }, left: { md: '5%' }, display: { xs: 'none', md: 'block' } }} />
 
       <Box className="fade-up" sx={{ position: 'relative', textAlign: 'center', px: 3, py: { xs: 7, md: 9 }, maxWidth: 980, justifyContent: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Typography sx={{ display: 'inline-block', bgcolor: '#fff', borderRadius: 999, px: 2, py: 0.5, fontWeight: 600, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', boxShadow: '0 2px 0 rgba(224,25,122,.15)' }}>
+        <Typography sx={{ display: 'inline-block', bgcolor: 'background.paper', borderRadius: 999, px: 2, py: 0.5, fontWeight: 600, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', boxShadow: '0 2px 0 rgba(224,25,122,.15)' }}>
           New season ✦ Skin first
         </Typography>
-        <Typography variant="h1" sx={{ fontSize: { xs: '2.7rem', sm: '4.2rem', md: '5.4rem', lg: '6.2rem' }, mt: 3, color: 'var(--fuchsia)', textShadow: '0 4px 0 #fff' }}>
+        <Typography variant="h1" sx={{ fontSize: { xs: '2.7rem', sm: '4.2rem', md: '5.4rem', lg: '6.2rem' }, mt: 3, color: 'var(--fuchsia)', textShadow: '0 4px 0 var(--c-sticker)' }}>
           Every girl has a<Box component="br" sx={{ display: { xs: 'none', sm: 'inline' } }} /> glow-up power!
         </Typography>
         <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.5rem', md: '2.1rem' }, color: palette.ink, mt: 1.5, mb: 2.5 }}>
@@ -58,7 +58,7 @@ function TypeHero() {
           Gentle skincare and easy, glowy makeup made for real life. Less effort, more you.
         </Typography>
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <HeroButtons secondary={<Button variant="outlined" size="large" component={RouterLink} to="/products" sx={{ bgcolor: 'rgba(255,255,255,.75)' }}>Shop bestsellers</Button>} />
+          <HeroButtons secondary={<Button variant="outlined" size="large" component={RouterLink} to="/products" sx={{ bgcolor: palette.glass }}>Shop bestsellers</Button>} />
         </Box>
       </Box>
     </Box>
@@ -124,7 +124,7 @@ export default function Home() {
                   <Reveal key={c.id} delay={i * 80}>
                     <Box component={RouterLink} to={`/products?category=${c.id}`} sx={{ display: 'block', position: 'relative', color: 'inherit', textDecoration: 'none', '&:hover img': { transform: 'scale(1.05)' } }}>
                       <ProductImage src={SITE_IMAGES.category(c.name)} alt={c.name} label={null} ratio="4 / 5" bg={PASTELS[i % 4]} rounded={22} />
-                      <Box sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: '#fff', borderRadius: 999, px: 2, py: 0.75, fontWeight: 700, fontSize: 15, color: 'var(--fuchsia)', boxShadow: '0 3px 0 rgba(224,25,122,.25)' }}>
+                      <Box sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: 'background.paper', borderRadius: 999, px: 2, py: 0.75, fontWeight: 700, fontSize: 15, color: 'var(--fuchsia)', boxShadow: '0 3px 0 rgba(224,25,122,.25)' }}>
                         {c.name} →
                       </Box>
                     </Box>
@@ -160,6 +160,19 @@ export default function Home() {
       </Reveal>
 
       <Container maxWidth="lg">
+        {/* SKIN QUIZ */}
+        <Reveal>
+          <Box component="section" aria-labelledby="quiz-promo" sx={{ position: 'relative', overflow: 'hidden', mt: { xs: 8, md: 12 }, bgcolor: palette.lilac, borderRadius: 6, px: { xs: 3, md: 8 }, py: { xs: 6, md: 7 }, textAlign: 'center' }}>
+            <Sparkle size={34} sx={{ position: 'absolute', top: { xs: 18, md: 40 }, left: { xs: 18, md: 90 } }} />
+            <Moon size={28} delay={0.7} sx={{ position: 'absolute', top: { xs: 22, md: 60 }, right: { xs: 20, md: 110 } }} />
+            <Sparkle size={20} delay={1.4} sx={{ position: 'absolute', bottom: 40, right: 180, display: { xs: 'none', md: 'block' } }} />
+            <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.35rem' } }}>Dry? Oily? Dramatic?</Typography>
+            <Typography id="quiz-promo" variant="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--fuchsia)', my: 1.5 }}>Find your skin type</Typography>
+            <Typography sx={{ maxWidth: 440, mx: 'auto', mb: 3.5 }}>Take our 1-minute quiz and get a little shelf of products picked just for you.</Typography>
+            <Button variant="contained" size="large" component={RouterLink} to="/skin-quiz">Take the quiz ✦</Button>
+          </Box>
+        </Reveal>
+
         {/* NEW IN */}
         <Box component="section" sx={{ pt: { xs: 8, md: 12 } }}>
           <Reveal><SectionTitle eyebrow="The full lineup" title="New in" action={<Button component={RouterLink} to="/products" color="inherit" sx={{ textDecoration: 'underline' }}>View all</Button>} /></Reveal>
