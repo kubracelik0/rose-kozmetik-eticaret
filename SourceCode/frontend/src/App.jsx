@@ -47,7 +47,7 @@ export default function App() {
       <TitleSync />
       <Navbar />
       <CartDrawer />
-      <Box component="main" sx={{ flex: 1 }}>
+      <Box component="main" sx={{ flex: 1, '&:has(> .fill-main)': { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' } }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />

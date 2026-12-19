@@ -146,8 +146,8 @@ function Result({ type, onRetake }) {
   const info = SKIN_TYPES[type]
   const products = useApi(`/products/recommendations?skinType=${type}`)
   return (
-    <Box className="fade-in">
-      <Box sx={gridPaper}>
+    <Box className="fill-main" sx={gridPaper}>
+      <Box className="fade-in">
         <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '260px 1fr' }, gap: { xs: 4, md: 8 }, alignItems: 'center' }}>
           <Box sx={{ position: 'relative', justifySelf: 'center' }}>
             <Box sx={{ p: '6px', borderRadius: 4, background: `linear-gradient(135deg, var(--fuchsia), ${palette.butter}, ${palette.rose})`, transform: 'rotate(-5deg)' }}>
@@ -214,7 +214,7 @@ export default function SkinQuiz() {
   }
 
   return (
-    <Box sx={{ ...gridPaper, overflow: 'hidden' }}>
+    <Box className="fill-main" sx={{ ...gridPaper, overflow: 'hidden' }}>
       <Container maxWidth="lg" sx={{ minHeight: { md: 640 }, py: { xs: 5, md: 7 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         {step < 0 ? (
           <Intro onStart={() => { setAnswers([]); setStep(0) }} savedType={user?.skinType} onSeeSaved={() => setParams({ result: user.skinType })} />
