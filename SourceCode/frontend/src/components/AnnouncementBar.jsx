@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material'
 
-const MESSAGES = ['Free shipping on every order', 'New: Pink Blossom Eau de Parfum', 'Cruelty-free, always', '14-day easy returns']
+const MESSAGES = ['Free shipping on every order', 'New: YSL Libre Eau de Parfum', 'Find your match with the Skin Quiz', '14-day easy returns']
 
 // Üstte kayan duyuru şeridi
 export default function AnnouncementBar() {

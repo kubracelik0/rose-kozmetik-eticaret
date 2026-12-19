@@ -11,9 +11,6 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
 
-// Kısa slogan: açıklamanın ilk cümlesi
-const tagline = (p) => (p.description || '').split(/(?<=[.!?])\s/)[0]
-
 export default function ProductCard({ product }) {
   const { addItem, openDrawer } = useCart()
   const wishlist = useWishlist()
@@ -68,7 +65,7 @@ export default function ProductCard({ product }) {
             size="small"
             aria-label={`Add ${product.name} to bag`}
             sx={{
-              position: 'absolute', left: 12, right: 12, bottom: 12,
+              position: { xs: 'static', md: 'absolute' }, width: { xs: '100%', md: 'auto' }, mt: { xs: 1, md: 0 }, left: 12, right: 12, bottom: 12,
               opacity: { xs: 1, md: 0 }, transform: { xs: 'none', md: 'translateY(8px)' }, transition: 'all .25s ease',
             }}
           >
@@ -80,7 +77,7 @@ export default function ProductCard({ product }) {
         <Box sx={{ minWidth: 0 }}>
           <Typography sx={{ fontWeight: 600, lineHeight: 1.3, fontSize: { xs: '0.92rem', sm: '1rem' } }}>{product.name}</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25, display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-            {tagline(product)}
+            {product.brand}
           </Typography>
           {product.reviewCount > 0 && <Stars value={product.averageRating} count={product.reviewCount} sx={{ mt: 0.5 }} />}
         </Box>

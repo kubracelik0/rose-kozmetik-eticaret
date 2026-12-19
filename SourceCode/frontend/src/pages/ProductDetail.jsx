@@ -219,7 +219,7 @@ function ProductView({ id }) {
             {[
               [<LocalShippingOutlinedIcon key="s" fontSize="small" />, 'Free shipping, pay on delivery'],
               [<AutorenewIcon key="r" fontSize="small" />, '14-day easy returns'],
-              [<EcoOutlinedIcon key="e" fontSize="small" />, 'Cruelty-free & dermatologist tested'],
+              [<EcoOutlinedIcon key="e" fontSize="small" />, 'Handpicked by the Rosé team'],
             ].map(([icon, text]) => (
               <Stack key={text} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>{icon}<Typography variant="body2">{text}</Typography></Stack>
             ))}

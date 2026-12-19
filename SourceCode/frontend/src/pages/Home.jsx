@@ -66,16 +66,16 @@ function TypeHero() {
 }
 
 const VALUES = [
-  { emoji: '🐰', title: 'Cruelty-free', text: 'Never tested on animals. Ever.' },
-  { emoji: '🌿', title: 'Clean formulas', text: 'No parabens, no sulfates, no fuss.' },
-  { emoji: '🧪', title: 'Dermatologist tested', text: 'Gentle enough for sensitive skin.' },
+  { emoji: '💝', title: 'Handpicked', text: 'Only products we truly love.' },
+  { emoji: '🌷', title: 'Made for your skin', text: 'Take the quiz and find your match.' },
+  { emoji: '🔄', title: 'Easy returns', text: 'Changed your mind? You have 14 days.' },
   { emoji: '📦', title: 'Free shipping', text: 'On every single order, always.' },
 ]
 
 const REVIEWS = [
-  { name: 'Elif K.', product: 'Hyaluronic Cloud Cream', text: 'My skin has never felt this bouncy. I wake up looking like I actually slept 8 hours.' },
-  { name: 'Maya S.', product: 'Velvet Matte Liquid Lipstick', text: 'Finally a matte lipstick that doesn’t feel like sandpaper. The colour lasts through coffee.' },
-  { name: 'Zeynep A.', product: 'Rose Water Toning Mist', text: 'I keep one in my bag and one on my desk. It smells like a garden after rain.' },
+  { name: 'Elif K.', product: 'La Mer The Moisturizing Fresh Cream', text: 'My skin has never felt this bouncy. I wake up looking like I actually slept 8 hours.' },
+  { name: 'Maya S.', product: 'Charlotte Tilbury Matte Revolution Lipstick', text: 'Finally a matte lipstick that doesn’t feel like sandpaper. The colour lasts through coffee.' },
+  { name: 'Zeynep A.', product: 'Fresh Rose Deep Hydration Facial Toner', text: 'My evening ritual now. It smells like a garden after rain.' },
 ]
 
 function SectionTitle({ eyebrow, title, action }) {
@@ -148,11 +148,11 @@ export default function Home() {
       <Reveal>
         <Box component="section" sx={{ mt: { xs: 8, md: 12 }, bgcolor: palette.blush }}>
           <Box sx={{ maxWidth: 1400, mx: 'auto', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'center' }}>
-            <ProductImage src={SITE_IMAGES.promo} alt="Pink Blossom Eau de Parfum" label="Your promo photo goes here" ratio="4 / 3" rounded={0} bg={palette.pink} />
+            <ProductImage src={SITE_IMAGES.promo} alt="Miss Dior Blooming Bouquet perfume bottle" ratio="4 / 3" rounded={0} bg="#F2F2F4" imgSx={{ objectFit: 'contain' }} />
             <Box sx={{ px: { xs: 3, md: 9 }, py: { xs: 6, md: 6 } }}>
-              <Typography variant="overline">Just dropped</Typography>
-              <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.4rem' }, my: 1.5, color: 'var(--fuchsia)' }}>Pink Blossom.<br />Our first scent.</Typography>
-              <Typography sx={{ maxWidth: 420, mb: 4 }}>Peony, pink pepper and a soft vanilla musk. Smells like your favourite sweater — if your sweater was a bouquet.</Typography>
+              <Typography variant="overline">In the spotlight</Typography>
+              <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.4rem' }, my: 1.5, color: 'var(--fuchsia)' }}>Miss Dior.<br />Blooming Bouquet.</Typography>
+              <Typography sx={{ maxWidth: 420, mb: 4 }}>Peony, damask rose and soft white musk. Like a spring bouquet, tied with a bow.</Typography>
               <Button variant="contained" size="large" component={RouterLink} to="/products?category=3">Discover the scent</Button>
             </Box>
           </Box>

@@ -56,42 +56,54 @@ public class DataSeeder implements CommandLineRunner {
         Category fragrance = categoryRepository.save(Category.builder().name("Fragrance").build());
         Category haircare = categoryRepository.save(Category.builder().name("Haircare").build());
 
-        product(makeup, "Velvet Matte Liquid Lipstick", "Rosé Beauty", "349.90", 40, true, "velvet-matte-liquid-lipstick",
-            "A weightless liquid lipstick with a soft velvet finish. Rich, long-wearing colour that stays comfortable and never dries your lips.",
-            "Start at the centre of your lips and blend outward with the doe-foot applicator. Let it set for 30 seconds.");
-        product(makeup, "Peach Glow Powder Blush", "Glow Lab", "289.90", 25, false, "peach-glow-powder-blush",
-            "A silky powder blush that melts into skin for a natural, healthy flush with a subtle pearly glow.",
-            "Smile and sweep lightly onto the apples of your cheeks, blending up toward your temples.");
-        product(makeup, "Rose Gold Brush Set (7 pcs)", "Rosé Beauty", "599.00", 18, true, "rose-gold-brush-set",
-            "Seven ultra-soft vegan brushes for face and eyes, with rose gold ferrules and a flawless airbrushed finish.",
-            "Wash brushes weekly with mild soap and lukewarm water. Dry flat to keep their shape.");
-        product(makeup, "Blushing Nudes Eyeshadow Palette", "Rosé Beauty", "549.00", 15, false, "blushing-nudes-eyeshadow-palette",
-            "Twelve buttery mattes and luminous shimmers in rose, peach and nude tones for every look, day to night.",
-            "Apply a matte shade to the crease, press a shimmer onto the lid and define with a deeper tone.");
-        product(skincare, "Hyaluronic Cloud Cream", "Pure Skin", "429.90", 30, true, "hyaluronic-cloud-cream",
-            "A whipped moisturiser with hyaluronic acid and rose extract that hydrates for 24 hours and leaves skin plump and dewy.",
-            "Massage a pearl-sized amount onto clean face and neck, morning and night.");
-        product(skincare, "Vitamin C Radiance Serum", "Pure Skin", "549.00", 20, false, "vitamin-c-radiance-serum",
-            "A brightening serum with 15% vitamin C that evens skin tone and boosts your natural glow.",
-            "Apply 3–4 drops after cleansing, before moisturiser. Always follow with SPF in the morning.");
-        product(skincare, "Rose Water Toning Mist", "Botanica", "249.90", 60, false, "rose-water-toning-mist",
-            "A refreshing mist of pure rose water that tightens pores, balances and preps skin for skincare.",
-            "Mist over face from 20 cm after cleansing, or anytime your skin needs a refresh.");
-        product(skincare, "Invisible Shield SPF 50", "Sun Care", "379.00", 35, false, "invisible-shield-spf-50",
-            "A lightweight, high-protection sunscreen with no white cast, perfect under makeup.",
-            "Apply generously as the last step of your morning routine. Reapply every 2 hours in the sun.");
-        product(fragrance, "Pink Blossom Eau de Parfum 50 ml", "Maison Rose", "1299.00", 12, true, "pink-blossom-eau-de-parfum",
-            "A romantic floral scent with peony, pink pepper and soft vanilla musk.",
-            "Spray onto pulse points — wrists, neck and behind the ears. Do not rub.");
-        product(fragrance, "Vanilla Dream Body Mist", "Maison Rose", "329.90", 45, false, "vanilla-dream-body-mist",
-            "A light, cosy body mist of warm vanilla, sugared almond and white flowers.",
-            "Mist all over the body after showering for a soft, lasting scent.");
-        product(haircare, "Argan Silk Hair Oil", "Silky Hair", "299.90", 30, false, "argan-silk-hair-oil",
-            "A nourishing argan oil that repairs split ends, tames frizz and adds a glossy shine.",
+        product(makeup, "Matte Revolution Lipstick – Pillow Talk", "Charlotte Tilbury", "1890.00", 32, true, "matte-revolution-lipstick",
+            "The famous nude-pink lipstick with a soft matte finish. The creamy, long-wearing formula hugs your lips without feeling heavy.",
+            "Start at the centre of your lips and blend outward. The square-angled tip doubles as a lip liner.");
+        product(makeup, "Soft Pinch Liquid Blush", "Rare Beauty", "1650.00", 28, true, "soft-pinch-liquid-blush",
+            "A weightless liquid blush that blends like a dream. One tiny dot gives you a fresh, just-pinched flush that lasts all day.",
+            "Dot once or twice onto each cheek and tap in with your fingers or a brush. A little goes a long way!");
+        product(makeup, "Backstage Glow Face Palette", "Dior", "2950.00", 18, false, "backstage-glow-face-palette",
+            "Four glowy shades to highlight and blush in one clear little case. Wear them softly by day or build them up for a backstage-worthy glow.",
+            "Sweep onto cheekbones, brow bones and the tip of your nose. Mix the shades or use a damp brush for more shine.");
+        product(makeup, "Luxury Eyeshadow Palette – Pillow Talk", "Charlotte Tilbury", "3250.00", 15, false, "luxury-eyeshadow-palette-pillow-talk",
+            "Four dreamy rose-gold and berry-brown shades that go from soft daytime eyes to full evening sparkle.",
+            "Prime your lid with the lightest shade, define with the deeper one, then press the sparkle onto the centre with a fingertip.");
+        product(skincare, "The Moisturizing Fresh Cream", "La Mer", "11900.00", 16, true, "the-moisturizing-fresh-cream",
+            "A light, refreshing face cream made with La Mer’s sea kelp Miracle Broth. Skin feels soft, rested and beautifully hydrated.",
+            "Warm a small amount between your fingers, then press gently into clean face and neck, morning and night.");
+        product(skincare, "C-Firma Fresh Day Serum", "Drunk Elephant", "4200.00", 20, false, "c-firma-fresh-day-serum",
+            "A vitamin C day serum you mix yourself, so it is fresh when it reaches your skin. With 15% L-ascorbic acid and ferulic acid for a brighter look.",
+            "Mix the powder into the serum before first use. Apply one pump to clean, dry skin in the morning and follow with SPF.");
+        product(skincare, "Rose Deep Hydration Facial Toner", "Fresh", "2390.00", 35, false, "rose-deep-hydration-toner",
+            "An alcohol-free toner with real rose petals, rose fruit extract and hyaluronic acid. Softens skin and gets it ready for your cream.",
+            "After cleansing, pour onto a cotton pad or your palms and press gently over face and neck.");
+        product(skincare, "Unseen Sunscreen SPF 40", "Supergoop!", "2150.00", 40, true, "unseen-sunscreen-spf-40",
+            "A totally invisible, weightless sunscreen with a velvety finish. No white cast, no shine, and it works as a makeup primer too.",
+            "Apply generously as the last step of your morning routine. Reapply at least every 2 hours in the sun.");
+        product(fragrance, "Miss Dior Blooming Bouquet Eau de Toilette", "Dior", "6450.00", 22, true, "miss-dior-blooming-bouquet",
+            "A fresh, tender floral with peony, damask rose and soft white musk. Like a spring bouquet tied with a bow.",
+            "Spray onto pulse points: wrists, neck and behind the ears. Let it dry without rubbing.");
+        product(fragrance, "Coco Mademoiselle Eau de Parfum", "Chanel", "8250.00", 17, false, "coco-mademoiselle",
+            "A bold yet elegant scent: sparkling orange on top, jasmine and rose at the heart, with a warm patchouli trail.",
+            "Spray onto pulse points and a little on your scarf or hair for a trail that lasts.");
+        product(fragrance, "Libre Eau de Parfum", "Yves Saint Laurent", "5900.00", 24, false, "libre-eau-de-parfum",
+            "Lavender meets orange blossom and warm vanilla. A confident floral scent for girls who make their own rules.",
+            "Spray onto wrists, neck and collarbones from about 15 cm. Layer again in the evening.");
+        product(fragrance, "Cheirosa 62 Perfume Mist", "Sol de Janeiro", "1750.00", 2, true, "cheirosa-62-perfume-mist",
+            "Summer in a bottle: pistachio, almond and salted caramel with a touch of vanilla. Light enough to spray all over.",
+            "Mist over body, hair and clothes whenever you need a little sunshine.");
+        product(haircare, "Nutritive Bain Satin Shampoo", "Kérastase", "1690.00", 30, false, "nutritive-bain-satin-shampoo",
+            "A hydrating shampoo for dry hair with plant-based proteins and niacinamide. Leaves your hair soft, light and shiny.",
+            "Massage into wet hair and scalp, then rinse thoroughly. Repeat if needed and follow with conditioner or a mask.");
+        product(haircare, "Honey Infused Hair Oil", "Gisou", "2450.00", 26, true, "honey-infused-hair-oil",
+            "A golden hair oil infused with Mirsalehi honey. Smooths frizz, adds shine and smells absolutely delicious.",
             "Warm 2–3 drops between your palms and smooth over damp or dry lengths and ends.");
-        product(haircare, "Keratin Repair Shampoo", "Silky Hair", "259.90", 3, false, "keratin-repair-shampoo",
-            "A gentle, sulfate-free shampoo with keratin that strengthens and smooths damaged hair.",
-            "Massage into wet hair and scalp, rinse thoroughly. Follow with conditioner.");
+        product(haircare, "No. 8 Bond Intense Moisture Mask", "Olaplex", "1590.00", 0, false, "no-8-bond-intense-moisture-mask",
+            "A rich repairing mask that adds moisture, body and shine to tired, damaged hair in ten minutes.",
+            "After shampooing, work one or two pumps through damp hair. Leave for 10 minutes and rinse. Use once a week.");
+        product(haircare, "Leave In Conditioner", "OUAI", "1290.00", 34, false, "leave-in-conditioner",
+            "A lightweight leave-in spray that detangles, tames frizz and preps your hair for heat styling.",
+            "Spray evenly through towel-dried hair, comb through and style as usual. Do not rinse.");
 
         log.info("Sample data added: {} categories, {} products", categoryRepository.count(), productRepository.count());
     }
@@ -100,14 +112,14 @@ public class DataSeeder implements CommandLineRunner {
     private void seedSkinTypes(Map<String, Product> products) {
         if (products.values().stream().anyMatch(p -> !p.getSkinTypes().isEmpty())) return;
         Map<String, Set<SkinType>> types = Map.of(
-            "Hyaluronic Cloud Cream", EnumSet.of(SkinType.DRY, SkinType.NORMAL, SkinType.SENSITIVE),
-            "Vitamin C Radiance Serum", EnumSet.of(SkinType.OILY, SkinType.COMBINATION, SkinType.NORMAL),
-            "Rose Water Toning Mist", EnumSet.of(SkinType.DRY, SkinType.COMBINATION, SkinType.SENSITIVE, SkinType.NORMAL),
-            "Invisible Shield SPF 50", EnumSet.allOf(SkinType.class),
-            "Velvet Matte Liquid Lipstick", EnumSet.of(SkinType.OILY, SkinType.COMBINATION, SkinType.NORMAL),
-            "Peach Glow Powder Blush", EnumSet.of(SkinType.OILY, SkinType.COMBINATION),
-            "Blushing Nudes Eyeshadow Palette", EnumSet.of(SkinType.OILY, SkinType.NORMAL),
-            "Rose Gold Brush Set (7 pcs)", EnumSet.of(SkinType.DRY, SkinType.SENSITIVE));
+            "Matte Revolution Lipstick – Pillow Talk", EnumSet.of(SkinType.OILY, SkinType.COMBINATION, SkinType.NORMAL),
+            "Soft Pinch Liquid Blush", EnumSet.of(SkinType.DRY, SkinType.NORMAL, SkinType.SENSITIVE),
+            "Backstage Glow Face Palette", EnumSet.of(SkinType.DRY, SkinType.NORMAL, SkinType.COMBINATION),
+            "Luxury Eyeshadow Palette – Pillow Talk", EnumSet.of(SkinType.OILY, SkinType.NORMAL),
+            "The Moisturizing Fresh Cream", EnumSet.of(SkinType.COMBINATION, SkinType.NORMAL, SkinType.DRY),
+            "C-Firma Fresh Day Serum", EnumSet.of(SkinType.OILY, SkinType.COMBINATION, SkinType.NORMAL),
+            "Rose Deep Hydration Facial Toner", EnumSet.of(SkinType.DRY, SkinType.SENSITIVE, SkinType.NORMAL, SkinType.COMBINATION),
+            "Unseen Sunscreen SPF 40", EnumSet.allOf(SkinType.class));
         types.forEach((name, set) -> {
             Product p = products.get(name);
             if (p != null) p.getSkinTypes().addAll(set);
@@ -121,24 +133,24 @@ public class DataSeeder implements CommandLineRunner {
     private void seedReviews(Map<String, Product> products) {
         if (reviewRepository.count() > 0) return;
         List<SampleReview> samples = List.of(
-            new SampleReview("Velvet Matte Liquid Lipstick", "Elif K.", 5, 3, "My new everyday colour", "Super light, doesn’t dry my lips at all and survived two iced lattes."),
-            new SampleReview("Velvet Matte Liquid Lipstick", "Maya S.", 4, 12, "Gorgeous shade", "Love the velvet finish. Needs a tiny touch-up after dinner, but so worth it."),
-            new SampleReview("Velvet Matte Liquid Lipstick", "Zeynep A.", 5, 20, null, "Finally a matte lipstick that feels comfortable."),
-            new SampleReview("Peach Glow Powder Blush", "Derya T.", 4, 6, "Soft and peachy", "Very natural flush. I build up two layers for a night out."),
-            new SampleReview("Peach Glow Powder Blush", "Lina B.", 5, 15, "Glow in a pan", "The shimmer is subtle and so pretty in the sun."),
-            new SampleReview("Rose Gold Brush Set (7 pcs)", "Maya S.", 5, 9, "So soft!", "They don’t shed and they look adorable on my vanity."),
-            new SampleReview("Rose Gold Brush Set (7 pcs)", "Derya T.", 3, 25, "Pretty but slow to dry", "Lovely brushes, they just need a full day to dry after washing."),
-            new SampleReview("Hyaluronic Cloud Cream", "Elif K.", 5, 2, "Bouncy skin", "It feels like a cloud and my dry patches are gone after a week."),
-            new SampleReview("Hyaluronic Cloud Cream", "Zeynep A.", 5, 11, "Holy grail", "Light texture, no stickiness. Perfect under makeup."),
-            new SampleReview("Hyaluronic Cloud Cream", "Lina B.", 4, 18, null, "Great in winter. A little rich for my T-zone in summer."),
-            new SampleReview("Vitamin C Radiance Serum", "Lina B.", 5, 7, "Hello, glow", "My skin tone looks brighter and more even after three weeks."),
-            new SampleReview("Vitamin C Radiance Serum", "Maya S.", 4, 16, null, "Absorbs fast. Tingles a bit on the first days."),
-            new SampleReview("Rose Water Toning Mist", "Zeynep A.", 5, 5, "Garden in a bottle", "I keep one in my bag. Instantly refreshing."),
-            new SampleReview("Rose Water Toning Mist", "Elif K.", 4, 22, "Lovely scent", "Very gentle on my skin, I just wish the bottle was bigger."),
-            new SampleReview("Invisible Shield SPF 50", "Derya T.", 5, 8, "No white cast!", "Sits beautifully under foundation and never stings my eyes."),
-            new SampleReview("Pink Blossom Eau de Parfum 50 ml", "Elif K.", 5, 4, "Compliments all day", "Soft, floral and a little sweet. It is my signature scent now."),
-            new SampleReview("Pink Blossom Eau de Parfum 50 ml", "Derya T.", 4, 14, null, "Beautiful peony note. Lasts around six hours on me."),
-            new SampleReview("Argan Silk Hair Oil", "Lina B.", 5, 10, "Goodbye frizz", "Two drops are enough and my hair looks so shiny."));
+            new SampleReview("Matte Revolution Lipstick – Pillow Talk", "Elif K.", 5, 3, "My new everyday colour", "Such a pretty nude pink, and it doesn’t dry my lips at all."),
+            new SampleReview("Matte Revolution Lipstick – Pillow Talk", "Maya S.", 4, 12, "Gorgeous shade", "Love the soft matte finish. Needs a tiny touch-up after dinner, but so worth it."),
+            new SampleReview("Matte Revolution Lipstick – Pillow Talk", "Zeynep A.", 5, 20, null, "Finally a matte lipstick that feels comfortable."),
+            new SampleReview("Soft Pinch Liquid Blush", "Derya T.", 4, 6, "One dot is enough", "Very natural flush, but start small because it is really pigmented."),
+            new SampleReview("Soft Pinch Liquid Blush", "Lina B.", 5, 15, "Lasts all day", "Blends in seconds and my cheeks still look fresh in the evening."),
+            new SampleReview("Backstage Glow Face Palette", "Maya S.", 5, 9, "So glowy!", "The pink shade is my favourite. It also looks adorable on my vanity."),
+            new SampleReview("Backstage Glow Face Palette", "Derya T.", 3, 25, "Pretty but subtle", "Lovely shades, I just need a few layers to see them on my skin."),
+            new SampleReview("The Moisturizing Fresh Cream", "Elif K.", 5, 2, "Bouncy skin", "It feels so fresh and my dry patches are gone after a week."),
+            new SampleReview("The Moisturizing Fresh Cream", "Zeynep A.", 5, 11, "Holy grail", "Light texture, no stickiness. Perfect under makeup."),
+            new SampleReview("The Moisturizing Fresh Cream", "Lina B.", 4, 18, null, "Beautiful cream. I save it for special days because of the price."),
+            new SampleReview("C-Firma Fresh Day Serum", "Lina B.", 5, 7, "Hello, glow", "My skin looks brighter and more even after three weeks."),
+            new SampleReview("C-Firma Fresh Day Serum", "Maya S.", 4, 16, null, "Absorbs fast. Tingles a bit on the first days."),
+            new SampleReview("Rose Deep Hydration Facial Toner", "Zeynep A.", 5, 5, "Garden in a bottle", "There are real rose petals inside! Instantly refreshing."),
+            new SampleReview("Rose Deep Hydration Facial Toner", "Elif K.", 4, 22, "Lovely scent", "Very gentle on my skin, I just wish the bottle was bigger."),
+            new SampleReview("Unseen Sunscreen SPF 40", "Derya T.", 5, 8, "No white cast!", "Sits beautifully under foundation and never stings my eyes."),
+            new SampleReview("Miss Dior Blooming Bouquet Eau de Toilette", "Elif K.", 5, 4, "Compliments all day", "Soft, floral and a little sweet. It is my signature scent now."),
+            new SampleReview("Miss Dior Blooming Bouquet Eau de Toilette", "Derya T.", 4, 14, null, "Beautiful peony note. I reapply once in the afternoon."),
+            new SampleReview("Honey Infused Hair Oil", "Lina B.", 5, 10, "Goodbye frizz", "Two drops are enough and my hair looks so shiny."));
 
         Map<String, AppUser> authors = new LinkedHashMap<>();
         LocalDateTime now = LocalDateTime.now();

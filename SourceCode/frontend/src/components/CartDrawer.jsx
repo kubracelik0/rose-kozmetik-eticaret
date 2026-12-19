@@ -8,7 +8,7 @@ import { formatPrice } from '../utils/format'
 import ProductImage from './ProductImage'
 import { palette } from '../theme/theme'
 
-const GIFT_AT = 1000 // bu tutarın üstünde hediye mini ürün
+const GIFT_AT = 5000 // bu tutarın üstünde hediye mini ürün
 
 export function QtyStepper({ value, onChange, max, label, size = 'small' }) {
   return (
