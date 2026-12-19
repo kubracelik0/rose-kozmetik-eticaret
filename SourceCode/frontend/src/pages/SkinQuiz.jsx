@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router-dom'
-import { Alert, Box, Button, Container, FormControlLabel, LinearProgress, Radio, RadioGroup, Skeleton, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, Chip, Container, FormControlLabel, Radio, RadioGroup, Skeleton, Stack, Typography } from '@mui/material'
+import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import api from '../api/axios'
 import useApi from '../utils/useApi'
 import { apiError } from '../utils/format'
@@ -8,34 +9,34 @@ import { SKIN_TYPES } from '../utils/skinTypes'
 import { useAuth } from '../context/AuthContext'
 import { useNotify } from '../context/SnackbarContext'
 import ProductGrid from '../components/ProductGrid'
-import { Moon, Sparkle } from '../components/Decor'
+import { Sparkle } from '../components/Decor'
 import { palette } from '../theme/theme'
 
-// Her cevap bir cilt tipine 1 puan verir
+// Her cevap: [metin, puan verdiği cilt tipi, emoji]
 const QUESTIONS = [
   {
     title: 'It’s an hour after washing your face. How does your skin feel?',
-    options: [['Tight, like it shrank in the wash', 'DRY'], ['Already shiny, thanks for asking', 'OILY'], ['Shiny nose, dry cheeks', 'COMBINATION'], ['A bit red or itchy', 'SENSITIVE'], ['Totally comfy', 'NORMAL']],
+    options: [['Tight, like it shrank in the wash', 'DRY', '🧺'], ['Already shiny, thanks for asking', 'OILY', '💡'], ['Shiny nose, dry cheeks', 'COMBINATION', '🌗'], ['A bit red or itchy', 'SENSITIVE', '🍓'], ['Totally comfy', 'NORMAL', '☁️']],
   },
   {
     title: 'Selfie time at 3 pm! What does the camera see?',
-    options: [['A glow on my forehead and nose only', 'COMBINATION'], ['Pretty much my morning face', 'NORMAL'], ['Some flaky patches', 'DRY'], ['Pink cheeks, and not from blush', 'SENSITIVE'], ['Disco ball realness', 'OILY']],
+    options: [['A glow on my forehead and nose only', 'COMBINATION', '🔦'], ['Pretty much my morning face', 'NORMAL', '🌞'], ['Some flaky patches', 'DRY', '🍂'], ['Pink cheeks, and not from blush', 'SENSITIVE', '😳'], ['Disco ball realness', 'OILY', '🪩']],
   },
   {
     title: 'You try a brand new cream. What happens next?',
-    options: [['It tingles or stings a little', 'SENSITIVE'], ['My skin drinks it up in seconds', 'DRY'], ['It sits there and gets greasy', 'OILY'], ['Nothing dramatic, we’re good', 'NORMAL'], ['Cheeks love it, T-zone doesn’t', 'COMBINATION']],
+    options: [['It tingles or stings a little', 'SENSITIVE', '⚡'], ['My skin drinks it up in seconds', 'DRY', '🥤'], ['It sits there and gets greasy', 'OILY', '🧈'], ['Nothing dramatic, we’re good', 'NORMAL', '👍'], ['Cheeks love it, T-zone doesn’t', 'COMBINATION', '🤷‍♀️']],
   },
   {
     title: 'Let’s talk about pores.',
-    options: [['I can barely see them', 'DRY'], ['They’re small and mind their own business', 'NORMAL'], ['Visible around my nose', 'COMBINATION'], ['Visible almost everywhere', 'OILY'], ['I notice redness more than pores', 'SENSITIVE']],
+    options: [['I can barely see them', 'DRY', '🔍'], ['They’re small and mind their own business', 'NORMAL', '🤫'], ['Visible around my nose', 'COMBINATION', '👃'], ['Visible almost everywhere', 'OILY', '🌕'], ['I notice redness more than pores', 'SENSITIVE', '🌹']],
   },
   {
     title: 'Cold, windy winter day. Your skin says…',
-    options: [['“Ouch!” and turns red', 'SENSITIVE'], ['“Finally, less shine!”', 'OILY'], ['“Cream. Now. Please.”', 'DRY'], ['“Help the cheeks, forget the nose”', 'COMBINATION'], ['“No big deal”', 'NORMAL']],
+    options: [['“Ouch!” and turns red', 'SENSITIVE', '🥶'], ['“Finally, less shine!”', 'OILY', '🎉'], ['“Cream. Now. Please.”', 'DRY', '🧴'], ['“Help the cheeks, forget the nose”', 'COMBINATION', '🧣'], ['“No big deal”', 'NORMAL', '😎']],
   },
   {
     title: 'Last one! What’s your biggest skin wish?',
-    options: [['Keep things just as they are', 'NORMAL'], ['Balance, please', 'COMBINATION'], ['Calm and no surprises', 'SENSITIVE'], ['Less shine', 'OILY'], ['More bounce and moisture', 'DRY']],
+    options: [['Keep things just as they are', 'NORMAL', '🧘‍♀️'], ['Balance, please', 'COMBINATION', '⚖️'], ['Calm and no surprises', 'SENSITIVE', '🕊️'], ['Less shine', 'OILY', '🌿'], ['More bounce and moisture', 'DRY', '💧']],
   },
 ]
 
@@ -47,19 +48,60 @@ function scoreQuiz(answers) {
   return TIE_ORDER.reduce((best, t) => (points[t] > points[best] ? t : best), TIE_ORDER[0])
 }
 
+// Kareli defter zemini: testin tüm ekranlarında ortak
+const gridPaper = {
+  backgroundImage: `linear-gradient(${palette.glass} 1.5px, transparent 1.5px), linear-gradient(90deg, ${palette.glass} 1.5px, transparent 1.5px), linear-gradient(120deg, ${palette.lilac}, ${palette.baby})`,
+  backgroundSize: '30px 30px, 30px 30px, 100% 100%',
+}
+
+// Fotoğraf kartı gibi duran cilt tipi kartı
+function TypeCard({ type, big = false, sx }) {
+  const info = SKIN_TYPES[type]
+  return (
+    <Box sx={{ width: big ? 230 : { xs: 118, md: 158 }, bgcolor: 'background.paper', borderRadius: 2.5, p: big ? 1.75 : 1.25, boxShadow: '0 10px 24px rgba(60,20,60,.18)', textAlign: 'center', ...sx }}>
+      <Box aria-hidden sx={{ bgcolor: palette[info.color], borderRadius: 1.5, height: big ? 190 : { xs: 88, md: 122 }, display: 'grid', placeItems: 'center', fontSize: big ? 84 : { xs: 40, md: 54 } }}>{info.emoji}</Box>
+      <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: big ? '1.5rem' : { xs: '0.95rem', md: '1.15rem' }, pt: 1 }}>{info.label}</Typography>
+    </Box>
+  )
+}
+
+const FAN = [['DRY', -8], ['OILY', 5], ['COMBINATION', -4], ['SENSITIVE', 7], ['NORMAL', -6]]
+
 function Intro({ onStart, savedType, onSeeSaved }) {
   return (
-    <Box sx={{ textAlign: 'center' }} className="fade-up">
-      <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.2rem', md: '1.5rem' } }}>The 1-minute glow test</Typography>
-      <Typography variant="h1" sx={{ fontSize: { xs: '2.5rem', md: '4rem' }, color: 'var(--fuchsia)', textShadow: '0 3px 0 var(--c-sticker)', my: 2 }}>Find your skin type</Typography>
-      <Typography sx={{ maxWidth: 460, mx: 'auto', mb: 4, fontSize: '1.08rem' }}>
-        Six quick questions, zero wrong answers. We’ll tell you what your skin is asking for and pick the products that match.
-      </Typography>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ justifyContent: 'center', alignItems: 'center' }}>
-        <Button variant="contained" size="large" onClick={onStart}>{savedType ? 'Take it again' : 'Start the quiz ✦'}</Button>
-        {savedType && <Button variant="outlined" size="large" onClick={onSeeSaved}>See my {SKIN_TYPES[savedType].label.toLowerCase()} skin picks</Button>}
-      </Stack>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 5, md: 6 }, alignItems: 'center' }}>
+      <Box className="fade-up">
+        <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: '1.5rem', color: 'var(--fuchsia)', mb: 1.5 }}>Skin Quiz ✦</Typography>
+        <Typography component="span" sx={{ display: 'inline-block', bgcolor: palette.butter, fontWeight: 600, px: 1.5, py: 0.5, borderRadius: 1, transform: 'rotate(-2deg)' }}>6 questions · 1 minute</Typography>
+        <Typography variant="h1" sx={{ fontSize: { xs: '2.6rem', md: '3.9rem' }, my: 2 }}>What’s your skin type?</Typography>
+        <Typography sx={{ maxWidth: 420, mb: 4, fontSize: '1.08rem' }}>
+          Pick the answers that sound most like you. We’ll tell you what your skin is asking for and find the products that match.
+        </Typography>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: 'flex-start' }}>
+          <Button variant="contained" size="large" onClick={onStart}>{savedType ? 'Take it again' : 'Start the quiz'}</Button>
+          {savedType && <Button variant="outlined" size="large" onClick={onSeeSaved} sx={{ bgcolor: 'background.paper' }}>See my {SKIN_TYPES[savedType].label.toLowerCase()} skin picks</Button>}
+        </Stack>
+      </Box>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 1, md: 1.5 } }}>
+        {FAN.map(([type, deg]) => (
+          <TypeCard key={type} type={type} sx={{ transform: `rotate(${deg}deg)`, transition: 'transform .25s ease', '&:hover': { transform: 'rotate(0deg) translateY(-6px)' } }} />
+        ))}
+      </Box>
     </Box>
+  )
+}
+
+const CARD_COLORS = ['butter', 'mint', 'peach', 'baby', 'pink', 'butter'] // her sorunun başlık rengi
+
+// Cevaplanan sorular dolu, şu anki soru büyük nokta
+function Dots({ index }) {
+  return (
+    <Stack direction="row" spacing={1} role="progressbar" aria-label="Quiz progress" aria-valuemin={1} aria-valuemax={QUESTIONS.length} aria-valuenow={index + 1} sx={{ alignItems: 'center' }}>
+      {QUESTIONS.map((_, i) => (
+        <Box key={i} sx={{ width: i === index ? 18 : 12, height: i === index ? 18 : 12, borderRadius: '50%', transition: 'all .3s',
+          border: '2px solid var(--fuchsia)', bgcolor: i <= index ? 'var(--fuchsia)' : 'background.paper' }} />
+      ))}
+    </Stack>
   )
 }
 
@@ -67,32 +109,34 @@ function Question({ index, answer, onAnswer, onBack, onNext }) {
   const q = QUESTIONS[index]
   const last = index === QUESTIONS.length - 1
   return (
-    <Box>
-      <Stack direction="row" sx={{ justifyContent: 'space-between', mb: 1 }}>
-        <Typography variant="body2" sx={{ fontWeight: 600 }} aria-live="polite">Question {index + 1} of {QUESTIONS.length}</Typography>
-        <Sparkle size={18} />
-      </Stack>
-      <LinearProgress variant="determinate" value={((index + 1) / QUESTIONS.length) * 100} aria-label="Quiz progress"
-        sx={{ height: 10, borderRadius: 999, mb: 4, bgcolor: palette.pink, '& .MuiLinearProgress-bar': { bgcolor: 'var(--fuchsia)', borderRadius: 999 } }} />
-      <Box key={index} className="fade-in">
-        <Typography id="quiz-question" variant="h2" component="h1" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' }, color: 'var(--fuchsia)', mb: 3 }}>{q.title}</Typography>
-        <RadioGroup aria-labelledby="quiz-question" value={answer ?? ''} onChange={(e) => onAnswer(Number(e.target.value))}>
-          <Stack spacing={1.25}>
-            {q.options.map(([label], i) => {
-              const on = answer === i
-              return (
-                <FormControlLabel key={label} value={i} control={<Radio />} label={label}
-                  sx={{ m: 0, px: 1.5, py: 0.75, borderRadius: 999, border: 1.5, borderColor: on ? 'var(--fuchsia)' : 'divider', bgcolor: on ? palette.pink : 'background.paper',
-                    transition: 'background .2s, border-color .2s', '&:hover': { borderColor: 'var(--fuchsia)' }, '& .MuiFormControlLabel-label': { fontWeight: on ? 600 : 500 } }} />
-              )
-            })}
-          </Stack>
-        </RadioGroup>
+    <Box sx={{ maxWidth: 720, mx: 'auto', width: '100%', bgcolor: 'background.paper', borderRadius: 5, boxShadow: '0 14px 36px rgba(60,20,60,.16)', position: 'relative' }}>
+      <Box aria-hidden sx={{ position: 'absolute', top: -20, left: { xs: 16, md: 36 }, bgcolor: 'var(--fuchsia-fill)', color: '#fff', fontFamily: 'var(--font-display)', fontSize: '1.25rem', px: 2, py: 0.75, borderRadius: 999, transform: 'rotate(-4deg)' }}>
+        Q{index + 1}/{QUESTIONS.length}
       </Box>
-      <Stack direction="row" sx={{ justifyContent: 'space-between', mt: 4 }}>
-        <Button color="inherit" onClick={onBack}>Back</Button>
-        <Button variant="contained" onClick={onNext} disabled={answer == null}>{last ? 'See my result ✦' : 'Next'}</Button>
-      </Stack>
+      <Box sx={{ bgcolor: palette[CARD_COLORS[index]], borderRadius: 'inherit', borderBottomLeftRadius: 0, borderBottomRightRadius: 0, px: { xs: 2.5, md: 5 }, pt: 3, pb: 3, transition: 'background-color .3s' }}>
+        <Stack sx={{ alignItems: 'flex-end', mb: 2 }}><Dots index={index} /></Stack>
+        <Typography key={index} className="slide-in" id="quiz-question" variant="h2" component="h1" aria-live="polite" sx={{ fontSize: { xs: '1.5rem', md: '2rem' }, minHeight: { md: '2.2em' } }}>{q.title}</Typography>
+      </Box>
+      <Box sx={{ px: { xs: 2, md: 5 }, py: 3, overflow: 'hidden' }}>
+        <RadioGroup key={index} className="slide-in" aria-labelledby="quiz-question" value={answer ?? ''} onChange={(e) => onAnswer(Number(e.target.value))}
+          sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1.25 }}>
+          {q.options.map(([label, , emoji], i) => {
+            const on = answer === i
+            return (
+              <FormControlLabel key={label} value={i} label={label}
+                control={<Radio icon={<Box component="span" aria-hidden sx={{ fontSize: 26, lineHeight: 1 }}>{emoji}</Box>} checkedIcon={<CheckCircleIcon sx={{ fontSize: 26 }} />} />}
+                sx={{ m: 0, px: 1, py: { xs: 0.25, sm: 1.25 }, borderRadius: 3, border: 2, borderColor: on ? 'var(--fuchsia)' : 'divider', bgcolor: on ? palette.pink : 'background.paper',
+                  gridColumn: { sm: i === q.options.length - 1 ? '1 / -1' : 'auto' }, transition: 'background-color .2s, border-color .2s',
+                  '&:hover': { borderColor: 'var(--fuchsia)' }, '&:focus-within': { borderColor: 'var(--fuchsia)' },
+                  '& .MuiFormControlLabel-label': { fontWeight: on ? 600 : 500, lineHeight: 1.35 } }} />
+            )
+          })}
+        </RadioGroup>
+        <Stack direction="row" sx={{ justifyContent: 'space-between', mt: 3 }}>
+          <Button color="inherit" onClick={onBack}>Back</Button>
+          <Button variant="contained" onClick={onNext} disabled={answer == null}>{last ? 'See my result' : 'Next'}</Button>
+        </Stack>
+      </Box>
     </Box>
   )
 }
@@ -102,32 +146,43 @@ function Result({ type, onRetake }) {
   const info = SKIN_TYPES[type]
   const products = useApi(`/products/recommendations?skinType=${type}`)
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 7 } }} className="fade-in">
-      <Box sx={{ position: 'relative', overflow: 'hidden', bgcolor: palette.pink, borderRadius: 6, px: { xs: 3, md: 7 }, py: { xs: 5, md: 6 }, textAlign: 'center' }}>
-        <Sparkle size={30} sx={{ position: 'absolute', top: 28, left: { xs: 18, md: 60 } }} />
-        <Moon size={24} delay={0.7} sx={{ position: 'absolute', top: 40, right: { xs: 18, md: 80 } }} />
-        <Typography sx={{ fontSize: 48, lineHeight: 1 }} aria-hidden>{info.emoji}</Typography>
-        <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: '1.3rem', mt: 1 }}>Your skin type is</Typography>
-        <Typography variant="h1" sx={{ fontSize: { xs: '2.8rem', md: '4.2rem' }, color: 'var(--fuchsia)' }}>{info.label}</Typography>
-        <Typography sx={{ maxWidth: 520, mx: 'auto', mt: 1.5, fontSize: '1.08rem' }}>{info.text}</Typography>
-        <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, mt: 3, mb: 4, alignItems: 'center' }}>
-          {info.tips.map((t) => <Typography component="li" key={t}>✦ {t}</Typography>)}
-        </Stack>
-        <Button variant="contained" size="large" onClick={onRetake}>Retake quiz</Button>
-        {!user && (
-          <Typography variant="body2" sx={{ mt: 2 }}>
-            <RouterLink to="/login" state={{ from: '/skin-quiz' }}>Sign in</RouterLink> before the quiz to save your result to your profile.
-          </Typography>
-        )}
+    <Box className="fade-in">
+      <Box sx={gridPaper}>
+        <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '260px 1fr' }, gap: { xs: 4, md: 8 }, alignItems: 'center' }}>
+          <Box sx={{ position: 'relative', justifySelf: 'center' }}>
+            <Box sx={{ p: '6px', borderRadius: 4, background: `linear-gradient(135deg, var(--fuchsia), ${palette.butter}, ${palette.rose})`, transform: 'rotate(-5deg)' }}>
+              <TypeCard type={type} big />
+            </Box>
+            <Sparkle size={34} sx={{ position: 'absolute', top: -18, right: -14 }} />
+          </Box>
+          <Box>
+            <Typography sx={{ fontWeight: 600 }}>Your skin type is</Typography>
+            <Typography variant="h1" sx={{ fontSize: { xs: '2.8rem', md: '4rem' }, color: 'var(--fuchsia)' }}>{info.label}</Typography>
+            <Typography sx={{ maxWidth: 480, mt: 1.5, fontSize: '1.08rem' }}>{info.text}</Typography>
+            <Stack component="ul" sx={{ listStyle: 'none', p: 0, mt: 2.5, mb: 3.5, gap: 1, alignItems: 'flex-start' }}>
+              {info.tips.map((t) => (
+                <Chip key={t} component="li" label={t} sx={{ bgcolor: 'background.paper', fontSize: '0.92rem', height: 'auto', py: 0.75, '& .MuiChip-label': { whiteSpace: 'normal' } }} />
+              ))}
+            </Stack>
+            <Button variant="contained" size="large" onClick={onRetake}>Retake quiz</Button>
+            {!user && (
+              <Typography variant="body2" sx={{ mt: 2 }}>
+                <RouterLink to="/login" state={{ from: '/skin-quiz' }}>Sign in</RouterLink> before the quiz to save your result to your profile.
+              </Typography>
+            )}
+          </Box>
+        </Container>
       </Box>
 
+      <Container maxWidth="lg" sx={{ pb: { xs: 4, md: 7 } }}>
       <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.8rem', md: '2.4rem' }, color: 'var(--fuchsia)', mt: { xs: 6, md: 8 }, mb: 3 }}>Picked for {info.label.toLowerCase()} skin</Typography>
       {products.loading ? <Skeleton variant="rounded" height={300} /> : products.error ? (
         <Alert severity="error" action={<Button color="inherit" onClick={products.reload}>Try again</Button>}>{products.error}</Alert>
       ) : products.data.length === 0 ? (
         <Typography color="text.secondary">Nothing in stock for this skin type right now. <RouterLink to="/products">Browse the shop</RouterLink> instead.</Typography>
       ) : <ProductGrid products={products.data} />}
-    </Container>
+      </Container>
+    </Box>
   )
 }
 
@@ -159,11 +214,8 @@ export default function SkinQuiz() {
   }
 
   return (
-    <Box sx={{ position: 'relative', overflow: 'hidden', background: `radial-gradient(ellipse at 50% 40%, ${palette.paper} 0%, ${palette.blush} 60%, ${palette.pink} 100%)` }}>
-      <Sparkle size={30} sx={{ position: 'absolute', top: 50, left: '10%', display: { xs: 'none', md: 'block' } }} />
-      <Moon size={26} delay={0.8} sx={{ position: 'absolute', top: 90, right: '12%', display: { xs: 'none', md: 'block' } }} />
-      <Sparkle size={20} delay={1.5} sx={{ position: 'absolute', bottom: 70, right: '18%', display: { xs: 'none', md: 'block' } }} />
-      <Container maxWidth="sm" sx={{ position: 'relative', minHeight: { md: 620 }, py: { xs: 5, md: 8 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <Box sx={{ ...gridPaper, overflow: 'hidden' }}>
+      <Container maxWidth="lg" sx={{ minHeight: { md: 640 }, py: { xs: 5, md: 7 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         {step < 0 ? (
           <Intro onStart={() => { setAnswers([]); setStep(0) }} savedType={user?.skinType} onSeeSaved={() => setParams({ result: user.skinType })} />
         ) : (
