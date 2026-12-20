@@ -1,5 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
-import { Box, Container, Typography, Button, Stack, Alert, Skeleton } from '@mui/material'
+import { Box, Container, Typography, Button, Alert, Skeleton } from '@mui/material'
 import useApi from '../utils/useApi'
 import ProductRow from '../components/ProductRow'
 import ProductGrid from '../components/ProductGrid'
@@ -11,24 +11,12 @@ import { Sparkle, Moon, Checker } from '../components/Decor'
 
 const PASTELS = [palette.peach, palette.lilac, palette.baby, palette.mint]
 
-function HeroButtons({ secondary }) {
-  return (
-    <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1.5, justifyContent: 'inherit' }}>
-      <Button variant="contained" size="large" component={RouterLink} to="/products"
-        sx={{ fontSize: '1.05rem', px: 4.5, boxShadow: '0 5px 0 #B8125F', '&:hover': { transform: 'translateY(-2px)' } }}>
-        Find your glow ✦
-      </Button>
-      {secondary}
-    </Stack>
-  )
-}
-
 function TypeHero() {
   const blob = (bg, s) => ({ position: 'absolute', borderRadius: '50%', bgcolor: bg, filter: 'blur(2px)', opacity: 0.9, ...s })
   return (
     <Box component="section" aria-label="Welcome" sx={{ position: 'relative', overflow: 'hidden',
       background: `radial-gradient(ellipse at 50% 45%, ${palette.paper} 0%, ${palette.blush} 45%, ${palette.pink} 100%)`,
-      minHeight: { xs: 560, md: 580, lg: 620 }, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      minHeight: { xs: 400, md: 480, lg: 520 }, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {/* pastel blobs */}
       <Box aria-hidden sx={blob(palette.butter, { width: { xs: 120, md: 220 }, height: { xs: 120, md: 220 }, top: { xs: -40, md: -60 }, left: { xs: -40, md: '4%' } })} />
       <Box aria-hidden sx={blob(palette.lilac, { width: { xs: 140, md: 260 }, height: { xs: 140, md: 260 }, bottom: { xs: -60, md: -90 }, right: { xs: -50, md: '6%' } })} />
@@ -36,29 +24,20 @@ function TypeHero() {
       <Box aria-hidden sx={blob(palette.mint, { width: { xs: 60, md: 100 }, height: { xs: 60, md: 100 }, top: { xs: 30, md: 60 }, right: { xs: -10, md: '14%' } })} />
       {/* sparkles & moons */}
       <Sparkle size={36} sx={{ position: 'absolute', top: { xs: 34, md: 70 }, left: { xs: '18%', md: '18%' } }} />
-      <Moon size={28} delay={0.8} sx={{ position: 'absolute', top: { xs: 60, md: 110 }, right: { xs: '16%', md: '24%' } }} />
-      <Sparkle size={18} delay={1.4} sx={{ position: 'absolute', top: { xs: 110, md: 200 }, left: { xs: '6%', md: '9%' } }} />
+      <Moon size={28} delay={0.8} sx={{ position: 'absolute', top: { xs: 60, md: 48 }, right: { xs: '16%', md: '24%' } }} />
+      <Sparkle size={18} delay={1.4} sx={{ position: 'absolute', top: { xs: 88, md: 200 }, left: { xs: '5%', md: '9%' } }} />
       <Sparkle size={24} delay={2} sx={{ position: 'absolute', bottom: { xs: 70, md: 110 }, right: { xs: '8%', md: '17%' } }} />
       <Moon size={20} delay={1.1} sx={{ position: 'absolute', bottom: { xs: 30, md: 60 }, left: { xs: '30%', md: '26%' } }} />
       <Sparkle size={14} delay={2.6} sx={{ position: 'absolute', top: { md: 260 }, right: { md: '8%' }, display: { xs: 'none', md: 'block' } }} />
       <Sparkle size={16} delay={0.3} sx={{ position: 'absolute', bottom: { md: 200 }, left: { md: '5%' }, display: { xs: 'none', md: 'block' } }} />
 
-      <Box className="fade-up" sx={{ position: 'relative', textAlign: 'center', px: 3, py: { xs: 7, md: 9 }, maxWidth: 980, justifyContent: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Typography sx={{ display: 'inline-block', bgcolor: 'background.paper', borderRadius: 999, px: 2, py: 0.5, fontWeight: 600, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', boxShadow: '0 2px 0 rgba(224,25,122,.15)' }}>
-          New season ✦ Skin first
-        </Typography>
-        <Typography variant="h1" sx={{ fontSize: { xs: '2.7rem', sm: '4.2rem', md: '5.4rem', lg: '6.2rem' }, mt: 3, color: 'var(--fuchsia)', textShadow: '0 4px 0 var(--c-sticker)' }}>
+      <Box className="fade-up" sx={{ position: 'relative', textAlign: 'center', px: 3, py: { xs: 7, md: 9 } }}>
+        <Typography variant="h1" sx={{ fontSize: { xs: '2.9rem', sm: '4.6rem', md: '6rem', lg: '7rem' }, color: 'var(--fuchsia)', textShadow: '0 4px 0 var(--c-sticker)' }}>
           Every girl has a<Box component="br" sx={{ display: { xs: 'none', sm: 'inline' } }} /> glow-up power!
         </Typography>
-        <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.5rem', md: '2.1rem' }, color: palette.ink, mt: 1.5, mb: 2.5 }}>
+        <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.6rem', md: '2.4rem' }, color: palette.ink, mt: { xs: 2, md: 2.5 } }}>
           — or maybe more
         </Typography>
-        <Typography sx={{ fontSize: { xs: '1.02rem', md: '1.15rem' }, maxWidth: 460, mb: 4.5 }}>
-          Gentle skincare and easy, glowy makeup made for real life. Less effort, more you.
-        </Typography>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <HeroButtons secondary={<Button variant="outlined" size="large" component={RouterLink} to="/products" sx={{ bgcolor: palette.glass }}>Shop bestsellers</Button>} />
-        </Box>
       </Box>
     </Box>
   )
