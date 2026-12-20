@@ -134,8 +134,8 @@ export default function Navbar() {
           </Tooltip>
         </Toolbar>
       </AppBar>
-      {/* Mağaza ve kategori sayfalarında dama şerit yok */}
-      {pathname.replace(/\/$/, '') !== '/products' && <Checker />}
+      {/* Mağaza, kategori ve ürün sayfalarında dama şerit yok */}
+      {!/^\/products(\/|$)/.test(pathname) && <Checker />}
 
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
         <Box sx={{ px: 2, py: 1.25 }}>
