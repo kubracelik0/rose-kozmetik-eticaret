@@ -5,7 +5,9 @@ const KEY = 'rose-cart'
 
 function loadCart() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || []
+    const items = JSON.parse(localStorage.getItem(KEY)) || []
+    // Eski sepetlerde kalan .jpg ürün görselleri artık şeffaf .webp
+    return items.map((i) => ({ ...i, imageUrl: i.imageUrl?.replace(/^(\/images\/products\/.+)\.jpg$/, '$1.webp') }))
   } catch {
     return []
   }

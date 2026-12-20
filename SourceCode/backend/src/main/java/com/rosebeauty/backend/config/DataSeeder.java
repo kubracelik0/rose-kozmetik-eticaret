@@ -30,8 +30,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class DataSeeder implements CommandLineRunner {
 
-    // Görseller ön yüzde: frontend/public/images/products/<slug>.jpg (dosya yoksa yer tutucu gösterilir)
-    private static final String IMG = "/images/products/%s.jpg";
+    // Görseller ön yüzde: frontend/public/images/products/<slug>.webp (dosya yoksa yer tutucu gösterilir)
+    private static final String IMG = "/images/products/%s.webp";
 
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;

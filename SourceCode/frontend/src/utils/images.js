@@ -11,7 +11,7 @@ export function resolveImage(url) {
 }
 
 export const SITE_IMAGES = {
-  promo: '/images/products/miss-dior-blooming-bouquet.jpg',
+  promo: '/images/products/miss-dior-blooming-bouquet.webp',
   category: (name) => `/images/categories/${slugify(name)}.jpg`,
 }
 

@@ -148,7 +148,7 @@ export default function Home() {
       <Reveal>
         <Box component="section" sx={{ mt: { xs: 8, md: 12 }, bgcolor: palette.blush }}>
           <Box sx={{ maxWidth: 1400, mx: 'auto', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'center' }}>
-            <ProductImage src={SITE_IMAGES.promo} alt="Miss Dior Blooming Bouquet perfume bottle" ratio="4 / 3" rounded={0} bg="#F2F2F4" imgSx={{ objectFit: 'contain' }} />
+            <ProductImage src={SITE_IMAGES.promo} alt="Miss Dior Blooming Bouquet perfume bottle" ratio="4 / 3" rounded={0} imgSx={{ objectFit: 'contain' }} />
             <Box sx={{ px: { xs: 3, md: 9 }, py: { xs: 6, md: 6 } }}>
               <Typography variant="overline">In the spotlight</Typography>
               <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.4rem' }, my: 1.5, color: 'var(--fuchsia)' }}>Miss Dior.<br />Blooming Bouquet.</Typography>

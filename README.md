@@ -54,7 +54,7 @@ Firebase ayarları `SourceCode/frontend/.env` dosyasında `VITE_FIREBASE_*` olar
   Bu e-postayla siteden **Create account** ile kayıt olun, admin paneli (`/admin`) açılır.
 
 ### Görseller
-- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`promo.jpg`, `categories/*.jpg`, `products/<slug>.jpg`). Ayrıntı: o klasördeki `README.md`. Dosya yoksa pembe bir yer tutucu görünür.
+- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`promo.jpg`, `categories/*.jpg`, `products/<slug>.webp`, şeffaf arka planlı). Ayrıntı: o klasördeki `README.md`. Dosya yoksa pembe bir yer tutucu görünür.
 - Admin, **Add product** formundan görsel yükleyebilir: dosya `SourceCode/backend/uploads/` klasörüne kaydedilir ve `/uploads/...` adresinden sunulur.
 
 ## API uç noktaları (http://localhost:8080/api)

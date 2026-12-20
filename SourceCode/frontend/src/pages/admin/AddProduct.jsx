@@ -117,7 +117,7 @@ export default function AddProduct({ onDone }) {
             <Button variant="contained" startIcon={<CloudUploadOutlinedIcon />} onClick={() => fileRef.current?.click()} loading={uploading} sx={{ flexShrink: 0 }}>
               Upload image
             </Button>
-            <TextField size="small" label="…or image URL / path" placeholder="/images/products/my-product.jpg" {...field('imageUrl')}
+            <TextField size="small" label="…or image URL / path" placeholder="/images/products/my-product.webp" {...field('imageUrl')}
               sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }} />
           </Stack>
           {form.imageUrl && (

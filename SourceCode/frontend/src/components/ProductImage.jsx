@@ -3,12 +3,13 @@ import { Box, Typography } from '@mui/material'
 import { resolveImage } from '../utils/images'
 import { palette } from '../theme/theme'
 
-// Görsel; dosya yoksa ya da yüklenemezse adıyla birlikte yumuşak pembe bir yer tutucu gösterir
+// Görsel şeffaf zeminde durur, arkasında sayfanın rengi görünür (bg yalnızca yer tutucunun rengidir).
+// Dosya yoksa ya da yüklenemezse ürünün adıyla yumuşak pembe bir yer tutucu gösterir
 export default function ProductImage({ src, alt, label, ratio = '1 / 1', bg = palette.blush, sx, imgSx, rounded = 12 }) {
   const [failed, setFailed] = useState(false)
   const url = resolveImage(src)
   return (
-    <Box sx={{ position: 'relative', aspectRatio: ratio, bgcolor: bg, overflow: 'hidden', borderRadius: `${rounded}px`, ...sx }}>
+    <Box sx={{ position: 'relative', aspectRatio: ratio, overflow: 'hidden', borderRadius: `${rounded}px`, ...sx }}>
       {url && !failed ? (
         <Box
           component="img"
