@@ -1,5 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
-import { Box, Container, Typography, Button, Alert, Skeleton } from '@mui/material'
+import { Box, Container, Typography, Button, Alert, Link, Skeleton } from '@mui/material'
 import useApi from '../utils/useApi'
 import ProductRow from '../components/ProductRow'
 import ProductGrid from '../components/ProductGrid'
@@ -46,6 +46,18 @@ const REVIEWS = [
   { name: 'Maya S.', product: 'Charlotte Tilbury Matte Revolution Lipstick', text: 'Finally a matte lipstick that doesn’t feel like sandpaper. The colour lasts through coffee.' },
   { name: 'Zeynep A.', product: 'Fresh Rose Deep Hydration Facial Toner', text: 'My evening ritual now. It smells like a garden after rain.' },
 ]
+
+// Yorumdaki "marka + ürün adı" katalogdaki ürünle eşleşirse ürün sayfasına link olur, eşleşmezse düz yazı kalır
+function ReviewedProduct({ name, products }) {
+  const product = products.find((p) => name === `${p.brand} ${p.name.split(' – ')[0]}`)
+  if (!product) return name
+  return (
+    <Link component={RouterLink} to={`/products/${product.id}`} color="inherit" underline="hover"
+      sx={{ fontWeight: 600, borderRadius: 0.5, '&:hover': { color: 'var(--fuchsia)' }, '&:focus-visible': { outline: '2px solid var(--fuchsia)', outlineOffset: 2 } }}>
+      {name}
+    </Link>
+  )
+}
 
 function SectionTitle({ eyebrow, title, action }) {
   return (
@@ -120,7 +132,7 @@ export default function Home() {
                   <Typography aria-label="5 out of 5 stars" sx={{ letterSpacing: 2, mb: 1.5 }}>★★★★★</Typography>
                   <Typography sx={{ fontSize: '1.15rem', fontWeight: 500, letterSpacing: '-0.01em', flexGrow: 1 }}>“{r.text}”</Typography>
                   <Typography variant="body2" sx={{ mt: 3, fontWeight: 600 }}>{r.name}</Typography>
-                  <Typography variant="body2" color="text.secondary">on {r.product}</Typography>
+                  <Typography variant="body2" color="text.secondary">on <ReviewedProduct name={r.product} products={list} /></Typography>
                 </Box>
               </Reveal>
             ))}
