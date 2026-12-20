@@ -93,7 +93,7 @@ export default function Home() {
             <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.35rem' } }}>Dry? Oily? Dramatic?</Typography>
             <Typography id="quiz-promo" variant="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--fuchsia)', my: 1.5 }}>Find your skin type</Typography>
             <Typography sx={{ maxWidth: 440, mx: 'auto', mb: 3.5 }}>Take our 1-minute quiz and get a little shelf of products picked just for you.</Typography>
-            <Button variant="contained" size="large" component={RouterLink} to="/skin-quiz">Take the quiz ✦</Button>
+            <Button variant="contained" size="large" component={RouterLink} to="/skin-quiz">Take the quiz</Button>
           </Box>
         </Reveal>
 
