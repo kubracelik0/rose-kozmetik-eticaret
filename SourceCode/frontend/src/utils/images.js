@@ -12,14 +12,4 @@ export function resolveImage(url) {
 
 export const SITE_IMAGES = {
   promo: '/images/products/miss-dior-blooming-bouquet.webp',
-  category: (name) => `/images/categories/${slugify(name)}.jpg`,
-}
-
-export function slugify(text = '') {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
 }

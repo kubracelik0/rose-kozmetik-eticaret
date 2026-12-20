@@ -5,6 +5,7 @@ import ProductRow from '../components/ProductRow'
 import ProductGrid from '../components/ProductGrid'
 import ProductImage from '../components/ProductImage'
 import Reveal from '../components/Reveal'
+import RoutineBuilder from '../components/RoutineBuilder'
 import { NewsletterForm } from '../components/Footer'
 import { SITE_IMAGES } from '../utils/images'
 import { palette } from '../theme/theme'
@@ -94,7 +95,6 @@ function SectionTitle({ eyebrow, title, action }) {
 }
 
 export default function Home() {
-  const categories = useApi('/categories')
   const products = useApi('/products')
   const list = products.data || []
   const bestsellers = list.filter((p) => p.bestseller && p.stock > 0)
@@ -108,32 +108,10 @@ export default function Home() {
 
       <Box sx={{ pb: { xs: 3, md: 5 } }}>
       <Container maxWidth="lg">
-        {/* CATEGORIES */}
-        <Box component="section" aria-labelledby="shop-by-category" sx={{ pt: { xs: 7, md: 11 } }}>
-          <Reveal>
-            <Typography sx={{ fontFamily: 'var(--font-script)', color: 'text.secondary', fontSize: { xs: '1rem', md: '1.15rem' } }}>Shop by category</Typography>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 4 }}>
-              <Typography id="shop-by-category" variant="h3" component="h2" sx={{ fontSize: { xs: '1.9rem', md: '2.6rem' }, color: 'var(--fuchsia)' }}>Find your thing</Typography>
-              <Moon size={22} delay={0.6} />
-            </Box>
-          </Reveal>
-          {categories.error ? <Alert severity="error">{categories.error}</Alert> : (
-            <Box sx={{ display: 'grid', gap: { xs: 1.5, md: 2.5 }, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
-              {(categories.data || [null, null, null, null]).map((c, i) =>
-                c ? (
-                  <Reveal key={c.id} delay={i * 80}>
-                    <Box component={RouterLink} to={`/products?category=${c.id}`} sx={{ display: 'block', position: 'relative', color: 'inherit', textDecoration: 'none', '&:hover img': { transform: 'scale(1.05)' } }}>
-                      <ProductImage src={SITE_IMAGES.category(c.name)} alt={c.name} label={null} ratio="4 / 5" bg={PASTELS[i % 4]} rounded={22} />
-                      <Box sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: 'background.paper', borderRadius: 999, px: 2, py: 0.75, fontWeight: 700, fontSize: 15, color: 'var(--fuchsia)', boxShadow: '0 3px 0 rgba(224,25,122,.25)' }}>
-                        {c.name} →
-                      </Box>
-                    </Box>
-                  </Reveal>
-                ) : <Skeleton key={i} variant="rounded" sx={{ aspectRatio: '4 / 5', height: 'auto', borderRadius: 3.5 }} />,
-              )}
-            </Box>
-          )}
-        </Box>
+        {/* ROUTINE */}
+        <Reveal sx={{ pt: { xs: 5, md: 8 } }}>
+          <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
+        </Reveal>
 
         {/* BESTSELLERS */}
         <Box component="section" sx={{ pt: { xs: 8, md: 12 } }}>

@@ -13,6 +13,24 @@ function loadCart() {
   }
 }
 
+// Ürün eklenmiş yeni listeyi ve gerçekten eklenen adedi verir; stok sınırını aşmaz
+function withProduct(items, product, quantity) {
+  const existing = items.find((i) => i.productId === product.id)
+  const current = existing?.quantity ?? 0
+  const total = Math.min(current + quantity, product.stock)
+  if (total <= current) return { next: items, added: 0 }
+  const item = {
+    productId: product.id,
+    name: product.name,
+    brand: product.brand,
+    price: product.price,
+    imageUrl: product.imageUrl,
+    stock: product.stock,
+    quantity: total,
+  }
+  return { next: existing ? items.map((i) => (i.productId === product.id ? item : i)) : [...items, item], added: total - current }
+}
+
 export function CartProvider({ children }) {
   const [items, setItems] = useState(loadCart)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -25,22 +43,25 @@ export function CartProvider({ children }) {
   // Ürünü sepete ekler; stoktan fazlasına izin vermez. Eklenen gerçek adedi döndürür.
   const addItem = useCallback(
     (product, quantity = 1) => {
-      const existing = items.find((i) => i.productId === product.id)
-      const current = existing?.quantity ?? 0
-      const next = Math.min(current + quantity, product.stock)
-      const added = next - current
-      if (added <= 0) return 0
-      const item = {
-        productId: product.id,
-        name: product.name,
-        brand: product.brand,
-        price: product.price,
-        imageUrl: product.imageUrl,
-        stock: product.stock,
-        quantity: next,
-      }
-      setItems(existing ? items.map((i) => (i.productId === product.id ? item : i)) : [...items, item])
+      const { next, added } = withProduct(items, product, quantity)
+      if (added > 0) setItems(next)
       return added
+    },
+    [items],
+  )
+
+  // Birden fazla ürünü birer adet, tek seferde ekler. Kaç ürünün eklendiğini döndürür.
+  const addItems = useCallback(
+    (products) => {
+      let list = items
+      let count = 0
+      for (const product of products) {
+        const { next, added } = withProduct(list, product, 1)
+        list = next
+        count += added
+      }
+      if (count > 0) setItems(list)
+      return count
     },
     [items],
   )
@@ -62,8 +83,8 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const count = items.reduce((s, i) => s + i.quantity, 0)
     const total = items.reduce((s, i) => s + Number(i.price) * i.quantity, 0)
-    return { items, count, total, addItem, updateQuantity, removeItem, clear, drawerOpen, openDrawer, closeDrawer }
-  }, [items, addItem, updateQuantity, removeItem, clear, drawerOpen, openDrawer, closeDrawer])
+    return { items, count, total, addItem, addItems, updateQuantity, removeItem, clear, drawerOpen, openDrawer, closeDrawer }
+  }, [items, addItem, addItems, updateQuantity, removeItem, clear, drawerOpen, openDrawer, closeDrawer])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

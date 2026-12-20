@@ -12,6 +12,7 @@ Web Design and Programming dersi proje ödevi.
 ## Ekstra özellikler
 - **Yorumlar ve yıldız puanı:** ürün kartlarında ve ürün sayfasında ortalama puan, "Reviews" sekmesinde yıldız dağılımı ve yorumlar. Üyeler ürün başına bir yorum yazar, kendi yorumunu düzenler veya siler. Ürünü sipariş etmiş olanlarda "Verified buyer" rozeti çıkar. Admin tüm yorumları görüp silebilir. Boş veritabanına eklenen ilk yorumlar örnek veridir.
 - **Cilt tipi testi (`/skin-quiz`):** 6 soruluk test; sonuca uygun, stokta olan ürünleri önerir. Giriş yapan kullanıcının sonucu profiline kaydedilir.
+- **Rutin oluşturucu (ana sayfa):** sabah ve gece rutini adım adım gösterilir; adım çıkarılabilir, ürün değiştirilebilir, hepsi tek düğmeyle sepete eklenir. Tükenen ürünler atlanır.
 - **Koyu tema:** menüdeki ay / güneş düğmesi. Seçim `localStorage`'da saklanır; seçim yapılmadıysa cihazın teması kullanılır. Renkler `frontend/src/theme/theme.js` içindedir.
 
 ## Klasör yapısı
@@ -54,7 +55,7 @@ Firebase ayarları `SourceCode/frontend/.env` dosyasında `VITE_FIREBASE_*` olar
   Bu e-postayla siteden **Create account** ile kayıt olun, admin paneli (`/admin`) açılır.
 
 ### Görseller
-- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`promo.jpg`, `categories/*.jpg`, `products/<slug>.webp`, şeffaf arka planlı). Ayrıntı: o klasördeki `README.md`. Dosya yoksa pembe bir yer tutucu görünür.
+- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`products/<slug>.webp`, şeffaf arka planlı). Ayrıntı: o klasördeki `README.md`. Dosya yoksa pembe bir yer tutucu görünür.
 - Admin, **Add product** formundan görsel yükleyebilir: dosya `SourceCode/backend/uploads/` klasörüne kaydedilir ve `/uploads/...` adresinden sunulur.
 
 ## API uç noktaları (http://localhost:8080/api)

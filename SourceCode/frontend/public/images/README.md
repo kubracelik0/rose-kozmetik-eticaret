@@ -4,10 +4,6 @@ Drop your own photos here with **exactly** these file names. If a file is missin
 
 | File | Used for | Recommended size |
 |---|---|---|
-| `categories/makeup.jpg` | "Makeup" category tile | 800 × 1000 (portrait) |
-| `categories/skincare.jpg` | "Skincare" category tile | 800 × 1000 |
-| `categories/fragrance.jpg` | "Fragrance" category tile | 800 × 1000 |
-| `categories/haircare.jpg` | "Haircare" category tile | 800 × 1000 |
 | `products/<slug>.webp` | Product photos with a transparent background (see list below) | 1000 × 1000 (square) |
 
 Product photo names (sample products):
