@@ -3,11 +3,10 @@ import { Box, Container, Typography, Button, Stack, Alert, Skeleton } from '@mui
 import useApi from '../utils/useApi'
 import ProductRow from '../components/ProductRow'
 import ProductGrid from '../components/ProductGrid'
-import ProductImage from '../components/ProductImage'
 import Reveal from '../components/Reveal'
 import RoutineBuilder from '../components/RoutineBuilder'
+import Spotlight from '../components/Spotlight'
 import { NewsletterForm } from '../components/Footer'
-import { SITE_IMAGES } from '../utils/images'
 import { palette } from '../theme/theme'
 import { Sparkle, Moon, Checker } from '../components/Decor'
 
@@ -120,24 +119,12 @@ export default function Home() {
         <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
           <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
         </Reveal>
-      </Container>
 
-      {/* PROMO BANNER */}
-      <Reveal>
-        <Box component="section" sx={{ mt: { xs: 8, md: 12 }, bgcolor: palette.blush }}>
-          <Box sx={{ maxWidth: 1400, mx: 'auto', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'center' }}>
-            <ProductImage src={SITE_IMAGES.promo} alt="Miss Dior Blooming Bouquet perfume bottle" ratio="4 / 3" rounded={0} imgSx={{ objectFit: 'contain' }} />
-            <Box sx={{ px: { xs: 3, md: 9 }, py: { xs: 6, md: 6 } }}>
-              <Typography variant="overline">In the spotlight</Typography>
-              <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.4rem' }, my: 1.5, color: 'var(--fuchsia)' }}>Miss Dior.<br />Blooming Bouquet.</Typography>
-              <Typography sx={{ maxWidth: 420, mb: 4 }}>Peony, damask rose and soft white musk. Like a spring bouquet, tied with a bow.</Typography>
-              <Button variant="contained" size="large" component={RouterLink} to="/products?category=3">Discover the scent</Button>
-            </Box>
-          </Box>
-        </Box>
-      </Reveal>
+        {/* SPOTLIGHT */}
+        <Reveal sx={{ pt: { xs: 7, md: 10 } }}>
+          <Spotlight products={products.data} loading={products.loading} />
+        </Reveal>
 
-      <Container maxWidth="lg">
         {/* SKIN QUIZ */}
         <Reveal>
           <Box component="section" aria-labelledby="quiz-promo" sx={{ position: 'relative', overflow: 'hidden', mt: { xs: 8, md: 12 }, bgcolor: palette.lilac, borderRadius: 6, px: { xs: 3, md: 8 }, py: { xs: 6, md: 7 }, textAlign: 'center' }}>
