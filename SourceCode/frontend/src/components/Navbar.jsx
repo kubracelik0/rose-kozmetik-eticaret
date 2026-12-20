@@ -14,13 +14,10 @@ import LogoutIcon from '@mui/icons-material/Logout'
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined'
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined'
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
-import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNotify } from '../context/SnackbarContext'
-import { useColorMode } from '../context/ColorModeContext'
 import { SKIN_TYPES } from '../utils/skinTypes'
 import { palette } from '../theme/theme'
 import AnnouncementBar from './AnnouncementBar'
@@ -52,7 +49,6 @@ export default function Navbar() {
   const { count, openDrawer } = useCart()
   const wishlist = useWishlist()
   const notify = useNotify()
-  const { mode, toggle } = useColorMode()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [anchor, setAnchor] = useState(null)
@@ -102,11 +98,6 @@ export default function Navbar() {
 
           <Tooltip title="Search">
             <IconButton component={RouterLink} to="/products?focus=search" aria-label="Search products"><SearchIcon /></IconButton>
-          </Tooltip>
-          <Tooltip title={mode === 'dark' ? 'Light mode' : 'Dark mode'}>
-            <IconButton onClick={toggle} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
-              {mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
-            </IconButton>
           </Tooltip>
           <Tooltip title="Wishlist">
             <IconButton component={RouterLink} to="/wishlist" aria-label={`Wishlist, ${wishlist.count} items`} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>

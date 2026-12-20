@@ -24,9 +24,9 @@ a { color: inherit; }
 }
 
 /* Playful touches: vivid fuchsia accent, checkerboard bands, twinkling sparkles */
-/* Renkler (--c-..., --fuchsia) theme/theme.js içindeki TOKENS'tan gelir; burada temadan bağımsız olanlar durur */
+/* Renkler (--c-..., --fuchsia) theme/theme.js içindeki TOKENS'tan gelir; burada diğer sabitler durur */
 :root {
-  --fuchsia-fill: #E0197A; /* beyaz yazılı dolgu: iki temada da aynı */
+  --fuchsia-fill: #E0197A; /* beyaz yazılı dolgu */
   --font-display: "Bagel Fat One", "Inter", sans-serif; /* logo ve küçük süsler */
   --font-heading: "Fraunces", Georgia, serif; /* başlıklar */
   --font-script: "Pacifico", cursive;

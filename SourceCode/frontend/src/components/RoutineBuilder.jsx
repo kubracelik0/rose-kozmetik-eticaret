@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
-import { Box, Typography, Button, ButtonBase, Skeleton, useTheme } from '@mui/material'
+import { Box, Typography, Button, ButtonBase, Skeleton } from '@mui/material'
 import ProductImage from './ProductImage'
 import { palette } from '../theme/theme'
 import { useCart } from '../context/CartContext'
 import { useNotify } from '../context/SnackbarContext'
 
-// Fuşya zemin (koyu temada daha koyu tonu). Bölümün içindeki vurgu, yazı ve çizgi renkleri beyaza döner.
-const BACKGROUND = { light: '#E0197A', dark: '#9C1156' }
+// Fuşya zemin. Bölümün içindeki vurgu, yazı ve çizgi renkleri beyaza döner.
 const ON_FUCHSIA = { '--fuchsia': '#fff', '--c-ink': '#fff', '--c-muted': '#fff', '--c-line': 'rgba(255,255,255,.4)' }
 
 // Adımlar katalogdaki gerçek ürünlerle eşleşir; uygun ürünü olmayan adım hiç gösterilmez
@@ -90,7 +89,6 @@ function Step({ number, step, product }) {
 export default function RoutineBuilder({ products, loading, error, onRetry }) {
   const { addItems, openDrawer } = useCart()
   const notify = useNotify()
-  const themeMode = useTheme().palette.mode
   const [mode, setMode] = useState(() => { const h = new Date().getHours(); return h >= 5 && h < 18 ? 'morning' : 'night' })
 
   const routine = ROUTINES[mode]
@@ -110,7 +108,7 @@ export default function RoutineBuilder({ products, loading, error, onRetry }) {
     <Box component="section" aria-labelledby="routine-title"
       sx={{ ...ON_FUCHSIA, textAlign: 'center', color: palette.ink, py: { xs: 7, md: 9 },
         // Zemin sayfanın iki kenarına kadar uzanır, içerik kendi genişliğinde kalır
-        borderImage: `conic-gradient(${BACKGROUND[themeMode]} 0 0) fill 0 / 0 / 0 100vmax` }}>
+        borderImage: `conic-gradient(var(--fuchsia-fill) 0 0) fill 0 / 0 / 0 100vmax` }}>
       <Typography id="routine-title" variant="h3" component="h2" sx={{ fontSize: { xs: '1.9rem', md: '2.6rem' }, color: 'var(--fuchsia)' }}>Build your routine</Typography>
       <Typography sx={{ mt: 1, mb: 2, color: palette.muted }}>{routine.line}</Typography>
       <ModeToggle mode={mode} onChange={setMode} />
