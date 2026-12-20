@@ -8,6 +8,7 @@ import { CartProvider } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
 import { SnackbarProvider } from './context/SnackbarContext'
 import App from './App.jsx'
+import './fonts.css'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(

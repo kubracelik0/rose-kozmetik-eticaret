@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { getAuth } from 'firebase/auth'
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence } from 'firebase/auth'
 
 // Firebase ayarları .env dosyasından okunur (VITE_FIREBASE_*)
 const firebaseConfig = {
@@ -16,5 +16,6 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
 }
 
 const app = initializeApp(firebaseConfig)
-export const auth = getAuth(app)
+// getAuth() yerine: yalnızca e-posta/şifre kullanılıyor, Google'ın açılır pencere betiği hiç yüklenmesin
+export const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })
 auth.languageCode = 'en'

@@ -48,6 +48,9 @@ npm run dev
 
 Firebase ayarları `SourceCode/frontend/.env` dosyasında `VITE_FIREBASE_*` olarak durur (örnek: `.env.example`, git'e eklenmez).
 
+### İnternetsiz çalışma
+Yazı tipleri (`frontend/src/assets/fonts`), ikonlar ve ürün görselleri projeyle birlikte gelir; mağaza internetsiz gezilebilir. Üye olma, giriş ve giriş gerektiren işlemler (sipariş, yorum, admin paneli) Firebase kullandığı için internet ister.
+
 ### Giriş ve admin
 - Üye olma / giriş / şifre sıfırlama Firebase ile yapılır. İlk girişte kullanıcı veritabanına (`app_users`) otomatik eklenir.
 - `application.properties` içindeki `app.admin-emails` listesindeki e-postalar **ADMIN** olur (varsayılan `admin@rosebeauty.com`).
