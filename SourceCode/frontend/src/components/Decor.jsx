@@ -20,7 +20,7 @@ export function Moon({ size = 22, color = 'var(--fuchsia)', delay = 0, sx }) {
   )
 }
 
-// Fuşya-beyaz dama şerit
+// Fuşya ve açık pembe dama şerit (açık kare rengi: theme.js, checker)
 export function Checker({ size = 14, rows = 2, sx }) {
   return <Box aria-hidden className="checker" sx={{ '--sq': `${size}px`, height: size * rows, width: '100%', ...sx }} />
 }
