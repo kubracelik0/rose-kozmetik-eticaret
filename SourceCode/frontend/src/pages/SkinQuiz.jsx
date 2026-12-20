@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router-dom'
 import { Alert, Box, Button, Chip, Container, FormControlLabel, Radio, RadioGroup, Skeleton, Stack, Typography } from '@mui/material'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
@@ -10,7 +10,6 @@ import { useAuth } from '../context/AuthContext'
 import { useNotify } from '../context/SnackbarContext'
 import ProductGrid from '../components/ProductGrid'
 import { Sparkle } from '../components/Decor'
-import SkinTarot from '../components/SkinTarot'
 import { palette } from '../theme/theme'
 
 // Her cevap: [metin, puan verdiği cilt tipi, emoji]
@@ -66,7 +65,32 @@ function TypeCard({ type }) {
   )
 }
 
-const FAN = [['DRY', -6], ['OILY', 2], ['COMBINATION', 6], ['SENSITIVE', -4], ['NORMAL', 4]]
+// Girişteki cilt tipleri: yalnızca yazı, her biri kendi fontu ve renginde (pastellerin okunur, koyu tonları)
+const FRAUNCES = { fontFamily: 'var(--font-heading)', fontWeight: 700, letterSpacing: '-0.02em' }
+const PLAYFAIR = { fontFamily: 'var(--font-editorial)', fontWeight: 700, fontStyle: 'italic' }
+const SCRIPT = { fontFamily: 'var(--font-script)' }
+const TYPE_ROWS = [
+  { shift: { xs: -24, md: -48 }, words: [['DRY', FRAUNCES, '#A87400', -4, 1.1], ['OILY', SCRIPT, '#23805C', 3, 1]] },
+  { shift: 0, words: [['COMBINATION', PLAYFAIR, 'var(--fuchsia)', -2, 1.3]] },
+  { shift: { xs: 8, md: 24 }, words: [['SENSITIVE', SCRIPT, '#8259CC', -3, 1], ['NORMAL', FRAUNCES, '#CF5230', 2, 1]] },
+]
+
+function SkinTypeWords() {
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: { xs: 1, md: 2.5 }, fontSize: { xs: '2.1rem', md: '2.6rem', lg: '3.3rem' } }}>
+      {TYPE_ROWS.map(({ shift, words }) => (
+        <Box key={words[0][0]} sx={{ position: 'relative', left: shift, display: 'flex', alignItems: 'center', gap: { xs: 1.5, md: 2.5 } }}>
+          {words.map(([type, font, color, tilt, scale], i) => (
+            <Fragment key={type}>
+              {i > 0 && <Box component="span" aria-hidden sx={{ color: 'var(--fuchsia)', fontSize: '0.42em' }}>✦</Box>}
+              <Box component="span" sx={{ ...font, color, fontSize: `${scale}em`, lineHeight: 1.35, whiteSpace: 'nowrap', transform: `rotate(${tilt}deg)` }}>{SKIN_TYPES[type].label}</Box>
+            </Fragment>
+          ))}
+        </Box>
+      ))}
+    </Box>
+  )
+}
 
 function Intro({ onStart, savedType, onSeeSaved }) {
   return (
@@ -83,11 +107,7 @@ function Intro({ onStart, savedType, onSeeSaved }) {
           {savedType && <Button variant="outlined" size="large" onClick={onSeeSaved} sx={{ bgcolor: 'background.paper' }}>See my {SKIN_TYPES[savedType].label.toLowerCase()} skin picks</Button>}
         </Stack>
       </Box>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 1, md: 1.5 }, width: '100%', maxWidth: { xs: 340, md: 420 }, mx: 'auto' }}>
-        {FAN.map(([type, deg]) => (
-          <SkinTarot key={type} type={type} sx={{ transform: `rotate(${deg}deg)`, transition: 'transform .25s ease', '&:hover': { transform: 'rotate(0deg) translateY(-6px)' } }} />
-        ))}
-      </Box>
+      <SkinTypeWords />
     </Box>
   )
 }
