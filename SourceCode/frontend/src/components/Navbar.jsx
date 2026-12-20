@@ -6,7 +6,6 @@ import {
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import CloseIcon from '@mui/icons-material/Close'
-import SearchIcon from '@mui/icons-material/Search'
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined'
@@ -55,14 +54,7 @@ export default function Navbar() {
   const [anchor, setAnchor] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
-  const searchBtn = useRef(null)
-  // Sayfa değişince arama paneli kapanır
-  const [lastPath, setLastPath] = useState(pathname)
-  if (pathname !== lastPath) {
-    setLastPath(pathname)
-    setSearchOpen(false)
-  }
+  const navRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -97,7 +89,7 @@ export default function Navbar() {
             <Logo />
           </Box>
 
-          <Box component="nav" aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: 0, lg: 0.5 }, flexGrow: 1 }}>
+          <Box component="nav" ref={navRef} aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: 0, lg: 0.5 }, flexGrow: 1 }}>
             {LINKS.map((l) => (
               <Button key={l.label} component={RouterLink} to={l.to} color="inherit" sx={{ px: { md: 0.9, lg: 1.75 }, whiteSpace: 'nowrap', fontWeight: 600, '&:hover': { bgcolor: 'background.paper', color: 'var(--fuchsia)' } }}>
                 {l.label}
@@ -106,12 +98,7 @@ export default function Navbar() {
           </Box>
           <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
 
-          <Tooltip title="Search">
-            <IconButton ref={searchBtn} onClick={() => setSearchOpen((o) => !o)} aria-label={searchOpen ? 'Close search' : 'Search products'} aria-expanded={searchOpen}
-              sx={searchOpen ? { bgcolor: 'background.paper' } : undefined}>
-              {searchOpen ? <CloseIcon /> : <SearchIcon />}
-            </IconButton>
-          </Tooltip>
+          <NavSearch navRef={navRef} />
           <Tooltip title="Wishlist">
             <IconButton component={RouterLink} to="/wishlist" aria-label={`Wishlist, ${wishlist.count} items`} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
               <Badge badgeContent={wishlist.count} sx={{ '& .MuiBadge-badge': { bgcolor: 'var(--fuchsia-fill)', color: '#fff', fontWeight: 700 } }}><FavoriteBorderIcon /></Badge>
@@ -132,7 +119,6 @@ export default function Navbar() {
             </IconButton>
           </Tooltip>
         </Toolbar>
-        <NavSearch open={searchOpen} onClose={() => setSearchOpen(false)} toggleRef={searchBtn} />
       </AppBar>
       {/* Mağaza, kategori ve ürün sayfalarında dama şerit yok */}
       {!/^\/products(\/|$)/.test(pathname) && <Checker />}
