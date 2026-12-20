@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link as RouterLink } from 'react-router-dom'
-import { Box, Container, Typography, Button, Stack, Divider, Alert, TextField, Tabs, Tab, IconButton, Tooltip, Skeleton, Chip, ButtonBase } from '@mui/material'
+import { Box, Container, Typography, Button, Stack, Divider, Alert, TextField, Tabs, Tab, IconButton, Tooltip, Skeleton, ButtonBase } from '@mui/material'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
@@ -21,7 +21,6 @@ import ProductRow from '../components/ProductRow'
 import { QtyStepper } from '../components/CartDrawer'
 import ProductReviews from '../components/ProductReviews'
 import Stars from '../components/Stars'
-import { SKIN_TYPES } from '../utils/skinTypes'
 import { palette } from '../theme/theme'
 
 function Questions({ productId, onCount }) {
@@ -185,12 +184,6 @@ function ProductView({ id }) {
             <StockChip stock={product.stock} />
           </Stack>
           <Typography sx={{ mt: 2.5, fontSize: '1.05rem' }}>{product.description}</Typography>
-          {product.skinTypes.length > 0 && (
-            <Stack direction="row" sx={{ mt: 2, gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
-              <Typography variant="body2" color="text.secondary">Good for</Typography>
-              {product.skinTypes.map((s) => <Chip key={s} size="small" label={`${SKIN_TYPES[s].emoji} ${SKIN_TYPES[s].label}`} sx={{ bgcolor: palette.pink }} />)}
-            </Stack>
-          )}
 
           <Divider sx={{ my: 3.5 }} />
 
