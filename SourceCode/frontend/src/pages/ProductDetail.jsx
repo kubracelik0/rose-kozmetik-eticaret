@@ -200,8 +200,8 @@ function ProductView({ id }) {
               <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                 <QtyStepper value={qty} max={Math.max(1, available)} onChange={setQty} label={product.name} size="medium" />
                 <Button variant="contained" size="large" onClick={handleAdd} disabled={available <= 0}
-                  sx={{ flexGrow: 1, border: '1.5px solid transparent',
-                    '&&&&:not(.Mui-disabled)': { bgcolor: palette.cream, color: palette.ink, borderColor: palette.ink, '&:hover': { bgcolor: palette.ink, color: palette.cream } },
+                  sx={{ flexGrow: 1,
+                    '&&&&:not(.Mui-disabled)': { bgcolor: palette.checker, color: palette.ink, '&:hover': { bgcolor: `color-mix(in srgb, ${palette.checker} 88%, var(--fuchsia))` } },
                     '&.Mui-focusVisible': { outline: '2px solid var(--fuchsia)', outlineOffset: 3 } }}>
                   Add to bag
                 </Button>
