@@ -57,7 +57,7 @@ Yazı tipleri (`frontend/src/assets/fonts`), ikonlar ve ürün görselleri proje
   Bu e-postayla siteden **Create account** ile kayıt olun, admin paneli (`/admin`) açılır.
 
 ### Görseller
-- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`products/<slug>.webp`, şeffaf arka planlı). Ayrıntı: o klasördeki `README.md`. Dosya yoksa pembe bir yer tutucu görünür.
+- Site görselleri `SourceCode/frontend/public/images/` klasörüne konur (`products/<slug>.webp`, şeffaf arka planlı). Kare (yaklaşık 1000 × 1000), 400 KB altı WebP uygundur. Dosya yoksa pembe bir yer tutucu görünür. Ürün fotoğrafları markalarına aittir, yalnızca okul projesi için kullanılmıştır.
 - Admin, **Add product** formundan görsel yükleyebilir: dosya `SourceCode/backend/uploads/` klasörüne kaydedilir ve `/uploads/...` adresinden sunulur.
 
 ## API uç noktaları (http://localhost:8080/api)
