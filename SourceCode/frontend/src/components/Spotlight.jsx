@@ -37,21 +37,21 @@ export default function Spotlight({ products, loading }) {
 
       <Box sx={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' }, textAlign: { xs: 'center', md: 'left' } }}>
         <Moon size={30} delay={0.6} sx={{ position: 'absolute', top: -8, right: { md: 24 }, display: { xs: 'none', md: 'block' } }} />
-        <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.3rem', md: '1.7rem' } }}>In the spotlight</Typography>
-        <Typography id="spotlight-title" variant="h2" sx={{ fontSize: { xs: '2.7rem', sm: '3.4rem', md: '3.6rem', lg: '4.3rem' }, color: 'var(--fuchsia)', mt: 1, mb: 2 }}>
+        <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.3rem' } }}>In the spotlight</Typography>
+        <Typography id="spotlight-title" variant="h2" sx={{ fontSize: { xs: '1.9rem', sm: '2.3rem', md: '2.5rem', lg: '2.9rem' }, color: 'var(--fuchsia)', mt: 0.75, mb: 1.5, textWrap: 'balance' }}>
           Miss Dior Blooming Bouquet
         </Typography>
         {product ? (
           <>
-            <Typography sx={{ fontWeight: 600 }}>{product.brand} · {product.name.replace(/^miss dior blooming bouquet\s*/i, '') || product.categoryName}</Typography>
-            <Typography sx={{ mt: 1, maxWidth: 420 }}>{product.description}</Typography>
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mt: 2.5, mb: 3 }}>
-              <Typography sx={{ fontWeight: 800, letterSpacing: '-0.02em', fontSize: { xs: '1.7rem', md: '2rem' }, lineHeight: 1 }}>{formatPrice(product.price)}</Typography>
+            <Typography sx={{ fontWeight: 600, fontSize: 15 }}>{product.brand} · {product.name.replace(/^miss dior blooming bouquet\s*/i, '') || product.categoryName}</Typography>
+            <Typography sx={{ mt: 0.75, maxWidth: 380, fontSize: 15, textWrap: 'balance' }}>{product.description}</Typography>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mt: 2, mb: 2.5 }}>
+              <Typography sx={{ fontWeight: 800, letterSpacing: '-0.02em', fontSize: { xs: '1.3rem', md: '1.5rem' }, lineHeight: 1 }}>{formatPrice(product.price)}</Typography>
               {badge && <Chip size="small" label={badge.label} sx={badge.sx} />}
             </Stack>
-            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.5, justifyContent: { xs: 'center', md: 'flex-start' }, '& .MuiButton-root': { px: { xs: 3, sm: 4 } } }}>
-              {!soldOut && <Button variant="contained" size="large" onClick={handleAdd} aria-label={`Add ${product.name} to bag`}>Add to bag</Button>}
-              <Button variant={soldOut ? 'contained' : 'outlined'} size="large" component={RouterLink} to={`/products/${product.id}`}>Discover the scent</Button>
+            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25, justifyContent: { xs: 'center', md: 'flex-start' }, '& .MuiButton-root': { minHeight: 44 } }}>
+              {!soldOut && <Button variant="contained" onClick={handleAdd} aria-label={`Add ${product.name} to bag`}>Add to bag</Button>}
+              <Button variant={soldOut ? 'contained' : 'outlined'} component={RouterLink} to={`/products/${product.id}`}>Discover the scent</Button>
             </Stack>
           </>
         ) : (
