@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link as RouterLink, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Link as RouterLink, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   AppBar, Toolbar, Typography, Button, IconButton, Badge, Box, Menu, MenuItem, Drawer, List,
   ListItemButton, ListItemText, Divider, Tooltip, ListItemIcon, Chip,
@@ -32,12 +32,21 @@ const LINKS = [
   { to: '/skin-quiz', label: 'Skin Quiz' },
 ]
 
+// GEÇİCİ: "Rosé" yazı tipi denemesi, adres çubuğunda ?logo=fraunces|playfair|playfair-italic. Biri seçilince diğerleri silinecek.
+const LOGO_FONTS = {
+  fraunces: { scale: 1.22, star: { top: '-0.5em', right: '-0.72em' }, sx: { fontFamily: 'var(--font-heading)', letterSpacing: '-0.03em' } },
+  playfair: { scale: 1.26, star: { top: '-0.5em', right: '-0.72em' }, sx: { fontFamily: 'var(--font-editorial)', letterSpacing: '-0.02em' } },
+  'playfair-italic': { scale: 1.28, star: { top: '-0.5em', right: '-0.85em' }, sx: { fontFamily: 'var(--font-editorial)', fontStyle: 'italic', letterSpacing: '-0.01em' } },
+}
+
 export function Logo({ size = 22 }) {
+  const [params] = useSearchParams()
+  const font = LOGO_FONTS[params.get('logo')] || LOGO_FONTS.fraunces
   return (
     <Typography component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.18em', lineHeight: 1, whiteSpace: 'nowrap' }}>
-      <Box component="span" sx={{ fontFamily: 'var(--font-display)', color: 'var(--fuchsia)', fontSize: size * 1.15, position: 'relative', textShadow: '0 2px 0 var(--c-sticker)' }}>
+      <Box component="span" sx={{ ...font.sx, fontWeight: 700, color: 'var(--fuchsia)', fontSize: size * font.scale, position: 'relative', textShadow: '0 2px 0 var(--c-sticker)' }}>
         Rosé
-        <Box component="span" aria-hidden sx={{ position: 'absolute', top: '-0.38em', right: '-0.42em', fontSize: '0.42em', color: 'var(--fuchsia)' }}>✦</Box>
+        <Box component="span" aria-hidden sx={{ position: 'absolute', ...font.star, fontSize: '0.42em', fontFamily: 'var(--font-display)', fontStyle: 'normal', fontWeight: 400, letterSpacing: 0, color: 'var(--fuchsia)' }}>✦</Box>
       </Box>
       <Box component="span" sx={{ fontFamily: 'var(--font-script)', color: 'text.primary', fontSize: size * 0.82, ml: '0.25em' }}>beauty</Box>
     </Typography>
