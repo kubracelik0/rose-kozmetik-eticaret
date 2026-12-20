@@ -131,8 +131,8 @@ export default function Home() {
           <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
             {REVIEWS.map((r, i) => (
               <Reveal key={r.name} delay={i * 100}>
-                <Box sx={{ border: `1.5px solid ${palette.lavender}`, borderRadius: 3.5, p: { xs: 3, md: 4 }, height: '100%', display: 'flex', flexDirection: 'column' }}>
-                  <Typography aria-label="5 out of 5 stars" sx={{ letterSpacing: 2, mb: 1.5, color: palette.lavender }}>★★★★★</Typography>
+                <Box sx={{ border: `1.5px solid color-mix(in srgb, var(--fuchsia) 45%, ${palette.cream})`, borderRadius: 3.5, p: { xs: 3, md: 4 }, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                  <Typography aria-label="5 out of 5 stars" sx={{ letterSpacing: 2, mb: 1.5, color: 'var(--fuchsia)' }}>★★★★★</Typography>
                   <Typography sx={{ fontSize: '1.15rem', fontWeight: 500, letterSpacing: '-0.01em', flexGrow: 1 }}>“{r.text}”</Typography>
                   <Typography variant="body2" sx={{ mt: 3, fontWeight: 600 }}>{r.name}</Typography>
                   <Typography variant="body2" color="text.secondary">on <ReviewedProduct name={r.product} products={list} /></Typography>
