@@ -39,20 +39,20 @@ const ROUTINES = {
 const SCENES = {
   morning: {
     '--r-sky': `linear-gradient(180deg, ${palette.butter} 0%, ${palette.peach} 100%)`,
-    '--r-ink': palette.ink, '--r-title': 'var(--fuchsia)', '--r-shelf': palette.paper, '--r-dots': 'var(--fuchsia)',
+    '--r-ink': palette.ink, '--r-title': 'var(--fuchsia)', '--r-dots': 'var(--fuchsia)',
   },
   dawn: {
     '--r-sky': 'linear-gradient(180deg, #4A2050 0%, #8E3F62 100%)',
-    '--r-ink': '#FFF1F6', '--r-title': '#FFC2DA', '--r-shelf': '#F3C6D3', '--r-dots': '#FFC2DA',
+    '--r-ink': '#FFF1F6', '--r-title': '#FFC2DA', '--r-dots': '#FFC2DA',
   },
   night: {
     '--r-sky': 'linear-gradient(180deg, #2A1E52 0%, #573A7C 100%)',
-    '--r-ink': '#FBEFFA', '--r-title': '#FF9CCB', '--r-shelf': '#CDB9EE', '--r-dots': '#FF9CCB',
+    '--r-ink': '#FBEFFA', '--r-title': '#FF9CCB', '--r-dots': '#FF9CCB',
   },
 }
 
 const STAGE = 224 // masaüstünde ürünlerin durduğu alanın yüksekliği
-const SHELF = 30 // rafın üst yüzeyi
+const SHELF = 30 // rafın üst yüzeyi (sayfanın arka plan rengi)
 
 // Stokta olanlar önce, sonra ucuzdan pahalıya
 const candidatesFor = (step, products) => products
@@ -196,7 +196,7 @@ export default function RoutineBuilder({ products, loading, error, onRetry }) {
           <Box sx={{ position: 'relative', mt: { xs: 4, md: -3 }, px: { xs: 2.5, sm: 4, md: 3 } }}>
             {/* damalı raf (masaüstü) */}
             <Box aria-hidden sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', left: 0, right: 0, top: STAGE - SHELF }}>
-              <Box sx={{ height: SHELF, bgcolor: 'var(--r-shelf)' }} />
+              <Box sx={{ height: SHELF, bgcolor: 'background.default' }} />
               <Checker size={12} />
             </Box>
             {loading ? (
