@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link as RouterLink, NavLink, useNavigate } from 'react-router-dom'
+import { Link as RouterLink, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   AppBar, Toolbar, Typography, Button, IconButton, Badge, Box, Menu, MenuItem, Drawer, List,
   ListItemButton, ListItemText, Divider, Tooltip, ListItemIcon, Chip,
@@ -54,6 +54,7 @@ export default function Navbar() {
   const notify = useNotify()
   const { mode, toggle } = useColorMode()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [anchor, setAnchor] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -128,7 +129,8 @@ export default function Navbar() {
           </Tooltip>
         </Toolbar>
       </AppBar>
-      <Checker />
+      {/* Mağaza ve kategori sayfalarında dama şerit yok */}
+      {pathname.replace(/\/$/, '') !== '/products' && <Checker />}
 
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
         <Box sx={{ px: 2, py: 1.25 }}>

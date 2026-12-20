@@ -7,7 +7,7 @@ export const TOKENS = {
   light: {
     ink: '#1A1A1A', muted: '#6F6A68', cream: '#FFFDF7', paper: '#FFFFFF',
     pink: '#F6DCD8', blush: '#FBEDEA', rose: '#E7B5AE', deep: '#C76E68', gray: '#FFF5F3', line: '#F2DCDC',
-    butter: '#FFF3B0', peach: '#FFDDD2', lilac: '#E8DDFB', baby: '#DCEBFB', mint: '#D9F3E6',
+    butter: '#FFF3B0', peach: '#FFDDD2', lilac: '#E8DDFB', lavender: '#CDB4F0', baby: '#DCEBFB', mint: '#D9F3E6',
     fuchsia: '#E0197A', soldout: '#E9E7E6',
     glass: 'rgba(255,255,255,.85)', nav: 'rgba(251,237,234,.92)', sticker: '#FFFFFF', checker: '#F9C9DE',
     bar: '#FFF3B0', barInk: '#1A1A1A',
@@ -16,7 +16,7 @@ export const TOKENS = {
   dark: {
     ink: '#FBEAF3', muted: '#CDB6CB', cream: '#1E1420', paper: '#2A1B2E',
     pink: '#4A2740', blush: '#2E1C32', rose: '#8E4A70', deep: '#FF9DB5', gray: '#32203A', line: '#4A3350',
-    butter: '#4A3D1F', peach: '#50302F', lilac: '#3B2C57', baby: '#233A52', mint: '#21423A',
+    butter: '#4A3D1F', peach: '#50302F', lilac: '#3B2C57', lavender: '#8E74BD', baby: '#233A52', mint: '#21423A',
     fuchsia: '#FF5CA8', soldout: '#45364A',
     glass: 'rgba(42,27,46,.85)', nav: 'rgba(42,27,46,.92)', sticker: '#150C17', checker: '#6B2350',
     bar: '#4A1F3F', barInk: '#FFE1F0',

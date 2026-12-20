@@ -86,11 +86,13 @@ export default function Home() {
 
         {/* SKIN QUIZ */}
         <Reveal>
-          <Box component="section" aria-labelledby="quiz-promo" sx={{ position: 'relative', mt: { xs: 8, md: 12 }, border: `2px solid ${palette.checker}`, borderRadius: '28px', px: { xs: 2.5, md: 8 }, py: { xs: 5, md: 6 }, textAlign: 'center' }}>
-            <Sparkle size={34} sx={{ position: 'absolute', top: -18, left: { xs: 28, md: 72 } }} />
-            <Moon size={28} delay={0.7} sx={{ position: 'absolute', top: { xs: 16, md: 44 }, right: { xs: 16, md: 110 } }} />
-            <Sparkle size={20} delay={1.4} sx={{ position: 'absolute', bottom: -11, right: { xs: 40, md: 150 } }} />
-            <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.35rem' } }}>Dry? Oily? Dramatic?</Typography>
+          <Box component="section" aria-labelledby="quiz-promo" sx={{ position: 'relative', mt: { xs: 8, md: 12 }, border: `2px solid ${palette.lavender}`, borderRadius: '28px', px: { xs: 2.5, md: 8 }, py: { xs: 5, md: 6 }, textAlign: 'center' }}>
+            <Sparkle size={34} color={palette.lavender} sx={{ position: 'absolute', top: -18, left: { xs: 28, md: 72 } }} />
+            <Moon size={28} color={palette.lavender} delay={0.7} sx={{ position: 'absolute', top: { xs: 16, md: 44 }, right: { xs: 16, md: 110 } }} />
+            <Sparkle size={20} color={palette.lavender} delay={1.4} sx={{ position: 'absolute', bottom: -11, right: { xs: 40, md: 150 } }} />
+            <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.35rem' } }}>
+              Dry? Oily? <Box component="span" sx={{ background: `linear-gradient(transparent 58%, ${palette.lilac} 58% 92%, transparent 92%)`, px: 0.5, mx: -0.5 }}>Dramatic?</Box>
+            </Typography>
             <Typography id="quiz-promo" variant="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--fuchsia)', my: 1.5 }}>Find your skin type</Typography>
             <Typography sx={{ maxWidth: 440, mx: 'auto', mb: 3.5 }}>Take our 1-minute quiz and get a little shelf of products picked just for you.</Typography>
             <Button variant="contained" size="large" component={RouterLink} to="/skin-quiz">Take the quiz</Button>
