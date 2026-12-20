@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext'
 import { useNotify } from '../context/SnackbarContext'
 import ProductGrid from '../components/ProductGrid'
 import { Sparkle } from '../components/Decor'
+import SkinTarot from '../components/SkinTarot'
 import { palette } from '../theme/theme'
 
 // Her cevap: [metin, puan verdiği cilt tipi, emoji]
@@ -54,18 +55,18 @@ const gridPaper = {
   backgroundSize: '30px 30px, 30px 30px, 100% 100%',
 }
 
-// Fotoğraf kartı gibi duran cilt tipi kartı
-function TypeCard({ type, big = false, sx }) {
+// Sonuç ekranındaki fotoğraf kartı
+function TypeCard({ type }) {
   const info = SKIN_TYPES[type]
   return (
-    <Box sx={{ width: big ? 230 : { xs: 118, md: 158 }, bgcolor: 'background.paper', borderRadius: 2.5, p: big ? 1.75 : 1.25, boxShadow: '0 10px 24px rgba(60,20,60,.18)', textAlign: 'center', ...sx }}>
-      <Box aria-hidden sx={{ bgcolor: palette[info.color], borderRadius: 1.5, height: big ? 190 : { xs: 88, md: 122 }, display: 'grid', placeItems: 'center', fontSize: big ? 84 : { xs: 40, md: 54 } }}>{info.emoji}</Box>
-      <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: big ? '1.5rem' : { xs: '0.95rem', md: '1.15rem' }, pt: 1 }}>{info.label}</Typography>
+    <Box sx={{ width: 230, bgcolor: 'background.paper', borderRadius: 2.5, p: 1.75, boxShadow: '0 10px 24px rgba(60,20,60,.18)', textAlign: 'center' }}>
+      <Box aria-hidden sx={{ bgcolor: palette[info.color], borderRadius: 1.5, height: 190, display: 'grid', placeItems: 'center', fontSize: 84 }}>{info.emoji}</Box>
+      <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: '1.5rem', pt: 1 }}>{info.label}</Typography>
     </Box>
   )
 }
 
-const FAN = [['DRY', -8], ['OILY', 5], ['COMBINATION', -4], ['SENSITIVE', 7], ['NORMAL', -6]]
+const FAN = [['DRY', -6], ['OILY', 2], ['COMBINATION', 6], ['SENSITIVE', -4], ['NORMAL', 4]]
 
 function Intro({ onStart, savedType, onSeeSaved }) {
   return (
@@ -84,7 +85,7 @@ function Intro({ onStart, savedType, onSeeSaved }) {
       </Box>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 1, md: 1.5 } }}>
         {FAN.map(([type, deg]) => (
-          <TypeCard key={type} type={type} sx={{ transform: `rotate(${deg}deg)`, transition: 'transform .25s ease', '&:hover': { transform: 'rotate(0deg) translateY(-6px)' } }} />
+          <SkinTarot key={type} type={type} sx={{ transform: `rotate(${deg}deg)`, transition: 'transform .25s ease', '&:hover': { transform: 'rotate(0deg) translateY(-6px)' } }} />
         ))}
       </Box>
     </Box>
@@ -151,7 +152,7 @@ function Result({ type, onRetake }) {
         <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '260px 1fr' }, gap: { xs: 4, md: 8 }, alignItems: 'center' }}>
           <Box sx={{ position: 'relative', justifySelf: 'center' }}>
             <Box sx={{ p: '6px', borderRadius: 4, background: `linear-gradient(135deg, var(--fuchsia), ${palette.butter}, ${palette.rose})`, transform: 'rotate(-5deg)' }}>
-              <TypeCard type={type} big />
+              <TypeCard type={type} />
             </Box>
             <Sparkle size={34} sx={{ position: 'absolute', top: -18, right: -14 }} />
           </Box>
