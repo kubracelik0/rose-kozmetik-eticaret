@@ -69,7 +69,7 @@ export default function ProductCard({ product }) {
               opacity: { xs: 1, md: 0 }, transform: { xs: 'none', md: 'translateY(8px)' }, transition: 'all .25s ease',
             }}
           >
-            Add to bag<Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, whiteSpace: 'pre' }}> — {formatPrice(product.price)}</Box>
+            Add to bag
           </Button>
         )}
       </Box>
