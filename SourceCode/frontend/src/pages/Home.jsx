@@ -16,7 +16,7 @@ function TypeHero() {
   return (
     <Box component="section" aria-label="Welcome" sx={{ position: 'relative', overflow: 'hidden',
       background: `radial-gradient(ellipse at 50% 45%, ${palette.paper} 0%, ${palette.blush} 45%, ${palette.pink} 100%)`,
-      minHeight: { xs: 400, md: 480, lg: 520 }, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      minHeight: { xs: 560, md: 620, lg: 650 }, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {/* pastel blobs */}
       <Box aria-hidden sx={blob(palette.butter, { width: { xs: 120, md: 220 }, height: { xs: 120, md: 220 }, top: { xs: -40, md: -60 }, left: { xs: -40, md: '4%' } })} />
       <Box aria-hidden sx={blob(palette.lilac, { width: { xs: 140, md: 260 }, height: { xs: 140, md: 260 }, bottom: { xs: -60, md: -90 }, right: { xs: -50, md: '6%' } })} />
