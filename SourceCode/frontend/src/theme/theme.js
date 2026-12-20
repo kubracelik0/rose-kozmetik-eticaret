@@ -31,8 +31,7 @@ const cssVars = (t) => ({
   '--fuchsia': t.fuchsia,
 })
 
-// Başlık fontunun ayarları index.css'teki --font-heading ve --heading-... değişkenlerinden gelir
-const heading = { fontFamily: 'var(--font-heading)', fontStyle: 'var(--heading-style)', fontWeight: 'var(--heading-weight)', letterSpacing: 'var(--heading-spacing)', lineHeight: 'var(--heading-line)' }
+const heading = { fontFamily: 'var(--font-heading)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.1 }
 
 export function buildTheme(mode) {
   const t = TOKENS[mode]
