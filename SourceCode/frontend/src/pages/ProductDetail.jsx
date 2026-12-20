@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, useSearchParams, Link as RouterLink } from 'react-router-dom'
+import { useParams, Link as RouterLink } from 'react-router-dom'
 import { Box, Container, Typography, Button, Stack, Divider, Alert, TextField, Tabs, Tab, IconButton, Tooltip, Skeleton, ButtonBase } from '@mui/material'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import FavoriteIcon from '@mui/icons-material/Favorite'
@@ -93,29 +93,6 @@ function Questions({ productId, onCount }) {
         </Stack>
       )}
     </Box>
-  )
-}
-
-// GEÇİCİ: "You may also like" yazı tipi denemesi, adres çubuğunda ?ymal=script|italic|playfair. Biri seçilince diğerleri silinecek.
-const TITLE_FONTS = {
-  script: { sx: { fontFamily: 'var(--font-script)', fontWeight: 400, letterSpacing: 0, lineHeight: 1.5, fontSize: { xs: '1.6rem', md: '1.9rem' } } },
-  italic: {
-    href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@1,9..144,700,100&display=swap',
-    sx: { fontFamily: 'var(--font-heading)', fontStyle: 'italic', fontWeight: 700, fontSize: { xs: '1.8rem', md: '2.2rem' } },
-  },
-  playfair: {
-    href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap',
-    sx: { fontFamily: '"Playfair Display", Georgia, serif', fontStyle: 'italic', fontWeight: 700, letterSpacing: 0, fontSize: { xs: '1.8rem', md: '2.2rem' } },
-  },
-}
-function RelatedTitle() {
-  const [params] = useSearchParams()
-  const font = TITLE_FONTS[params.get('ymal')] || TITLE_FONTS.script
-  return (
-    <>
-      {font.href && <link rel="stylesheet" href={font.href} />}
-      <Typography variant="h4" component="h2" sx={{ mb: 4, ...font.sx }}>You may also like</Typography>
-    </>
   )
 }
 
@@ -267,7 +244,7 @@ function ProductView({ id }) {
 
       {others.length > 0 && (
         <Box sx={{ mt: { xs: 4, md: 8 } }}>
-          <RelatedTitle />
+          <Typography variant="h4" component="h2" sx={{ mb: 4, fontFamily: 'var(--font-editorial)', fontStyle: 'italic', letterSpacing: 0, fontSize: { xs: '1.8rem', md: '2.2rem' } }}>You may also like</Typography>
           <ProductRow products={others} label="Related products" />
         </Box>
       )}
