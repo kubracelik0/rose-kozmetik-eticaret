@@ -27,10 +27,10 @@ a { color: inherit; }
 /* Renkler (--c-..., --fuchsia) theme/theme.js içindeki TOKENS'tan gelir; burada diğer sabitler durur */
 :root {
   --fuchsia-fill: #E0197A; /* beyaz yazılı dolgu */
-  --font-display: "Bagel Fat One", "Inter", sans-serif; /* logo ve küçük süsler */
+  --font-display: "Bagel Fat One", "Inter", sans-serif; /* mobil menü, puan ve küçük süsler */
   --font-heading: "Fraunces", Georgia, serif; /* başlıklar */
   --font-script: "Pacifico", cursive;
-  --font-editorial: "Playfair Display", Georgia, serif; /* ürün sayfası: ürün adı (düz) ve "You may also like" (italik); yalnızca 700 yüklenir */
+  --font-editorial: "Playfair Display", Georgia, serif; /* logo ve "You may also like" (italik), ürün adı (düz); yalnızca 700 yüklenir */
   --sq: 20px; /* bütün damalı şeritlerdeki karelerin boyu */
 }
 
