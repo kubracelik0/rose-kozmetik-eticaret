@@ -108,18 +108,18 @@ export default function Home() {
 
       <Box sx={{ pb: { xs: 3, md: 5 } }}>
       <Container maxWidth="lg">
-        {/* ROUTINE */}
-        <Reveal sx={{ pt: { xs: 5, md: 8 } }}>
-          <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
-        </Reveal>
-
         {/* BESTSELLERS */}
-        <Box component="section" sx={{ pt: { xs: 8, md: 12 } }}>
+        <Box component="section" sx={{ pt: { xs: 7, md: 11 } }}>
           <Reveal><SectionTitle eyebrow="Fan favourites" title="Bestsellers" action={<Button component={RouterLink} to="/products" color="inherit" sx={{ textDecoration: 'underline', display: { xs: 'none', md: 'inline-flex' }, mr: 14 }}>Shop all</Button>} /></Reveal>
           {products.loading ? <Skeleton variant="rounded" height={360} /> : products.error ? <Alert severity="error">{products.error}</Alert> : (
             <ProductRow products={bestsellers.length ? bestsellers : list.slice(0, 6)} label="Bestsellers" />
           )}
         </Box>
+
+        {/* ROUTINE */}
+        <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
+          <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
+        </Reveal>
       </Container>
 
       {/* PROMO BANNER */}
