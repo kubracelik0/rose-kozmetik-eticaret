@@ -15,7 +15,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const COLUMNS = [
   { title: 'Shop', links: [['All products', '/products'], ['Makeup', '/products?category=1'], ['Skincare', '/products?category=2'], ['Fragrance', '/products?category=3'], ['Haircare', '/products?category=4']] },
   { title: 'Help', links: [['Contact us', '/contact'], ['My orders', '/orders'], ['Wishlist', '/wishlist'], ['Skin quiz', '/skin-quiz'], ['Sign in', '/login']] },
-  { title: 'About', links: [['Our story', '/#values'], ['Ingredients', '/#values'], ['Reviews', '/#reviews']] },
+  { title: 'About', links: [['Reviews', '/#reviews']] },
 ]
 
 export function NewsletterForm({ dark = false }) {

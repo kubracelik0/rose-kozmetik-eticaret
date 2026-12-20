@@ -41,8 +41,6 @@ function TypeHero() {
   )
 }
 
-const VALUES = ['Handpicked', 'Made for your skin', 'Easy returns', 'Free shipping']
-
 const REVIEWS = [
   { name: 'Elif K.', product: 'La Mer The Moisturizing Fresh Cream', text: 'My skin has never felt this bouncy. I wake up looking like I actually slept 8 hours.' },
   { name: 'Maya S.', product: 'Charlotte Tilbury Matte Revolution Lipstick', text: 'Finally a matte lipstick that doesn’t feel like sandpaper. The colour lasts through coffee.' },
@@ -136,20 +134,6 @@ export default function Home() {
               <Typography sx={{ mt: 1 }}>Join the list for early drops, skin tips and the occasional treat.</Typography>
             </Box>
             <NewsletterForm dark />
-          </Box>
-        </Reveal>
-
-        {/* VALUES: tek satır, telefonda iki satır (2 + 2) */}
-        <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
-          <Box id="values" component="ul" aria-label="Why shop with us"
-            sx={{ listStyle: 'none', m: 0, p: 0, display: { xs: 'grid', sm: 'flex' }, gridTemplateColumns: 'auto auto', justifyContent: 'center', alignItems: 'center', columnGap: { xs: 1.5, md: 3 }, rowGap: 1.5,
-              fontFamily: 'var(--font-heading)', fontWeight: 700, letterSpacing: '-0.01em', fontSize: { xs: '1.05rem', sm: '1rem', md: '1.35rem', lg: '1.55rem' }, lineHeight: 1.3, whiteSpace: 'nowrap' }}>
-            {VALUES.map((v, i) => (
-              <Box key={v} component="li" sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, md: 3 }, justifyContent: { xs: i % 2 ? 'flex-start' : 'flex-end' } }}>
-                {i > 0 && <Sparkle size={18} delay={i * 0.5} sx={{ display: { xs: i % 2 ? 'block' : 'none', sm: 'block' } }} />}
-                {v}
-              </Box>
-            ))}
           </Box>
         </Reveal>
       </Container>
