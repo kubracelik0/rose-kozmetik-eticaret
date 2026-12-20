@@ -5,7 +5,6 @@ import FavoriteIcon from '@mui/icons-material/Favorite'
 import ProductImage from './ProductImage'
 import Stars from './Stars'
 import { badgeFor } from './StockChip'
-import { palette } from '../theme/theme'
 import { formatPrice } from '../utils/format'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -51,10 +50,12 @@ export default function ProductCard({ product }) {
             onClick={handleLove}
             aria-label={loved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={loved}
-            size="small"
-            sx={{ position: 'absolute', top: 8, right: 8, bgcolor: palette.glass, '&:hover': { bgcolor: 'background.paper' } }}
+            disableRipple
+            sx={{ position: 'absolute', top: 2, right: 2, p: 1.25, color: 'var(--fuchsia)', transition: 'transform .2s ease',
+              '&:hover': { bgcolor: 'transparent', transform: 'scale(1.15)' },
+              '&.Mui-focusVisible': { outline: '2px solid var(--fuchsia)', outlineOffset: -4 } }}
           >
-            {loved ? <FavoriteIcon fontSize="small" sx={{ color: 'var(--fuchsia)' }} /> : <FavoriteBorderIcon fontSize="small" />}
+            {loved ? <FavoriteIcon /> : <FavoriteBorderIcon />}
           </IconButton>
         </Tooltip>
         {product.stock > 0 && (
