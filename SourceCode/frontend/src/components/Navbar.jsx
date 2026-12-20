@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link as RouterLink, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   AppBar, Toolbar, Typography, Button, IconButton, Badge, Box, Menu, MenuItem, Drawer, List,
@@ -22,6 +22,7 @@ import { SKIN_TYPES } from '../utils/skinTypes'
 import { palette } from '../theme/theme'
 import AnnouncementBar from './AnnouncementBar'
 import { Checker } from './Decor'
+import NavSearch from './NavSearch'
 
 const LINKS = [
   { to: '/products', label: 'Shop all', end: true },
@@ -54,12 +55,21 @@ export default function Navbar() {
   const [anchor, setAnchor] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const searchBtn = useRef(null)
+  // Sayfa değişince arama paneli kapanır
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
+    setSearchOpen(false)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
 
   const close = () => {
     setAnchor(null)
@@ -97,7 +107,10 @@ export default function Navbar() {
           <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
 
           <Tooltip title="Search">
-            <IconButton component={RouterLink} to="/products?focus=search" aria-label="Search products"><SearchIcon /></IconButton>
+            <IconButton ref={searchBtn} onClick={() => setSearchOpen((o) => !o)} aria-label={searchOpen ? 'Close search' : 'Search products'} aria-expanded={searchOpen}
+              sx={searchOpen ? { bgcolor: 'background.paper' } : undefined}>
+              {searchOpen ? <CloseIcon /> : <SearchIcon />}
+            </IconButton>
           </Tooltip>
           <Tooltip title="Wishlist">
             <IconButton component={RouterLink} to="/wishlist" aria-label={`Wishlist, ${wishlist.count} items`} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
@@ -119,6 +132,7 @@ export default function Navbar() {
             </IconButton>
           </Tooltip>
         </Toolbar>
+        <NavSearch open={searchOpen} onClose={() => setSearchOpen(false)} toggleRef={searchBtn} />
       </AppBar>
       {/* Mağaza, kategori ve ürün sayfalarında dama şerit yok */}
       {!/^\/products(\/|$)/.test(pathname) && <Checker />}
