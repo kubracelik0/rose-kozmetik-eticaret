@@ -169,7 +169,7 @@ function ProductView({ id }) {
 
         <Box sx={{ position: { md: 'sticky' }, top: { md: 120 } }}>
           {product.bestseller && <Typography variant="overline" sx={{ bgcolor: 'var(--fuchsia-fill)', color: '#fff', px: 1.25, py: 0.25, borderRadius: 999 }}>Bestseller</Typography>}
-          <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.8rem' }, mt: 1.5 }}>{product.name}</Typography>
+          <Typography variant="h3" component="h1" sx={{ fontFamily: 'var(--font-editorial)', letterSpacing: '-0.01em', lineHeight: 1.15, textWrap: 'balance', fontSize: { xs: '2rem', md: '2.8rem' }, mt: 1.5 }}>{product.name}</Typography>
           <Typography color="text.secondary" sx={{ mt: 0.5 }}>{product.brand} · {product.categoryName}</Typography>
           <ButtonBase onClick={showReviews} sx={{ mt: 1.25, borderRadius: 1, gap: 1 }}>
             {reviewCount > 0 ? (
