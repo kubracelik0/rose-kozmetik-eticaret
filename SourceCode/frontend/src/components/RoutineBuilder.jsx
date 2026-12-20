@@ -4,7 +4,6 @@ import { Box, Typography, Button, ButtonBase, Skeleton, useTheme } from '@mui/ma
 import ProductImage from './ProductImage'
 import { Moon, Sparkle } from './Decor'
 import { palette } from '../theme/theme'
-import { formatPrice } from '../utils/format'
 import { useCart } from '../context/CartContext'
 import { useNotify } from '../context/SnackbarContext'
 
@@ -34,24 +33,25 @@ const ROUTINES = {
   },
 }
 
-// Koyu temada sabah, gün doğmadan önceki gül rengi gökyüzüne döner; gece her iki temada da gecedir
+// Ürünlerin altındaki renkli tezgâh: koyu temada sabah, gül rengine döner; gece her iki temada da gecedir
 const SCENES = {
   morning: {
-    '--r-sky': `linear-gradient(180deg, ${palette.butter} 0%, ${palette.peach} 100%)`,
+    '--r-counter': `linear-gradient(180deg, ${palette.butter} 0%, ${palette.peach} 100%)`,
     '--r-ink': palette.ink, '--r-title': 'var(--fuchsia)', '--r-dots': 'var(--fuchsia)',
   },
   dawn: {
-    '--r-sky': 'linear-gradient(180deg, #4A2050 0%, #8E3F62 100%)',
+    '--r-counter': 'linear-gradient(180deg, #4A2050 0%, #8E3F62 100%)',
     '--r-ink': '#FFF1F6', '--r-title': '#FFC2DA', '--r-dots': '#FFC2DA',
   },
   night: {
-    '--r-sky': 'linear-gradient(180deg, #2A1E52 0%, #573A7C 100%)',
+    '--r-counter': 'linear-gradient(180deg, #2A1E52 0%, #573A7C 100%)',
     '--r-ink': '#FBEFFA', '--r-title': '#FF9CCB', '--r-dots': '#FF9CCB',
   },
 }
 
 const STAGE = 224 // masaüstünde ürünlerin durduğu alanın yüksekliği
-const SHELF = 30 // rafın üst yüzeyi (sayfanın arka plan rengi)
+const COUNTER = STAGE - 12 // tezgâhın üst kenarı: ürünlerin altına denk gelir
+const GOLD = '#FFC93C'
 
 // Her adım için bir ürün: stokta olanlar önce, sonra en ucuzu
 const productFor = (step, products) => products
@@ -62,7 +62,7 @@ function Sun({ sx }) {
   return (
     <Box component="svg" viewBox="0 0 120 120" aria-hidden sx={sx}>
       {Array.from({ length: 12 }, (_, i) => (
-        <circle key={i} cx="60" cy="16" r="13" fill="#FFC93C" transform={`rotate(${i * 30} 60 60)`} />
+        <circle key={i} cx="60" cy="16" r="13" fill={GOLD} transform={`rotate(${i * 30} 60 60)`} />
       ))}
       <circle cx="60" cy="60" r="43" fill="#FFDF6B" />
     </Box>
@@ -71,13 +71,13 @@ function Sun({ sx }) {
 
 function ModeToggle({ mode, onChange }) {
   return (
-    <Box role="group" aria-label="Time of day" sx={{ position: 'relative', display: 'inline-grid', gridTemplateColumns: '1fr 1fr', border: '1.5px solid var(--r-ink)', borderRadius: 999, p: 0.5 }}>
+    <Box role="group" aria-label="Time of day" sx={{ position: 'relative', display: 'inline-grid', gridTemplateColumns: '1fr 1fr', border: `1.5px solid ${palette.ink}`, borderRadius: 999, p: 0.5 }}>
       <Box aria-hidden sx={{ position: 'absolute', top: 4, bottom: 4, left: 4, width: 'calc(50% - 4px)', borderRadius: 999, bgcolor: 'var(--fuchsia-fill)',
         transform: mode === 'night' ? 'translateX(100%)' : 'none', transition: 'transform .35s cubic-bezier(.3,1.3,.6,1)' }} />
       {Object.entries(ROUTINES).map(([key, r]) => (
         <ButtonBase key={key} aria-pressed={mode === key} onClick={() => onChange(key)}
           sx={{ position: 'relative', px: 2.75, minHeight: 44, borderRadius: 999, fontFamily: 'inherit', fontWeight: 700, fontSize: 15,
-            color: mode === key ? '#fff' : 'var(--r-ink)', transition: 'color .2s', '&.Mui-focusVisible': { outline: '2px solid var(--r-ink)', outlineOffset: 3 } }}>
+            color: mode === key ? '#fff' : palette.ink, transition: 'color .2s', '&.Mui-focusVisible': { outline: `2px solid ${palette.ink}`, outlineOffset: 3 } }}>
           {r.label}
         </ButtonBase>
       ))}
@@ -127,7 +127,6 @@ export default function RoutineBuilder({ products, loading, error, onRetry }) {
   const steps = routine.steps.map((step) => ({ step, product: productFor(step, products || []) })).filter((s) => s.product)
   const chosen = steps.filter((s) => s.product.stock > 0).map((s) => s.product)
   const soldOut = steps.filter((s) => s.product.stock <= 0).map((s) => s.product.name)
-  const total = chosen.reduce((sum, p) => sum + Number(p.price), 0)
 
   const handleAdd = () => {
     const added = addItems(chosen)
@@ -140,71 +139,62 @@ export default function RoutineBuilder({ products, loading, error, onRetry }) {
 
   const night = mode === 'night'
   return (
-    <Box component="section" aria-labelledby="routine-title" style={SCENES[dark && !night ? 'dawn' : mode]}
-      sx={{ position: 'relative', overflow: 'hidden', borderRadius: { xs: 2, md: 3 }, background: 'var(--r-sky)', color: 'var(--r-ink)' }}>
-      {/* gökyüzü: güneş batar, ay doğar */}
-      <Sun sx={{ position: 'absolute', width: { xs: 92, md: 168 }, right: { xs: 14, md: 72 }, top: { xs: 18, md: 34 }, transform: night ? 'translateY(420px)' : 'none', opacity: night ? 0 : 1, transition: 'transform .8s ease, opacity .5s' }} />
-      <Box aria-hidden sx={{ position: 'absolute', right: { xs: 18, md: 84 }, top: { xs: 20, md: 38 }, transform: night ? 'none' : 'translateY(-260px)', transition: 'transform .8s ease' }}>
-        <Moon color="#FFF3B0" sx={{ animation: 'none', display: 'block', width: { xs: 80, md: 140 }, height: { xs: 80, md: 140 } }} />
+    <Box component="section" aria-labelledby="routine-title" style={SCENES[dark && !night ? 'dawn' : mode]} sx={{ position: 'relative', overflow: 'hidden' }}>
+      {/* güneş batar, ay doğar */}
+      <Sun sx={{ position: 'absolute', width: { xs: 92, md: 160 }, right: { xs: 0, md: 48 }, top: { xs: 4, md: 8 }, transform: night ? 'translateY(120px)' : 'none', opacity: night ? 0 : 1, transition: 'transform .8s ease, opacity .5s' }} />
+      <Box aria-hidden sx={{ position: 'absolute', right: { xs: 4, md: 60 }, top: { xs: 6, md: 12 }, transform: night ? 'none' : 'translateY(-120px)', opacity: night ? 1 : 0, transition: 'transform .8s ease, opacity .5s' }}>
+        <Moon color={GOLD} sx={{ animation: 'none', display: 'block', width: { xs: 80, md: 136 }, height: { xs: 80, md: 136 } }} />
       </Box>
-      {night && [[26, '46%', 44], [16, '58%', 120], [20, '70%', 60], [13, '38%', 150]].map(([size, left, top], i) => (
-        <Sparkle key={left} size={size} color="#FFF3B0" delay={i * 0.6} sx={{ position: 'absolute', left, top, display: { xs: 'none', md: 'block' } }} />
+      {night && [[26, '50%', 20], [16, '60%', 96], [20, '72%', 36], [13, '42%', 126]].map(([size, left, top], i) => (
+        <Sparkle key={left} size={size} color={GOLD} delay={i * 0.6} sx={{ position: 'absolute', left, top, display: { xs: 'none', md: 'block' } }} />
       ))}
 
-      <Box sx={{ position: 'relative', px: { xs: 2.5, sm: 4, md: 6 }, pt: { xs: 4, md: 6 } }}>
+      <Box sx={{ position: 'relative' }}>
         <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.05rem', md: '1.25rem' } }}>Find your thing</Typography>
-        <Typography id="routine-title" variant="h3" component="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--r-title)', maxWidth: { xs: 220, sm: 'none' } }}>Build your routine</Typography>
+        <Typography id="routine-title" variant="h3" component="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--fuchsia)', maxWidth: { xs: 220, sm: 'none' } }}>Build your routine</Typography>
         <Typography sx={{ mt: 1, mb: 2.5, maxWidth: { xs: 230, sm: 'none' } }}>{routine.line}</Typography>
         <ModeToggle mode={mode} onChange={setMode} />
       </Box>
 
-      {error ? (
-        <Box role="alert" sx={{ position: 'relative', px: { xs: 2.5, sm: 4, md: 6 }, py: { xs: 5, md: 7 } }}>
-          <Typography sx={{ fontWeight: 600, mb: 2 }}>The shelf is empty for a moment. {error}</Typography>
-          <Button variant="contained" onClick={onRetry}>Try again</Button>
-        </Box>
-      ) : (
-        <>
-          <Box sx={{ position: 'relative', mt: { xs: 4, md: -3 }, px: { xs: 2.5, sm: 4, md: 3 } }}>
-            {/* raf (masaüstü) */}
-            <Box aria-hidden sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', left: 0, right: 0, top: STAGE - SHELF, height: SHELF, bgcolor: 'background.default' }} />
+      <Box sx={{ position: 'relative', mt: { xs: 3, md: error ? 4 : 0 }, color: 'var(--r-ink)' }}>
+        {/* renkli tezgâh: masaüstünde ürünler üst kenarında durur, üstü sayfanın rengidir */}
+        <Box aria-hidden sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: { xs: 0, md: error ? 0 : COUNTER }, background: 'var(--r-counter)', borderRadius: '28px' }} />
+        {error ? (
+          <Box role="alert" sx={{ position: 'relative', px: { xs: 2.5, sm: 4, md: 6 }, py: { xs: 5, md: 7 } }}>
+            <Typography sx={{ fontWeight: 600, mb: 2 }}>The shelf is empty for a moment. {error}</Typography>
+            <Button variant="contained" onClick={onRetry}>Try again</Button>
+          </Box>
+        ) : (
+          <Box sx={{ position: 'relative', px: { xs: 2.5, sm: 4, md: 3 }, pt: { xs: 3, md: 0 }, pb: { xs: 4, md: 5 } }}>
             {loading ? (
               <Box role="status" aria-label="Loading routine" sx={{ display: 'grid', gridTemplateColumns: { md: 'repeat(5, 1fr)' }, gap: { xs: 2, md: 3 } }}>
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Box key={i} sx={{ pt: { md: 6 } }}>
-                    <Skeleton variant="rounded" sx={{ mx: 'auto', width: { xs: '100%', md: '55%' }, height: { xs: 92, md: STAGE - 60 }, bgcolor: 'rgba(255,255,255,.4)' }} />
+                    <Skeleton variant="rounded" sx={{ mx: 'auto', width: { xs: '100%', md: '55%' }, height: { xs: 92, md: COUNTER - 48 }, bgcolor: { xs: 'rgba(255,255,255,.4)', md: palette.pink } }} />
                     <Skeleton sx={{ display: { xs: 'none', md: 'block' }, mt: 7, height: 56, transform: 'none', bgcolor: 'rgba(255,255,255,.4)' }} />
                   </Box>
                 ))}
               </Box>
             ) : (
-              <Box key={mode} component="ol" sx={{ position: 'relative', listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: { xs: '1fr', md: `repeat(${steps.length}, minmax(0, 1fr))` } }}>
+              <Box key={mode} component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: { xs: '1fr', md: `repeat(${steps.length}, minmax(0, 1fr))` } }}>
                 {steps.map((s, i) => (
                   <Step key={s.step.key} number={i + 1} last={i === steps.length - 1} step={s.step} product={s.product} />
                 ))}
               </Box>
             )}
-          </Box>
 
-          <Box sx={{ position: 'relative', display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'stretch', md: 'center' }, justifyContent: 'space-between', gap: 2, px: { xs: 2.5, sm: 4, md: 6 }, pt: { xs: 4, md: 5 }, pb: { xs: 4, md: 5 } }}>
-            <Box aria-live="polite">
-              {!loading && (
-                <>
-                  <Typography sx={{ fontWeight: 800, letterSpacing: '-0.02em', fontSize: { xs: '1.8rem', md: '2.2rem' }, lineHeight: 1.1 }}>{formatPrice(total)}</Typography>
-                  <Typography sx={{ fontSize: 15, mt: 0.5 }}>
-                    {chosen.length} {chosen.length === 1 ? 'product' : 'products'} in your {mode} routine.
-                    {soldOut.length > 0 && ` ${soldOut.join(', ')} is sold out, so we left it out.`}
-                  </Typography>
-                </>
-              )}
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: { xs: 'stretch', sm: 'center' }, gap: 1.5, pt: { xs: 4, md: 5 }, textAlign: 'center' }}>
+              <Button variant="contained" size="large" disabled={loading || chosen.length === 0} onClick={handleAdd}
+                sx={{ '&.Mui-disabled': { bgcolor: 'rgba(255,255,255,.35)', color: 'var(--r-ink)' } }}>
+                {!loading && chosen.length === 0 ? 'Sold out for now' : 'Add routine to bag'}
+              </Button>
+              <Box aria-live="polite" sx={{ '&:empty': { display: 'none' } }}>
+                {soldOut.length > 0 && chosen.length > 0 && <Typography sx={{ fontSize: 14, textWrap: 'balance' }}>{soldOut.join(', ')} is sold out, so we left it out.</Typography>}
+              </Box>
             </Box>
-            <Button variant="contained" size="large" disabled={loading || chosen.length === 0} onClick={handleAdd}
-              sx={{ flexShrink: 0, '&.Mui-disabled': { bgcolor: 'rgba(255,255,255,.35)', color: 'var(--r-ink)' } }}>
-              {!loading && chosen.length === 0 ? 'Sold out for now' : 'Add routine to bag'}
-            </Button>
           </Box>
-        </>
-      )}
+        )}
+      </Box>
     </Box>
   )
 }
