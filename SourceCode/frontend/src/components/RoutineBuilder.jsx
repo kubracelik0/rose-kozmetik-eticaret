@@ -98,7 +98,7 @@ function Step({ number, last, step, product, options, included, onToggle, onSwap
       {/* telefonda adımları bağlayan noktalı yol */}
       {!last && <Box aria-hidden sx={{ display: { md: 'none' }, position: 'absolute', left: 18, top: 46, bottom: 6, borderLeft: '4px dotted var(--r-dots)' }} />}
 
-      <Box sx={{ position: { md: 'absolute' }, top: STAGE - 8, left: '50%', ml: { md: '-20px' }, zIndex: 2, width: 40, height: 40, borderRadius: '50%', display: 'grid', placeItems: 'center',
+      <Box sx={{ position: { md: 'absolute' }, top: `calc(${STAGE - 20}px + var(--sq))`, left: '50%', ml: { md: '-20px' }, zIndex: 2, width: 40, height: 40, borderRadius: '50%', display: 'grid', placeItems: 'center',
         bgcolor: '#fff', color: '#E0197A', border: '3px solid #E0197A', fontFamily: 'var(--font-display)', fontSize: 19, lineHeight: 1 }}>
         {number}
       </Box>
@@ -110,7 +110,7 @@ function Step({ number, last, step, product, options, included, onToggle, onSwap
         </Box>
       </Box>
 
-      <Box sx={{ pt: { md: 5.5 }, px: { md: 1 }, textAlign: { md: 'center' }, display: 'flex', flexDirection: 'column', alignItems: { xs: 'flex-start', md: 'center' } }}>
+      <Box sx={{ pt: { md: 7 }, px: { md: 1 }, textAlign: { md: 'center' }, display: 'flex', flexDirection: 'column', alignItems: { xs: 'flex-start', md: 'center' } }}>
         <Typography component="h3" sx={{ fontFamily: 'var(--font-script)', fontSize: '1.3rem', lineHeight: 1.5, color: 'var(--r-title)' }}>{step.label}</Typography>
         <Typography component={RouterLink} to={`/products/${product.id}`}
           sx={{ fontWeight: 600, fontSize: 15, lineHeight: 1.3, textDecoration: 'none', color: 'inherit', minHeight: { md: '2.6em' }, '&:hover': { textDecoration: 'underline' } }}>
@@ -197,7 +197,7 @@ export default function RoutineBuilder({ products, loading, error, onRetry }) {
             {/* damalı raf (masaüstü) */}
             <Box aria-hidden sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', left: 0, right: 0, top: STAGE - SHELF }}>
               <Box sx={{ height: SHELF, bgcolor: 'background.default' }} />
-              <Checker size={12} />
+              <Checker />
             </Box>
             {loading ? (
               <Box role="status" aria-label="Loading routine" sx={{ display: 'grid', gridTemplateColumns: { md: 'repeat(5, 1fr)' }, gap: { xs: 2, md: 3 } }}>

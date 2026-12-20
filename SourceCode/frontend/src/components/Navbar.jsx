@@ -82,7 +82,7 @@ export default function Navbar() {
         sx={{ bgcolor: palette.nav, backdropFilter: 'saturate(180%) blur(14px)',
           boxShadow: scrolled ? '0 6px 18px rgba(224,25,122,.10)' : 'none', transition: 'box-shadow .2s',
           '& .MuiIconButton-root': { color: 'var(--fuchsia)', '&:hover': { bgcolor: 'background.paper' } } }}>
-        <Toolbar sx={{ gap: 1, minHeight: { xs: 60, md: 68 }, maxWidth: 1400, width: '100%', mx: 'auto' }}>
+        <Toolbar sx={{ gap: { xs: 0.5, sm: 1 }, minHeight: { xs: 60, md: 68 }, maxWidth: 1400, width: '100%', mx: 'auto' }}>
           <IconButton sx={{ display: { md: 'none' }, ml: -1 }} onClick={() => setMobileOpen(true)} aria-label="Open menu">
             <MenuIcon />
           </IconButton>
@@ -128,7 +128,7 @@ export default function Navbar() {
           </Tooltip>
         </Toolbar>
       </AppBar>
-      <Checker size={12} />
+      <Checker />
 
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
         <Box sx={{ px: 2, py: 1.25 }}>
