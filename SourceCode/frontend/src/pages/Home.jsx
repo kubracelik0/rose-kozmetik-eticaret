@@ -9,8 +9,6 @@ import { NewsletterForm } from '../components/Footer'
 import { palette } from '../theme/theme'
 import { Sparkle, Moon, Checker } from '../components/Decor'
 
-const PASTELS = [palette.peach, palette.lilac, palette.baby, palette.mint]
-
 function TypeHero() {
   const blob = (bg, s) => ({ position: 'absolute', borderRadius: '50%', bgcolor: bg, filter: 'blur(2px)', opacity: 0.9, ...s })
   return (
@@ -44,10 +42,10 @@ function TypeHero() {
 }
 
 const VALUES = [
-  { emoji: '💝', title: 'Handpicked', text: 'Only products we truly love.' },
-  { emoji: '🌷', title: 'Made for your skin', text: 'Take the quiz and find your match.' },
-  { emoji: '🔄', title: 'Easy returns', text: 'Changed your mind? You have 14 days.' },
-  { emoji: '📦', title: 'Free shipping', text: 'On every single order, always.' },
+  { title: 'Handpicked', text: 'Only products we truly love.' },
+  { title: 'Made for your skin', text: 'Take the quiz and find your match.' },
+  { title: 'Easy returns', text: 'Changed your mind? You have 14 days.' },
+  { title: 'Free shipping', text: 'On every single order, always.' },
 ]
 
 const REVIEWS = [
@@ -117,21 +115,6 @@ export default function Home() {
           {products.data && <ProductGrid products={fresh} />}
         </Box>
 
-        {/* VALUES */}
-        <Box id="values" component="section" sx={{ pt: { xs: 8, md: 12 } }}>
-          <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
-            {VALUES.map((v, i) => (
-              <Reveal key={v.title} delay={i * 80}>
-                <Box sx={{ bgcolor: PASTELS[i % 4], borderRadius: 5, p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
-                  <Typography sx={{ fontSize: 30 }} aria-hidden>{v.emoji}</Typography>
-                  <Typography variant="h6" sx={{ mt: 1 }}>{v.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">{v.text}</Typography>
-                </Box>
-              </Reveal>
-            ))}
-          </Box>
-        </Box>
-
         {/* REVIEWS */}
         <Box id="reviews" component="section" sx={{ pt: { xs: 8, md: 12 } }}>
           <Reveal><SectionTitle eyebrow="Real talk" title="What people are saying" /></Reveal>
@@ -160,6 +143,20 @@ export default function Home() {
             <NewsletterForm dark />
           </Box>
         </Reveal>
+
+        {/* VALUES */}
+        <Box id="values" component="section" aria-label="Why shop with us" sx={{ pt: { xs: 8, md: 12 } }}>
+          <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
+            {VALUES.map((v, i) => (
+              <Reveal key={v.title} delay={i * 80}>
+                <Box sx={{ border: `1px solid ${palette.ink}`, borderRadius: '32px', px: { xs: 2, md: 3 }, py: { xs: 2.5, md: 3.5 }, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'center' }}>
+                  <Typography variant="h6" sx={{ fontSize: { xs: '1rem', md: '1.2rem' }, lineHeight: 1.3, mb: 0.75 }}>{v.title}</Typography>
+                  <Typography variant="body2" color="text.secondary">{v.text}</Typography>
+                </Box>
+              </Reveal>
+            ))}
+          </Box>
+        </Box>
       </Container>
       </Box>
     </>
