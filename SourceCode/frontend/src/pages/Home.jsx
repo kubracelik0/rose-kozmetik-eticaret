@@ -59,17 +59,14 @@ function ReviewedProduct({ name, products }) {
   )
 }
 
-// Kelimenin arkasında fosforlu kalem gibi lila iz
-const lilacMark = { background: `linear-gradient(transparent 58%, ${palette.lilac} 58% 92%, transparent 92%)`, px: 0.5, mx: -0.5 }
-
-function SectionTitle({ eyebrow, title, action, sparkle }) {
+function SectionTitle({ eyebrow, title, action }) {
   return (
     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: { xs: 3, md: 4 }, gap: 2 }}>
       <Box>
         {eyebrow && <Typography sx={{ fontFamily: 'var(--font-script)', color: 'text.secondary', fontSize: { xs: '1rem', md: '1.15rem' } }}>{eyebrow}</Typography>}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
           <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.9rem', md: '2.6rem' }, color: 'var(--fuchsia)' }}>{title}</Typography>
-          <Sparkle size={22} color={sparkle} delay={0.4} />
+          <Sparkle size={22} delay={0.4} />
         </Box>
       </Box>
       {action}
@@ -106,7 +103,7 @@ export default function Home() {
             <Moon size={28} color={palette.lavender} delay={0.7} sx={{ position: 'absolute', top: { xs: 16, md: 44 }, right: { xs: 16, md: 110 } }} />
             <Sparkle size={20} color={palette.lavender} delay={1.4} sx={{ position: 'absolute', bottom: -11, right: { xs: 40, md: 150 } }} />
             <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.35rem' } }}>
-              Dry? Oily? <Box component="span" sx={lilacMark}>Dramatic?</Box>
+              Dry? Oily? <Box component="span" sx={{ background: `linear-gradient(transparent 58%, ${palette.lilac} 58% 92%, transparent 92%)`, px: 0.5, mx: -0.5 }}>Dramatic?</Box>
             </Typography>
             <Typography id="quiz-promo" variant="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--fuchsia)', my: 1.5 }}>Find your skin type</Typography>
             <Typography sx={{ maxWidth: 440, mx: 'auto', mb: 3.5 }}>Take our 1-minute quiz and get a little shelf of products picked just for you.</Typography>
@@ -127,12 +124,12 @@ export default function Home() {
 
         {/* REVIEWS */}
         <Box id="reviews" component="section" sx={{ pt: { xs: 8, md: 12 } }}>
-          <Reveal><SectionTitle eyebrow="Real talk" title={<>What people are <Box component="span" sx={lilacMark}>saying</Box></>} sparkle={palette.lavender} /></Reveal>
+          <Reveal><SectionTitle eyebrow="Real talk" title="What people are saying" /></Reveal>
           <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
             {REVIEWS.map((r, i) => (
               <Reveal key={r.name} delay={i * 100}>
-                <Box sx={{ border: `1.5px solid color-mix(in srgb, var(--fuchsia) 45%, ${palette.cream})`, borderRadius: 3.5, p: { xs: 3, md: 4 }, height: '100%', display: 'flex', flexDirection: 'column' }}>
-                  <Typography aria-label="5 out of 5 stars" sx={{ letterSpacing: 2, mb: 1.5, color: 'var(--fuchsia)' }}>★★★★★</Typography>
+                <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 3.5, p: { xs: 3, md: 4 }, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                  <Typography aria-label="5 out of 5 stars" sx={{ letterSpacing: 2, mb: 1.5 }}>★★★★★</Typography>
                   <Typography sx={{ fontSize: '1.15rem', fontWeight: 500, letterSpacing: '-0.01em', flexGrow: 1 }}>“{r.text}”</Typography>
                   <Typography variant="body2" sx={{ mt: 3, fontWeight: 600 }}>{r.name}</Typography>
                   <Typography variant="body2" color="text.secondary">on <ReviewedProduct name={r.product} products={list} /></Typography>
