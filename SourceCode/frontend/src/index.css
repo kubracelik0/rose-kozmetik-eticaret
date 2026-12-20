@@ -33,15 +33,6 @@ a { color: inherit; }
   --sq: 20px; /* bütün damalı şeritlerdeki karelerin boyu */
 }
 
-/* Ana sayfanın girişi ilk ekranı doldurur; altındaki damalı şerit de kaydırmadan görünür.
-   --header: duyuru şeridi + menü; iki damalı şerit = 4 kare */
-.first-screen {
-  --header: 95px;
-  min-height: calc(100vh - var(--header) - var(--sq) * 4);
-  min-height: calc(100svh - var(--header) - var(--sq) * 4);
-}
-@media (min-width: 900px) { .first-screen { --header: 103px; } }
-
 .checker {
   width: 100%;
   height: calc(var(--sq) * 2);

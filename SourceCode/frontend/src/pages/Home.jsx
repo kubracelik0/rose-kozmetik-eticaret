@@ -14,9 +14,9 @@ const PASTELS = [palette.peach, palette.lilac, palette.baby, palette.mint]
 function TypeHero() {
   const blob = (bg, s) => ({ position: 'absolute', borderRadius: '50%', bgcolor: bg, filter: 'blur(2px)', opacity: 0.9, ...s })
   return (
-    <Box component="section" aria-label="Welcome" className="first-screen" sx={{ position: 'relative', overflow: 'hidden',
+    <Box component="section" aria-label="Welcome" sx={{ position: 'relative', overflow: 'hidden',
       background: `radial-gradient(ellipse at 50% 45%, ${palette.paper} 0%, ${palette.blush} 45%, ${palette.pink} 100%)`,
-      display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      minHeight: { xs: 560, md: 620, lg: 650 }, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {/* pastel blobs */}
       <Box aria-hidden sx={blob(palette.butter, { width: { xs: 120, md: 220 }, height: { xs: 120, md: 220 }, top: { xs: -40, md: -60 }, left: { xs: -40, md: '4%' } })} />
       <Box aria-hidden sx={blob(palette.lilac, { width: { xs: 140, md: 260 }, height: { xs: 140, md: 260 }, bottom: { xs: -60, md: -90 }, right: { xs: -50, md: '6%' } })} />
@@ -31,7 +31,7 @@ function TypeHero() {
       <Sparkle size={14} delay={2.6} sx={{ position: 'absolute', top: { md: 260 }, right: { md: '8%' }, display: { xs: 'none', md: 'block' } }} />
       <Sparkle size={16} delay={0.3} sx={{ position: 'absolute', bottom: { md: 200 }, left: { md: '5%' }, display: { xs: 'none', md: 'block' } }} />
 
-      <Box className="fade-up" sx={{ position: 'relative', textAlign: 'center', px: 3, py: { xs: 5, md: 4 } }}>
+      <Box className="fade-up" sx={{ position: 'relative', textAlign: 'center', px: 3, py: { xs: 7, md: 9 } }}>
         <Typography variant="h1" sx={{ fontSize: { xs: '2.9rem', sm: '4.6rem', md: '6rem', lg: '7rem' }, color: 'var(--fuchsia)', textShadow: '0 4px 0 var(--c-sticker)' }}>
           Every girl has a<Box component="br" sx={{ display: { xs: 'none', sm: 'inline' } }} /> glow-up power!
         </Typography>
