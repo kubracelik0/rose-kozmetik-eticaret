@@ -83,7 +83,7 @@ function Intro({ onStart, savedType, onSeeSaved }) {
           {savedType && <Button variant="outlined" size="large" onClick={onSeeSaved} sx={{ bgcolor: 'background.paper' }}>See my {SKIN_TYPES[savedType].label.toLowerCase()} skin picks</Button>}
         </Stack>
       </Box>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 1, md: 1.5 } }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 1, md: 1.5 }, width: '100%', maxWidth: { xs: 340, md: 420 }, mx: 'auto' }}>
         {FAN.map(([type, deg]) => (
           <SkinTarot key={type} type={type} sx={{ transform: `rotate(${deg}deg)`, transition: 'transform .25s ease', '&:hover': { transform: 'rotate(0deg) translateY(-6px)' } }} />
         ))}
