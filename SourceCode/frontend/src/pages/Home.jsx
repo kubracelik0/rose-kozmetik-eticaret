@@ -41,12 +41,7 @@ function TypeHero() {
   )
 }
 
-const VALUES = [
-  { title: 'Handpicked', text: 'Only products we truly love.' },
-  { title: 'Made for your skin', text: 'Take the quiz and find your match.' },
-  { title: 'Easy returns', text: 'Changed your mind? You have 14 days.' },
-  { title: 'Free shipping', text: 'On every single order, always.' },
-]
+const VALUES = ['Handpicked', 'Made for your skin', 'Easy returns', 'Free shipping']
 
 const REVIEWS = [
   { name: 'Elif K.', product: 'La Mer The Moisturizing Fresh Cream', text: 'My skin has never felt this bouncy. I wake up looking like I actually slept 8 hours.' },
@@ -144,19 +139,19 @@ export default function Home() {
           </Box>
         </Reveal>
 
-        {/* VALUES */}
-        <Box id="values" component="section" aria-label="Why shop with us" sx={{ pt: { xs: 8, md: 12 } }}>
-          <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
+        {/* VALUES: tek satır, telefonda iki satır (2 + 2) */}
+        <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
+          <Box id="values" component="ul" aria-label="Why shop with us"
+            sx={{ listStyle: 'none', m: 0, p: 0, display: { xs: 'grid', sm: 'flex' }, gridTemplateColumns: 'auto auto', justifyContent: 'center', alignItems: 'center', columnGap: { xs: 1.5, md: 3 }, rowGap: 1.5,
+              fontFamily: 'var(--font-heading)', fontWeight: 700, letterSpacing: '-0.01em', fontSize: { xs: '1.05rem', sm: '1rem', md: '1.35rem', lg: '1.55rem' }, lineHeight: 1.3, whiteSpace: 'nowrap' }}>
             {VALUES.map((v, i) => (
-              <Reveal key={v.title} delay={i * 80}>
-                <Box sx={{ border: `1px solid ${palette.ink}`, borderRadius: '32px', px: { xs: 2, md: 3 }, py: { xs: 2.5, md: 3.5 }, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'center' }}>
-                  <Typography variant="h6" sx={{ fontSize: { xs: '1rem', md: '1.2rem' }, lineHeight: 1.3, mb: 0.75 }}>{v.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">{v.text}</Typography>
-                </Box>
-              </Reveal>
+              <Box key={v} component="li" sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, md: 3 }, justifyContent: { xs: i % 2 ? 'flex-start' : 'flex-end' } }}>
+                {i > 0 && <Sparkle size={18} delay={i * 0.5} sx={{ display: { xs: i % 2 ? 'block' : 'none', sm: 'block' } }} />}
+                {v}
+              </Box>
             ))}
           </Box>
-        </Box>
+        </Reveal>
       </Container>
       </Box>
     </>
