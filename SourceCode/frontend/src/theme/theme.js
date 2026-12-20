@@ -3,9 +3,9 @@ import { createTheme } from '@mui/material/styles'
 // Tüm renkler tek yerde: açık ve koyu tema aynı isimleri kullanır.
 // Sayfa açılınca seçili temanın renkleri CSS değişkeni (--c-...) olarak yazılır.
 export const TOKENS = {
-  // Pastel, airy pinks on butter cream
+  // Pastel, airy pinks on soft cream
   light: {
-    ink: '#1A1A1A', muted: '#6F6A68', cream: '#FFFBEA', paper: '#FFFFFF',
+    ink: '#1A1A1A', muted: '#6F6A68', cream: '#FFFDF7', paper: '#FFFFFF',
     pink: '#F6DCD8', blush: '#FBEDEA', rose: '#E7B5AE', deep: '#C76E68', gray: '#FFF5F3', line: '#F2DCDC',
     butter: '#FFF3B0', peach: '#FFDDD2', lilac: '#E8DDFB', baby: '#DCEBFB', mint: '#D9F3E6',
     fuchsia: '#E0197A', soldout: '#E9E7E6',
