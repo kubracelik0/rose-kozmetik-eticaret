@@ -9,7 +9,3 @@ export function resolveImage(url) {
   if (url.startsWith('/uploads/')) return API_ORIGIN + url
   return url
 }
-
-export const SITE_IMAGES = {
-  spotlight: '/images/spotlight-miss-dior.webp',
-}

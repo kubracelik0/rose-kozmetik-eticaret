@@ -27,5 +27,4 @@ Product photo names (sample products):
 
 Tips: keep each file under ~400 KB. Product photos should be WebP or PNG with a transparent background, so the page colour shows behind them; a JPG keeps its own background.
 New products added from the admin panel can use an uploaded image instead (Admin → Add product → Upload image).
-The "In the spotlight" section on the home page uses `spotlight-miss-dior.webp`: a transparent cut-out with soft edges, so the page colour shows behind it (`src/utils/images.js`).
 Product photos belong to their brands and are used here only for a school project.

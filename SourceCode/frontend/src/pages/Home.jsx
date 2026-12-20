@@ -5,7 +5,6 @@ import ProductRow from '../components/ProductRow'
 import ProductGrid from '../components/ProductGrid'
 import Reveal from '../components/Reveal'
 import RoutineBuilder from '../components/RoutineBuilder'
-import Spotlight from '../components/Spotlight'
 import { NewsletterForm } from '../components/Footer'
 import { palette } from '../theme/theme'
 import { Sparkle, Moon, Checker } from '../components/Decor'
@@ -118,11 +117,6 @@ export default function Home() {
         {/* ROUTINE */}
         <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
           <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
-        </Reveal>
-
-        {/* SPOTLIGHT */}
-        <Reveal sx={{ pt: { xs: 7, md: 10 } }}>
-          <Spotlight products={products.data} loading={products.loading} />
         </Reveal>
 
         {/* SKIN QUIZ */}
