@@ -72,13 +72,13 @@ function Sun({ sx }) {
 
 function ModeToggle({ mode, onChange }) {
   return (
-    <Box role="group" aria-label="Time of day" sx={{ position: 'relative', display: 'inline-grid', gridTemplateColumns: '1fr 1fr', bgcolor: 'background.paper', borderRadius: 999, p: 0.5 }}>
+    <Box role="group" aria-label="Time of day" sx={{ position: 'relative', display: 'inline-grid', gridTemplateColumns: '1fr 1fr', border: '1.5px solid var(--r-ink)', borderRadius: 999, p: 0.5 }}>
       <Box aria-hidden sx={{ position: 'absolute', top: 4, bottom: 4, left: 4, width: 'calc(50% - 4px)', borderRadius: 999, bgcolor: 'var(--fuchsia-fill)',
         transform: mode === 'night' ? 'translateX(100%)' : 'none', transition: 'transform .35s cubic-bezier(.3,1.3,.6,1)' }} />
       {Object.entries(ROUTINES).map(([key, r]) => (
         <ButtonBase key={key} aria-pressed={mode === key} onClick={() => onChange(key)}
           sx={{ position: 'relative', px: 2.75, minHeight: 44, borderRadius: 999, fontFamily: 'inherit', fontWeight: 700, fontSize: 15,
-            color: mode === key ? '#fff' : 'text.primary', transition: 'color .2s', '&.Mui-focusVisible': { outline: '2px solid var(--r-ink)', outlineOffset: 3 } }}>
+            color: mode === key ? '#fff' : 'var(--r-ink)', transition: 'color .2s', '&.Mui-focusVisible': { outline: '2px solid var(--r-ink)', outlineOffset: 3 } }}>
           {r.label}
         </ButtonBase>
       ))}
