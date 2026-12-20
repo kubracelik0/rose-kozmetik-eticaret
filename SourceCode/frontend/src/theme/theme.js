@@ -31,6 +31,9 @@ const cssVars = (t) => ({
   '--fuchsia': t.fuchsia,
 })
 
+// Başlık fontunun ayarları index.css'teki --font-heading ve --heading-... değişkenlerinden gelir
+const heading = { fontFamily: 'var(--font-heading)', fontStyle: 'var(--heading-style)', fontWeight: 'var(--heading-weight)', letterSpacing: 'var(--heading-spacing)', lineHeight: 'var(--heading-line)' }
+
 export function buildTheme(mode) {
   const t = TOKENS[mode]
   const dark = mode === 'dark'
@@ -49,9 +52,9 @@ export function buildTheme(mode) {
     shape: { borderRadius: 14 },
     typography: {
       fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
-      h1: { fontFamily: 'var(--font-display)', fontWeight: 400, letterSpacing: '-0.005em', lineHeight: 1.05 },
-      h2: { fontFamily: 'var(--font-display)', fontWeight: 400, letterSpacing: '-0.005em', lineHeight: 1.08 },
-      h3: { fontFamily: 'var(--font-display)', fontWeight: 400, letterSpacing: 0, lineHeight: 1.12 },
+      h1: heading,
+      h2: heading,
+      h3: heading,
       h4: { fontWeight: 700, letterSpacing: '-0.02em' },
       h5: { fontWeight: 600, letterSpacing: '-0.015em' },
       h6: { fontWeight: 600, letterSpacing: '-0.01em' },

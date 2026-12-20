@@ -27,8 +27,27 @@ a { color: inherit; }
 /* Renkler (--c-..., --fuchsia) theme/theme.js içindeki TOKENS'tan gelir; burada temadan bağımsız olanlar durur */
 :root {
   --fuchsia-fill: #E0197A; /* beyaz yazılı dolgu: iki temada da aynı */
-  --font-display: "Bagel Fat One", "Inter", sans-serif;
+  --font-display: "Bagel Fat One", "Inter", sans-serif; /* logo ve küçük süsler */
+  /* Başlıklar (varsayılan: Fraunces) */
+  --font-heading: "Fraunces", Georgia, serif;
+  --heading-style: normal;
+  --heading-weight: 700;
+  --heading-spacing: -0.02em;
+  --heading-line: 1.1;
   --font-script: "Pacifico", cursive;
+}
+
+:root[data-font="playfair"] {
+  --font-heading: "Playfair Display", Georgia, serif;
+  --heading-style: italic;
+  --heading-spacing: -0.01em;
+  --heading-line: 1.15;
+}
+:root[data-font="dm"] {
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --heading-weight: 400;
+  --heading-spacing: -0.005em;
+  --heading-line: 1.1;
 }
 
 .checker {
