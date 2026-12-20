@@ -114,22 +114,22 @@ export default function Home() {
           )}
         </Box>
 
-        {/* ROUTINE */}
-        <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
-          <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
-        </Reveal>
-
         {/* SKIN QUIZ */}
         <Reveal>
-          <Box component="section" aria-labelledby="quiz-promo" sx={{ position: 'relative', overflow: 'hidden', mt: { xs: 8, md: 12 }, bgcolor: palette.lilac, borderRadius: 6, px: { xs: 3, md: 8 }, py: { xs: 6, md: 7 }, textAlign: 'center' }}>
-            <Sparkle size={34} sx={{ position: 'absolute', top: { xs: 18, md: 40 }, left: { xs: 18, md: 90 } }} />
-            <Moon size={28} delay={0.7} sx={{ position: 'absolute', top: { xs: 22, md: 60 }, right: { xs: 20, md: 110 } }} />
-            <Sparkle size={20} delay={1.4} sx={{ position: 'absolute', bottom: 40, right: 180, display: { xs: 'none', md: 'block' } }} />
+          <Box component="section" aria-labelledby="quiz-promo" sx={{ position: 'relative', maxWidth: 860, mx: 'auto', mt: { xs: 8, md: 12 }, textAlign: 'center' }}>
+            <Sparkle size={34} sx={{ position: 'absolute', top: { xs: 0, md: 10 }, left: { xs: 8, md: 40 } }} />
+            <Moon size={28} delay={0.7} sx={{ position: 'absolute', top: { xs: 4, md: 24 }, right: { xs: 12, md: 60 } }} />
+            <Sparkle size={20} delay={1.4} sx={{ position: 'absolute', bottom: 20, right: 150, display: { xs: 'none', md: 'block' } }} />
             <Typography sx={{ fontFamily: 'var(--font-script)', fontSize: { xs: '1.1rem', md: '1.35rem' } }}>Dry? Oily? Dramatic?</Typography>
             <Typography id="quiz-promo" variant="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.2rem' }, color: 'var(--fuchsia)', my: 1.5 }}>Find your skin type</Typography>
             <Typography sx={{ maxWidth: 440, mx: 'auto', mb: 3.5 }}>Take our 1-minute quiz and get a little shelf of products picked just for you.</Typography>
             <Button variant="contained" size="large" component={RouterLink} to="/skin-quiz">Take the quiz ✦</Button>
           </Box>
+        </Reveal>
+
+        {/* ROUTINE */}
+        <Reveal sx={{ pt: { xs: 8, md: 12 } }}>
+          <RoutineBuilder products={products.data} loading={products.loading} error={products.error} onRetry={products.reload} />
         </Reveal>
 
         {/* NEW IN */}
